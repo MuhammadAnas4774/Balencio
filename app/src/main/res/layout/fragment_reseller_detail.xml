@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:background="@color/surface_50">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:orientation="vertical" android:padding="@dimen/screen_margin">
+
+        <!-- Header -->
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:orientation="horizontal" android:gravity="center_vertical"
+            android:layout_marginBottom="@dimen/space_lg">
+            <ImageView android:id="@+id/ivBack" android:layout_width="40dp" android:layout_height="40dp"
+                android:padding="8dp" android:src="@android:drawable/ic_media_previous"
+                android:tint="@color/purple_600" android:clickable="true" android:focusable="true" />
+            <TextView android:id="@+id/tvResellerName" android:layout_width="0dp"
+                android:layout_height="wrap_content" android:layout_weight="1"
+                android:layout_marginStart="8dp" android:fontFamily="@font/poppins_semibold"
+                android:textColor="@color/ink_900" android:textSize="@dimen/text_h1" android:text="Reseller" />
+        </LinearLayout>
+
+        <!-- Payable Now section -->
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:fontFamily="@font/poppins_medium" android:text="@string/payable_now"
+            android:textColor="@color/success_500" android:textSize="@dimen/text_h2"
+            android:layout_marginBottom="4dp" />
+
+        <TextView android:id="@+id/tvPayableProfit"
+            android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:fontFamily="@font/poppins_semibold" android:textColor="@color/success_500"
+            android:textSize="28sp" android:text="Rs. 0" android:layout_marginBottom="@dimen/space_md" />
+
+        <androidx.recyclerview.widget.RecyclerView android:id="@+id/rvCollectedOrders"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:nestedScrollingEnabled="false"
+            android:layout_marginBottom="@dimen/space_lg" />
+
+        <!-- Expected / Pending section -->
+        <androidx.cardview.widget.CardView android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            app:cardCornerRadius="@dimen/radius_list_card"
+            app:cardBackgroundColor="@color/surface_0"
+            app:cardElevation="0dp"
+            android:layout_marginBottom="@dimen/space_lg">
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:orientation="vertical" android:padding="@dimen/space_md">
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:orientation="horizontal" android:gravity="center_vertical"
+                    android:layout_marginBottom="8dp">
+                    <TextView android:layout_width="0dp" android:layout_height="wrap_content"
+                        android:layout_weight="1" android:fontFamily="@font/poppins_medium"
+                        android:textColor="@color/ink_500" android:text="@string/expected_pending" />
+                    <TextView android:id="@+id/tvPendingProfit"
+                        android:layout_width="wrap_content" android:layout_height="wrap_content"
+                        android:fontFamily="@font/poppins_semibold" android:textColor="@color/ink_500"
+                        android:textSize="16sp" android:text="Rs. 0" />
+                </LinearLayout>
+                <androidx.recyclerview.widget.RecyclerView android:id="@+id/rvPendingOrders"
+                    android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:nestedScrollingEnabled="false" />
+            </LinearLayout>
+        </androidx.cardview.widget.CardView>
+
+        <!-- Settle Payment button -->
+        <com.google.android.material.button.MaterialButton android:id="@+id/btnSettle"
+            style="@style/Widget.Balencio.Button.Primary" android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:text="@string/settle_payment" />
+
+    </LinearLayout>
+</ScrollView>

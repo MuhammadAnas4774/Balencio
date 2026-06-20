@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:background="@color/surface_50" android:fillViewport="true">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:orientation="vertical" android:paddingHorizontal="@dimen/screen_margin"
+        android:paddingTop="@dimen/space_lg" android:paddingBottom="@dimen/space_xl">
+
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:fontFamily="@font/poppins_semibold" android:text="@string/add_order"
+            android:textColor="@color/ink_900" android:textSize="@dimen/text_h1"
+            android:layout_marginBottom="@dimen/space_lg" />
+
+        <com.google.android.material.textfield.TextInputLayout android:id="@+id/tilTrackingId"
+            style="@style/Widget.Balencio.TextInputLayout" android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:hint="@string/tracking_id"
+            android:layout_marginBottom="@dimen/space_md">
+            <com.google.android.material.textfield.TextInputEditText android:id="@+id/etTrackingId"
+                android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:inputType="text" android:fontFamily="@font/inter_regular" />
+        </com.google.android.material.textfield.TextInputLayout>
+
+        <com.google.android.material.textfield.TextInputLayout android:id="@+id/tilDate"
+            style="@style/Widget.Balencio.TextInputLayout" android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:hint="@string/order_date"
+            android:layout_marginBottom="@dimen/space_md">
+            <com.google.android.material.textfield.TextInputEditText android:id="@+id/etDate"
+                android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:inputType="none" android:focusable="false"
+                android:fontFamily="@font/inter_regular" />
+        </com.google.android.material.textfield.TextInputLayout>
+
+        <com.google.android.material.textfield.TextInputLayout android:id="@+id/tilWeight"
+            style="@style/Widget.Balencio.TextInputLayout" android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:hint="@string/weight_kg"
+            android:layout_marginBottom="@dimen/space_md">
+            <com.google.android.material.textfield.TextInputEditText android:id="@+id/etWeight"
+                android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:inputType="numberDecimal" android:fontFamily="@font/inter_regular" />
+        </com.google.android.material.textfield.TextInputLayout>
+
+        <com.google.android.material.textfield.TextInputLayout android:id="@+id/tilParcelAmount"
+            style="@style/Widget.Balencio.TextInputLayout" android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:hint="@string/parcel_amount"
+            android:layout_marginBottom="@dimen/space_md">
+            <com.google.android.material.textfield.TextInputEditText android:id="@+id/etParcelAmount"
+                android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:inputType="numberDecimal" android:fontFamily="@font/inter_regular" />
+        </com.google.android.material.textfield.TextInputLayout>
+
+        <!-- Dispatched By -->
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:fontFamily="@font/inter_regular" android:textColor="@color/ink_500"
+            android:textSize="@dimen/text_caption" android:text="@string/dispatched_by"
+            android:layout_marginBottom="6dp" />
+
+        <com.google.android.material.button.MaterialButtonToggleGroup
+            android:id="@+id/toggleDispatchedBy"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            app:singleSelection="true" app:selectionRequired="true"
+            android:layout_marginBottom="@dimen/space_md">
+            <com.google.android.material.button.MaterialButton android:id="@+id/btnMyself"
+                style="@style/Widget.Material3.Button.OutlinedButton"
+                android:layout_width="0dp" android:layout_height="wrap_content"
+                android:layout_weight="1" android:text="@string/myself" />
+            <com.google.android.material.button.MaterialButton android:id="@+id/btnReseller"
+                style="@style/Widget.Material3.Button.OutlinedButton"
+                android:layout_width="0dp" android:layout_height="wrap_content"
+                android:layout_weight="1" android:text="@string/reseller" />
+        </com.google.android.material.button.MaterialButtonToggleGroup>
+
+        <!-- Reseller Spinner (hidden by default) -->
+        <com.google.android.material.textfield.TextInputLayout android:id="@+id/tilReseller"
+            style="@style/Widget.Material3.TextInputLayout.OutlinedBox.ExposedDropdownMenu"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:hint="@string/select_reseller" android:visibility="gone"
+            android:layout_marginBottom="@dimen/space_md">
+            <AutoCompleteTextView android:id="@+id/spinnerReseller"
+                android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:inputType="none" android:fontFamily="@font/inter_regular" />
+        </com.google.android.material.textfield.TextInputLayout>
+
+        <!-- Real Amount (hidden by default) -->
+        <com.google.android.material.textfield.TextInputLayout android:id="@+id/tilRealAmount"
+            style="@style/Widget.Balencio.TextInputLayout" android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:hint="@string/real_amount"
+            android:visibility="gone" android:layout_marginBottom="@dimen/space_md">
+            <com.google.android.material.textfield.TextInputEditText android:id="@+id/etRealAmount"
+                android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:inputType="numberDecimal" android:fontFamily="@font/inter_regular" />
+        </com.google.android.material.textfield.TextInputLayout>
+
+        <com.google.android.material.button.MaterialButton android:id="@+id/btnSave"
+            style="@style/Widget.Balencio.Button.Primary" android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:layout_marginTop="@dimen/space_md"
+            android:text="@string/save" />
+    </LinearLayout>
+</ScrollView>

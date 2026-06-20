@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.coordinatorlayout.widget.CoordinatorLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/surface_50">
+
+    <LinearLayout android:layout_width="match_parent" android:layout_height="match_parent"
+        android:orientation="vertical">
+
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:orientation="horizontal" android:paddingHorizontal="@dimen/screen_margin"
+            android:paddingTop="@dimen/space_lg" android:paddingBottom="@dimen/space_sm"
+            android:gravity="center_vertical">
+            <TextView android:layout_width="0dp" android:layout_height="wrap_content"
+                android:layout_weight="1" android:fontFamily="@font/poppins_semibold"
+                android:text="@string/nav_orders" android:textColor="@color/ink_900"
+                android:textSize="@dimen/text_h1" />
+        </LinearLayout>
+
+        <HorizontalScrollView android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:paddingHorizontal="@dimen/screen_margin" android:scrollbars="none"
+            android:layout_marginBottom="@dimen/space_sm">
+            <LinearLayout android:id="@+id/chipGroup" android:layout_width="wrap_content"
+                android:layout_height="wrap_content" android:orientation="horizontal">
+                <com.google.android.material.chip.Chip android:id="@+id/chipAll"
+                    android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:text="@string/filter_all" android:layout_marginEnd="6dp"
+                    style="@style/Widget.Material3.Chip.Filter" />
+                <com.google.android.material.chip.Chip android:id="@+id/chipDispatched"
+                    android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:text="@string/dispatched" android:layout_marginEnd="6dp"
+                    style="@style/Widget.Material3.Chip.Filter" />
+                <com.google.android.material.chip.Chip android:id="@+id/chipReceived"
+                    android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:text="@string/received" android:layout_marginEnd="6dp"
+                    style="@style/Widget.Material3.Chip.Filter" />
+                <com.google.android.material.chip.Chip android:id="@+id/chipReturn"
+                    android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:text="@string/returned" android:layout_marginEnd="6dp"
+                    style="@style/Widget.Material3.Chip.Filter" />
+                <com.google.android.material.chip.Chip android:id="@+id/chipPaid"
+                    android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:text="@string/paid" style="@style/Widget.Material3.Chip.Filter" />
+            </LinearLayout>
+        </HorizontalScrollView>
+
+        <androidx.recyclerview.widget.RecyclerView android:id="@+id/rvOrders"
+            android:layout_width="match_parent" android:layout_height="0dp"
+            android:layout_weight="1" android:paddingHorizontal="@dimen/screen_margin"
+            android:clipToPadding="false" />
+
+        <TextView android:id="@+id/tvEmpty" android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:gravity="center"
+            android:padding="@dimen/space_xl" android:fontFamily="@font/inter_regular"
+            android:text="@string/no_orders" android:textColor="@color/ink_500"
+            android:textSize="@dimen/text_body" android:visibility="gone" />
+
+        <LinearLayout android:id="@+id/subtotalBar"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:background="@color/purple_900" android:orientation="horizontal"
+            android:paddingHorizontal="@dimen/screen_margin" android:paddingVertical="12dp">
+            <TextView android:layout_width="0dp" android:layout_height="wrap_content"
+                android:layout_weight="1" android:fontFamily="@font/inter_regular"
+                android:textColor="@color/ink_500" android:text="@string/subtotal" />
+            <TextView android:id="@+id/tvSubtotal"
+                android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:fontFamily="@font/poppins_semibold" android:textColor="@color/peach_400"
+                android:textSize="16sp" android:text="Rs. 0" />
+        </LinearLayout>
+    </LinearLayout>
+
+    <com.google.android.material.floatingactionbutton.FloatingActionButton
+        android:id="@+id/fab" android:layout_width="wrap_content" android:layout_height="wrap_content"
+        android:layout_gravity="bottom|end" android:layout_marginEnd="@dimen/space_lg"
+        android:layout_marginBottom="80dp" android:contentDescription="Add Order"
+        android:src="@android:drawable/ic_input_add"
+        app:backgroundTint="@color/peach_400" app:tint="@color/purple_900" />
+
+</androidx.coordinatorlayout.widget.CoordinatorLayout>

@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.cardview.widget.CardView
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent" android:layout_height="wrap_content"
+    android:layout_marginBottom="8dp"
+    app:cardBackgroundColor="@color/surface_0"
+    app:cardCornerRadius="@dimen/radius_list_card"
+    app:cardElevation="0.5dp">
+
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:orientation="horizontal" android:padding="@dimen/space_md"
+        android:gravity="center_vertical">
+
+        <View android:id="@+id/statusDot"
+            android:layout_width="@dimen/status_dot_size" android:layout_height="@dimen/status_dot_size"
+            android:background="@drawable/dot_dispatched" />
+
+        <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content"
+            android:layout_weight="1" android:orientation="vertical"
+            android:layout_marginStart="@dimen/space_md">
+            <TextView android:id="@+id/tvTrackingId"
+                android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:fontFamily="@font/inter_medium" android:textColor="@color/ink_900"
+                android:textSize="@dimen/text_body" android:text="TRK001" />
+            <LinearLayout android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:orientation="horizontal" android:layout_marginTop="4dp"
+                android:gravity="center_vertical">
+                <TextView android:id="@+id/tvDate"
+                    android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:fontFamily="@font/inter_regular" android:textColor="@color/ink_500"
+                    android:textSize="@dimen/text_caption" android:text="Date" />
+                <TextView android:id="@+id/tvStatus"
+                    android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:layout_marginStart="8dp"
+                    android:background="@drawable/bg_chip_dispatched"
+                    android:paddingHorizontal="8dp" android:paddingVertical="2dp"
+                    android:fontFamily="@font/inter_medium" android:textColor="@color/status_dispatched"
+                    android:textSize="10sp" android:text="Dispatched" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <TextView android:id="@+id/tvNetAmount"
+            android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:fontFamily="@font/poppins_semibold" android:textColor="@color/ink_900"
+            android:textSize="15sp" android:text="Rs. 0" />
+    </LinearLayout>
+</androidx.cardview.widget.CardView>

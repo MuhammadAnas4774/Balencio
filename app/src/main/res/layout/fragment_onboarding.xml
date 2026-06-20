@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/surface_50"
+    android:padding="@dimen/screen_margin">
+
+    <TextView android:id="@+id/tvSkip"
+        android:layout_width="wrap_content" android:layout_height="wrap_content"
+        android:text="@string/skip" android:textColor="@color/purple_600"
+        android:fontFamily="@font/poppins_medium" android:textSize="@dimen/text_body"
+        android:padding="8dp" android:clickable="true" android:focusable="true"
+        app:layout_constraintTop_toTopOf="parent" app:layout_constraintEnd_toEndOf="parent" />
+
+    <androidx.viewpager2.widget.ViewPager2
+        android:id="@+id/viewPager"
+        android:layout_width="match_parent" android:layout_height="0dp"
+        android:layout_marginBottom="@dimen/space_xl"
+        app:layout_constraintTop_toBottomOf="@id/tvSkip"
+        app:layout_constraintBottom_toTopOf="@id/btnNext"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent" />
+
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/btnNext"
+        style="@style/Widget.Balencio.Button.Secondary"
+        android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:layout_marginBottom="16dp"
+        android:text="@string/get_started"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent" />
+
+</androidx.constraintlayout.widget.ConstraintLayout>

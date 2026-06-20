@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:orientation="vertical" android:gravity="center"
+    android:padding="@dimen/space_xl">
+
+    <!-- Illustration -->
+    <ImageView android:id="@+id/ivIllustration"
+        android:layout_width="match_parent" android:layout_height="300dp"
+        android:layout_marginBottom="@dimen/space_xl"
+        android:scaleType="fitCenter" />
+
+    <TextView android:id="@+id/tvTitle"
+        android:layout_width="wrap_content" android:layout_height="wrap_content"
+        android:fontFamily="@font/poppins_semibold" android:textColor="@color/purple_900"
+        android:textSize="@dimen/text_h1" android:gravity="center"
+        android:layout_marginBottom="@dimen/space_md" android:text="Title" />
+
+    <TextView android:id="@+id/tvDesc"
+        android:layout_width="wrap_content" android:layout_height="wrap_content"
+        android:fontFamily="@font/inter_regular" android:textColor="@color/ink_500"
+        android:textSize="@dimen/text_body" android:gravity="center"
+        android:lineSpacingMultiplier="1.4" android:text="Description" />
+</LinearLayout>

@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:background="@color/surface_50" android:fillViewport="true">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:orientation="vertical" android:paddingHorizontal="@dimen/screen_margin"
+        android:paddingTop="@dimen/space_lg" android:paddingBottom="@dimen/space_xl">
+
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:fontFamily="@font/poppins_semibold" android:text="@string/add_reseller"
+            android:textColor="@color/ink_900" android:textSize="@dimen/text_h1"
+            android:layout_marginBottom="@dimen/space_lg" />
+
+        <com.google.android.material.textfield.TextInputLayout android:id="@+id/tilName"
+            style="@style/Widget.Balencio.TextInputLayout" android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:hint="@string/reseller_name"
+            android:layout_marginBottom="@dimen/space_md">
+            <com.google.android.material.textfield.TextInputEditText android:id="@+id/etName"
+                android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:inputType="textPersonName" android:fontFamily="@font/inter_regular" />
+        </com.google.android.material.textfield.TextInputLayout>
+
+        <com.google.android.material.textfield.TextInputLayout android:id="@+id/tilPhone"
+            style="@style/Widget.Balencio.TextInputLayout" android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:hint="@string/phone_number"
+            android:layout_marginBottom="@dimen/space_md">
+            <com.google.android.material.textfield.TextInputEditText android:id="@+id/etPhone"
+                android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:inputType="phone" android:fontFamily="@font/inter_regular" />
+        </com.google.android.material.textfield.TextInputLayout>
+
+        <com.google.android.material.textfield.TextInputLayout android:id="@+id/tilAccount"
+            style="@style/Widget.Balencio.TextInputLayout" android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:hint="@string/account_number"
+            android:layout_marginBottom="@dimen/space_md">
+            <com.google.android.material.textfield.TextInputEditText android:id="@+id/etAccount"
+                android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:inputType="text" android:fontFamily="@font/inter_regular" />
+        </com.google.android.material.textfield.TextInputLayout>
+
+        <com.google.android.material.textfield.TextInputLayout android:id="@+id/tilAddress"
+            style="@style/Widget.Balencio.TextInputLayout" android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:hint="@string/address"
+            android:layout_marginBottom="@dimen/space_md">
+            <com.google.android.material.textfield.TextInputEditText android:id="@+id/etAddress"
+                android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:inputType="textMultiLine" android:fontFamily="@font/inter_regular" />
+        </com.google.android.material.textfield.TextInputLayout>
+
+        <com.google.android.material.button.MaterialButton android:id="@+id/btnSave"
+            style="@style/Widget.Balencio.Button.Primary" android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:text="@string/save" />
+    </LinearLayout>
+</ScrollView>

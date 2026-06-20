@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/surface_50">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:paddingHorizontal="@dimen/screen_margin"
+        android:paddingTop="@dimen/space_lg"
+        android:paddingBottom="@dimen/space_xl">
+
+        <!-- Header -->
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:fontFamily="@font/poppins_semibold" android:text="@string/nav_dashboard"
+            android:textColor="@color/ink_900" android:textSize="@dimen/text_h1"
+            android:layout_marginBottom="@dimen/space_md" />
+
+        <!-- Hero card: Net Business Position -->
+        <androidx.cardview.widget.CardView android:id="@+id/cardHero"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            app:cardBackgroundColor="@color/purple_900" app:cardCornerRadius="@dimen/radius_stat_card"
+            app:cardElevation="@dimen/elevation_card" android:layout_marginBottom="@dimen/space_md">
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:orientation="vertical" android:padding="@dimen/hero_card_padding">
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:fontFamily="@font/inter_regular" android:text="@string/net_position"
+                    android:textColor="@color/ink_500" android:textSize="@dimen/text_body" />
+                <TextView android:id="@+id/tvNetPosition"
+                    android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp" android:fontFamily="@font/poppins_semibold"
+                    android:text="Rs. 0" android:textColor="@color/success_500"
+                    android:textSize="@dimen/hero_figure_size" />
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp" android:fontFamily="@font/inter_regular"
+                    android:text="@string/as_of_now" android:textColor="@color/ink_500"
+                    android:textSize="@dimen/text_caption" />
+            </LinearLayout>
+        </androidx.cardview.widget.CardView>
+
+        <!-- 2-column stat grid -->
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:orientation="horizontal" android:layout_marginBottom="@dimen/space_sm">
+            <include android:id="@+id/cardParcels" layout="@layout/item_stat_card"
+                android:layout_width="0dp" android:layout_height="wrap_content"
+                android:layout_weight="1" android:layout_marginEnd="6dp" />
+            <include android:id="@+id/cardShops" layout="@layout/item_stat_card"
+                android:layout_width="0dp" android:layout_height="wrap_content"
+                android:layout_weight="1" android:layout_marginStart="6dp" />
+        </LinearLayout>
+
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:orientation="horizontal" android:layout_marginBottom="@dimen/space_sm">
+            <include android:id="@+id/cardExpected" layout="@layout/item_stat_card"
+                android:layout_width="0dp" android:layout_height="wrap_content"
+                android:layout_weight="1" android:layout_marginEnd="6dp" />
+            <include android:id="@+id/cardCollected" layout="@layout/item_stat_card"
+                android:layout_width="0dp" android:layout_height="wrap_content"
+                android:layout_weight="1" android:layout_marginStart="6dp" />
+        </LinearLayout>
+
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:orientation="horizontal">
+            <include android:id="@+id/cardResellers" layout="@layout/item_stat_card"
+                android:layout_width="0dp" android:layout_height="wrap_content"
+                android:layout_weight="1" android:layout_marginEnd="6dp" />
+            <View android:layout_width="0dp" android:layout_height="wrap_content"
+                android:layout_weight="1" android:layout_marginStart="6dp" />
+        </LinearLayout>
+
+    </LinearLayout>
+</ScrollView>

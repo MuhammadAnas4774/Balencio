@@ -1,0 +1,146 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:background="@color/surface_50">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:orientation="vertical" android:padding="@dimen/screen_margin">
+
+        <!-- Back + title row -->
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:orientation="horizontal" android:gravity="center_vertical"
+            android:layout_marginBottom="@dimen/space_lg">
+            <ImageView android:id="@+id/ivBack" android:layout_width="40dp" android:layout_height="40dp"
+                android:padding="8dp" android:src="@android:drawable/ic_media_previous"
+                android:tint="@color/purple_600" android:clickable="true" android:focusable="true" />
+            <TextView android:layout_width="0dp" android:layout_height="wrap_content"
+                android:layout_weight="1" android:layout_marginStart="8dp"
+                android:fontFamily="@font/poppins_semibold" android:text="Order Detail"
+                android:textColor="@color/ink_900" android:textSize="@dimen/text_h1" />
+        </LinearLayout>
+
+        <!-- Status chip -->
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:orientation="horizontal" android:gravity="center_vertical"
+            android:layout_marginBottom="@dimen/space_lg">
+            <TextView android:layout_width="0dp" android:layout_height="wrap_content"
+                android:layout_weight="1" android:fontFamily="@font/inter_regular"
+                android:textColor="@color/ink_500" android:text="Status" />
+            <TextView android:id="@+id/tvStatus"
+                android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:background="@drawable/bg_chip_dispatched"
+                android:paddingHorizontal="12dp" android:paddingVertical="4dp"
+                android:fontFamily="@font/inter_medium" android:textColor="@color/status_dispatched"
+                android:text="Dispatched" />
+        </LinearLayout>
+
+        <!-- Receipt card -->
+        <androidx.cardview.widget.CardView android:layout_width="match_parent"
+            android:layout_height="wrap_content" app:cardCornerRadius="@dimen/radius_stat_card"
+            app:cardElevation="@dimen/elevation_card" app:cardBackgroundColor="@color/surface_0"
+            android:layout_marginBottom="@dimen/space_md">
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:orientation="vertical" android:padding="@dimen/space_md">
+
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:orientation="horizontal" android:paddingVertical="6dp">
+                    <TextView android:layout_width="0dp" android:layout_height="wrap_content"
+                        android:layout_weight="1" android:fontFamily="@font/inter_regular"
+                        android:textColor="@color/ink_500" android:text="Tracking ID" />
+                    <TextView android:id="@+id/tvTrackingId" android:layout_width="wrap_content"
+                        android:layout_height="wrap_content" android:fontFamily="@font/inter_medium"
+                        android:textColor="@color/ink_900" android:text="TRK001" />
+                </LinearLayout>
+
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:orientation="horizontal" android:paddingVertical="6dp">
+                    <TextView android:layout_width="0dp" android:layout_height="wrap_content"
+                        android:layout_weight="1" android:fontFamily="@font/inter_regular"
+                        android:textColor="@color/ink_500" android:text="Date" />
+                    <TextView android:id="@+id/tvDate" android:layout_width="wrap_content"
+                        android:layout_height="wrap_content" android:fontFamily="@font/inter_medium"
+                        android:textColor="@color/ink_900" android:text="01 Jan 2024" />
+                </LinearLayout>
+
+                <View android:layout_width="match_parent" android:layout_height="0.5dp"
+                    android:background="@color/ink_100" android:layout_marginVertical="8dp" />
+
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:orientation="horizontal" android:paddingVertical="6dp">
+                    <TextView android:layout_width="0dp" android:layout_height="wrap_content"
+                        android:layout_weight="1" android:fontFamily="@font/inter_regular"
+                        android:textColor="@color/ink_500" android:text="@string/parcel_amount" />
+                    <TextView android:id="@+id/tvParcelAmount" android:layout_width="wrap_content"
+                        android:layout_height="wrap_content" android:fontFamily="@font/poppins_semibold"
+                        android:textColor="@color/ink_900" android:text="Rs. 0" />
+                </LinearLayout>
+
+                <LinearLayout android:id="@+id/rowTax"
+                    android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:orientation="horizontal" android:paddingVertical="6dp">
+                    <TextView android:layout_width="0dp" android:layout_height="wrap_content"
+                        android:layout_weight="1" android:fontFamily="@font/inter_regular"
+                        android:textColor="@color/ink_500" android:text="@string/tax_amount" />
+                    <TextView android:id="@+id/tvTax" android:layout_width="wrap_content"
+                        android:layout_height="wrap_content" android:fontFamily="@font/inter_medium"
+                        android:textColor="@color/error_500" android:text="− Rs. 0" />
+                </LinearLayout>
+
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:orientation="horizontal" android:paddingVertical="6dp">
+                    <TextView android:layout_width="0dp" android:layout_height="wrap_content"
+                        android:layout_weight="1" android:fontFamily="@font/inter_regular"
+                        android:textColor="@color/ink_500" android:text="@string/delivery_charge" />
+                    <TextView android:id="@+id/tvDelivery" android:layout_width="wrap_content"
+                        android:layout_height="wrap_content" android:fontFamily="@font/inter_medium"
+                        android:textColor="@color/error_500" android:text="− Rs. 0" />
+                </LinearLayout>
+
+                <View android:layout_width="match_parent" android:layout_height="0.5dp"
+                    android:background="@color/ink_100" android:layout_marginVertical="8dp" />
+
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:orientation="horizontal" android:paddingVertical="6dp">
+                    <TextView android:layout_width="0dp" android:layout_height="wrap_content"
+                        android:layout_weight="1" android:fontFamily="@font/poppins_semibold"
+                        android:textColor="@color/ink_900" android:text="@string/net_amount" />
+                    <TextView android:id="@+id/tvNetAmount" android:layout_width="wrap_content"
+                        android:layout_height="wrap_content" android:fontFamily="@font/poppins_semibold"
+                        android:textColor="@color/success_500" android:textSize="18sp" android:text="Rs. 0" />
+                </LinearLayout>
+
+                <!-- Reseller section (shown only if reseller order) -->
+                <LinearLayout android:id="@+id/resellerSection"
+                    android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:orientation="vertical" android:visibility="gone">
+                    <View android:layout_width="match_parent" android:layout_height="0.5dp"
+                        android:background="@color/ink_100" android:layout_marginVertical="8dp" />
+                    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                        android:orientation="horizontal" android:paddingVertical="6dp">
+                        <TextView android:layout_width="0dp" android:layout_height="wrap_content"
+                            android:layout_weight="1" android:fontFamily="@font/inter_regular"
+                            android:textColor="@color/ink_500" android:text="@string/reseller_gross_profit" />
+                        <TextView android:id="@+id/tvGrossProfit" android:layout_width="wrap_content"
+                            android:layout_height="wrap_content" android:fontFamily="@font/inter_medium"
+                            android:textColor="@color/ink_900" android:text="Rs. 0" />
+                    </LinearLayout>
+                    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                        android:orientation="horizontal" android:paddingVertical="6dp">
+                        <TextView android:layout_width="0dp" android:layout_height="wrap_content"
+                            android:layout_weight="1" android:fontFamily="@font/poppins_medium"
+                            android:textColor="@color/purple_600" android:text="@string/reseller_net_profit" />
+                        <TextView android:id="@+id/tvResellerNetProfit" android:layout_width="wrap_content"
+                            android:layout_height="wrap_content" android:fontFamily="@font/poppins_semibold"
+                            android:textColor="@color/purple_600" android:text="Rs. 0" />
+                    </LinearLayout>
+                </LinearLayout>
+            </LinearLayout>
+        </androidx.cardview.widget.CardView>
+
+        <!-- Change Status button -->
+        <com.google.android.material.button.MaterialButton android:id="@+id/btnChangeStatus"
+            style="@style/Widget.Balencio.Button.Secondary" android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:text="@string/change_status" />
+
+    </LinearLayout>
+</ScrollView>

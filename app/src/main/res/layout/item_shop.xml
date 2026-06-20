@@ -1,0 +1,180 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.google.android.material.card.MaterialCardView
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginBottom="12dp"
+    app:cardBackgroundColor="@color/purple_900"
+    app:cardCornerRadius="20dp"
+    app:cardElevation="2dp"
+    app:strokeWidth="0dp">
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content">
+
+        <!-- Avatar Background (Peach Rounded Square) -->
+        <com.google.android.material.card.MaterialCardView
+            android:id="@+id/cvAvatar"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:layout_marginStart="16dp"
+            android:layout_marginTop="16dp"
+            app:cardBackgroundColor="@color/peach_400"
+            app:cardCornerRadius="12dp"
+            app:cardElevation="0dp"
+            app:strokeWidth="0dp"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent">
+            
+            <TextView
+                android:id="@+id/tvInitial"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:gravity="center"
+                android:fontFamily="@font/poppins_semibold"
+                android:textColor="@color/purple_900"
+                android:textSize="20sp"
+                android:text="F" />
+        </com.google.android.material.card.MaterialCardView>
+
+        <!-- Shop Name & Phone -->
+        <TextView
+            android:id="@+id/tvShopName"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="12dp"
+            android:fontFamily="@font/poppins_semibold"
+            android:textColor="@android:color/white"
+            android:textSize="16sp"
+            android:text="F And F"
+            app:layout_constraintStart_toEndOf="@id/cvAvatar"
+            app:layout_constraintTop_toTopOf="@id/cvAvatar"
+            app:layout_constraintBottom_toTopOf="@id/tvShopPhone"
+            app:layout_constraintVertical_chainStyle="packed" />
+
+        <TextView
+            android:id="@+id/tvShopPhone"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="2dp"
+            android:fontFamily="@font/inter_medium"
+            android:textColor="#A09CB0"
+            android:textSize="13sp"
+            android:text="03247651247"
+            app:layout_constraintStart_toStartOf="@id/tvShopName"
+            app:layout_constraintTop_toBottomOf="@id/tvShopName"
+            app:layout_constraintBottom_toBottomOf="@id/cvAvatar" />
+
+        <!-- Vertical Divider -->
+        <View
+            android:id="@+id/vVerticalDivider"
+            android:layout_width="1dp"
+            android:layout_height="36dp"
+            android:layout_marginStart="12dp"
+            android:background="#A09CB0"
+            android:alpha="0.3"
+            app:layout_constraintStart_toEndOf="@id/tvShopPhone"
+            app:layout_constraintTop_toTopOf="@id/cvAvatar"
+            app:layout_constraintBottom_toBottomOf="@id/cvAvatar" />
+
+        <!-- Balance Info -->
+        <TextView
+            android:id="@+id/tvBalanceLabel"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="12dp"
+            android:layout_marginEnd="16dp"
+            android:fontFamily="@font/inter_medium"
+            android:textColor="#A09CB0"
+            android:textSize="12sp"
+            android:text="Current Balance"
+            app:layout_constraintStart_toEndOf="@id/vVerticalDivider"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toTopOf="@id/cvAvatar"
+            app:layout_constraintBottom_toTopOf="@id/tvBalance"
+            app:layout_constraintVertical_chainStyle="packed" />
+
+        <TextView
+            android:id="@+id/tvBalance"
+            android:layout_width="0dp"
+            android:layout_height="28dp"
+            android:layout_marginTop="2dp"
+            android:layout_marginEnd="16dp"
+            android:fontFamily="@font/poppins_semibold"
+            android:textColor="@android:color/white"
+            android:maxLines="1"
+            android:gravity="start|center_vertical"
+            android:autoSizeTextType="uniform"
+            android:autoSizeMinTextSize="11sp"
+            android:autoSizeMaxTextSize="20sp"
+            android:autoSizeStepGranularity="1sp"
+            android:text="Rs. 45,250"
+            app:layout_constraintStart_toStartOf="@id/tvBalanceLabel"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/tvBalanceLabel"
+            app:layout_constraintBottom_toBottomOf="@id/cvAvatar" />
+
+        <!-- Horizontal Divider -->
+        <View
+            android:id="@+id/vHorizontalDivider"
+            android:layout_width="match_parent"
+            android:layout_height="1dp"
+            android:layout_marginTop="16dp"
+            android:layout_marginHorizontal="16dp"
+            android:background="#A09CB0"
+            android:alpha="0.2"
+            app:layout_constraintTop_toBottomOf="@id/cvAvatar" />
+
+        <!-- Bottom Section -->
+        <ImageView
+            android:id="@+id/ivWallet"
+            android:layout_width="16dp"
+            android:layout_height="16dp"
+            android:layout_marginStart="16dp"
+            android:layout_marginTop="14dp"
+            android:layout_marginBottom="14dp"
+            android:src="@drawable/ic_wallet"
+            app:tint="@color/peach_400"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/vHorizontalDivider"
+            app:layout_constraintBottom_toBottomOf="parent" />
+
+        <TextView
+            android:id="@+id/tvUpdated"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="8dp"
+            android:fontFamily="@font/inter_medium"
+            android:textColor="#A09CB0"
+            android:textSize="13sp"
+            android:text="Updated just now"
+            app:layout_constraintStart_toEndOf="@id/ivWallet"
+            app:layout_constraintTop_toTopOf="@id/ivWallet"
+            app:layout_constraintBottom_toBottomOf="@id/ivWallet" />
+
+        <!-- Right Arrow Button -->
+        <com.google.android.material.card.MaterialCardView
+            android:id="@+id/cvArrow"
+            android:layout_width="32dp"
+            android:layout_height="32dp"
+            android:layout_marginEnd="16dp"
+            app:cardBackgroundColor="#423C6D"
+            app:cardCornerRadius="8dp"
+            app:cardElevation="0dp"
+            app:strokeWidth="0dp"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toTopOf="@id/ivWallet"
+            app:layout_constraintBottom_toBottomOf="@id/ivWallet">
+            
+            <ImageView
+                android:layout_width="16dp"
+                android:layout_height="16dp"
+                android:layout_gravity="center"
+                android:src="@drawable/ic_arrow_right"
+                app:tint="@color/peach_400" />
+        </com.google.android.material.card.MaterialCardView>
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</com.google.android.material.card.MaterialCardView>
