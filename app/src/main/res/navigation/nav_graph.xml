@@ -1,0 +1,130 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/nav_graph"
+    app:startDestination="@id/dashboardFragment">
+
+    <fragment
+        android:id="@+id/dashboardFragment"
+        android:name="com.balencio.app.ui.dashboard.DashboardFragment"
+        android:label="Dashboard"
+        tools:layout="@layout/fragment_dashboard" />
+
+    <fragment
+        android:id="@+id/shopsFragment"
+        android:name="com.balencio.app.ui.shops.ShopsFragment"
+        android:label="Shops"
+        tools:layout="@layout/fragment_shops">
+        <action
+            android:id="@+id/action_shops_to_addShop"
+            app:destination="@id/addShopFragment" />
+        <action
+            android:id="@+id/action_shops_to_shopDetail"
+            app:destination="@id/shopDetailFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/shopDetailFragment"
+        android:name="com.balencio.app.ui.shops.ShopDetailFragment"
+        android:label="Shop Detail"
+        tools:layout="@layout/fragment_shop_detail">
+        <argument
+            android:name="shopId"
+            app:argType="long" />
+        <action
+            android:id="@+id/action_shopDetail_to_addPurchase"
+            app:destination="@id/addPurchaseFragment" />
+        <action
+            android:id="@+id/action_shopDetail_to_shopTransactions"
+            app:destination="@id/shopTransactionsFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/addShopFragment"
+        android:name="com.balencio.app.ui.shops.AddShopFragment"
+        android:label="Add Shop"
+        tools:layout="@layout/fragment_add_shop" />
+
+    <fragment
+        android:id="@+id/addPurchaseFragment"
+        android:name="com.balencio.app.ui.shops.AddPurchaseFragment"
+        android:label="Add Purchase"
+        tools:layout="@layout/fragment_add_purchase">
+        <argument
+            android:name="shopId"
+            app:argType="long" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/ordersFragment"
+        android:name="com.balencio.app.ui.orders.OrdersFragment"
+        android:label="Orders"
+        tools:layout="@layout/fragment_orders">
+        <action
+            android:id="@+id/action_orders_to_addOrder"
+            app:destination="@id/addOrderFragment" />
+        <action
+            android:id="@+id/action_orders_to_orderDetail"
+            app:destination="@id/orderDetailFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/addOrderFragment"
+        android:name="com.balencio.app.ui.orders.AddOrderFragment"
+        android:label="Add Order"
+        tools:layout="@layout/fragment_add_order" />
+
+    <fragment
+        android:id="@+id/orderDetailFragment"
+        android:name="com.balencio.app.ui.orders.OrderDetailFragment"
+        android:label="Order Detail"
+        tools:layout="@layout/fragment_order_detail">
+        <argument
+            android:name="orderId"
+            app:argType="long" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/resellersFragment"
+        android:name="com.balencio.app.ui.resellers.ResellersFragment"
+        android:label="Resellers"
+        tools:layout="@layout/fragment_resellers">
+        <action
+            android:id="@+id/action_resellers_to_addReseller"
+            app:destination="@id/addResellerFragment" />
+        <action
+            android:id="@+id/action_resellers_to_resellerDetail"
+            app:destination="@id/resellerDetailFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/addResellerFragment"
+        android:name="com.balencio.app.ui.resellers.AddResellerFragment"
+        android:label="Add Reseller"
+        tools:layout="@layout/fragment_add_reseller" />
+
+    <fragment
+        android:id="@+id/resellerDetailFragment"
+        android:name="com.balencio.app.ui.resellers.ResellerDetailFragment"
+        android:label="Reseller Detail"
+        tools:layout="@layout/fragment_reseller_detail">
+        <argument
+            android:name="resellerId"
+            app:argType="long" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/shopTransactionsFragment"
+        android:name="com.balencio.app.ui.shops.ShopTransactionsFragment"
+        android:label="Shop Transactions"
+        tools:layout="@layout/fragment_shop_transactions">
+        <argument
+            android:name="shopId"
+            app:argType="long" />
+        <argument
+            android:name="transactionType"
+            app:argType="integer" />
+    </fragment>
+
+</navigation>
