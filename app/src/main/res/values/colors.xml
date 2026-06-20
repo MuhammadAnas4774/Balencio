@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Brand Palette -->
+    <color name="purple_900">#312C51</color>
+    <color name="purple_600">#48426D</color>
+    <color name="peach_400">#F0C38E</color>
+    <color name="coral_400">#F1AA9B</color>
+
+    <!-- Semantic -->
+    <color name="success_500">#3FA66B</color>
+    <color name="error_500">#E1574C</color>
+
+    <!-- Neutrals -->
+    <color name="surface_0">#FFFFFF</color>
+    <color name="surface_50">#F7F5F2</color>
+    <color name="ink_900">#1E1B33</color>
+    <color name="ink_500">#8884A3</color>
+    <color name="ink_100">#E7E4F0</color>
+
+    <!-- Status Colors -->
+    <color name="status_dispatched">#48426D</color>
+    <color name="status_dispatched_bg">#1A48426D</color>
+    <color name="status_received">#F0C38E</color>
+    <color name="status_received_bg">#1AF0C38E</color>
+    <color name="status_return">#F1AA9B</color>
+    <color name="status_return_bg">#1AF1AA9B</color>
+    <color name="status_paid">#3FA66B</color>
+    <color name="status_paid_bg">#1A3FA66B</color>
+
+    <!-- Payment greens -->
+    <color name="payment_surface_light">#E8F5E9</color>
+    <color name="payment_surface_icon">#C8E6C9</color>
+    <color name="purchase_border">#E0DAF5</color>
+    <color name="payment_border">#A8D5B0</color>
+    <color name="header_scrim">#66312C51</color>
+    <color name="black_08">#14000000</color>
+    <color name="white">#FFFFFF</color>
+</resources>

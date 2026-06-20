@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Spacing (base unit 4dp) -->
+    <dimen name="space_xs">4dp</dimen>
+    <dimen name="space_sm">8dp</dimen>
+    <dimen name="space_md">16dp</dimen>
+    <dimen name="space_lg">24dp</dimen>
+    <dimen name="space_xl">32dp</dimen>
+    <dimen name="space_xxl">48dp</dimen>
+
+    <!-- Screen horizontal margin -->
+    <dimen name="screen_margin">16dp</dimen>
+
+    <!-- Corner radii -->
+    <dimen name="radius_stat_card">20dp</dimen>
+    <dimen name="radius_list_card">16dp</dimen>
+    <dimen name="radius_button">14dp</dimen>
+    <dimen name="radius_input">12dp</dimen>
+    <dimen name="radius_chip">50dp</dimen>
+    <dimen name="radius_bottom_sheet">24dp</dimen>
+
+    <!-- Elevation -->
+    <dimen name="elevation_card">2dp</dimen>
+    <dimen name="elevation_fab">4dp</dimen>
+    <dimen name="elevation_bottom_sheet">8dp</dimen>
+
+    <!-- Bottom nav height -->
+    <dimen name="bottom_nav_height">64dp</dimen>
+
+    <!-- Status dot -->
+    <dimen name="status_dot_size">8dp</dimen>
+
+    <!-- Avatar -->
+    <dimen name="avatar_size">44dp</dimen>
+
+    <!-- Chip height -->
+    <dimen name="chip_height">28dp</dimen>
+
+    <!-- Min touch target -->
+    <dimen name="touch_target_min">48dp</dimen>
+
+    <!-- Typography sizes -->
+    <dimen name="text_display">28sp</dimen>
+    <dimen name="text_h1">22sp</dimen>
+    <dimen name="text_h2">18sp</dimen>
+    <dimen name="text_body">14sp</dimen>
+    <dimen name="text_figure_lg">24sp</dimen>
+    <dimen name="text_figure_md">18sp</dimen>
+    <dimen name="text_caption">12sp</dimen>
+    <dimen name="text_button">14sp</dimen>
+
+    <!-- Hero card -->
+    <dimen name="hero_card_padding">24dp</dimen>
+    <dimen name="hero_figure_size">36sp</dimen>
+</resources>

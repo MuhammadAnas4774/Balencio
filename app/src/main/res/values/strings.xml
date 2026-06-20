@@ -1,0 +1,117 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Balencio</string>
+    <string name="tagline">Calculate · Track · Grow</string>
+
+    <!-- Auth -->
+    <string name="login">Login</string>
+    <string name="signup">Sign Up</string>
+    <string name="create_account">Create Account</string>
+    <string name="full_name">Full Name</string>
+    <string name="phone_number">Phone Number</string>
+    <string name="email">Email Address</string>
+    <string name="password">Password</string>
+    <string name="confirm_password">Confirm Password</string>
+    <string name="no_account">Don\'t have an account? Sign up</string>
+    <string name="have_account">Already have an account? Login</string>
+    <string name="get_started">Get Started</string>
+    <string name="skip">Skip</string>
+
+    <!-- Errors -->
+    <string name="error_phone_invalid">Enter a valid Pakistani number (03XXXXXXXXX or +923XXXXXXXXX)</string>
+    <string name="error_email_invalid">Enter a valid email address</string>
+    <string name="error_password_short">Password must be at least 6 characters</string>
+    <string name="error_password_mismatch">Passwords do not match</string>
+    <string name="error_field_required">This field is required</string>
+    <string name="error_login_failed">Incorrect phone/email or password</string>
+    <string name="error_account_exists">An account with this phone or email already exists</string>
+
+    <!-- Nav -->
+    <string name="nav_dashboard">Dashboard</string>
+    <string name="nav_shops">Shops</string>
+    <string name="nav_orders">Orders</string>
+    <string name="nav_resellers">Resellers</string>
+
+    <!-- Dashboard -->
+    <string name="net_position">Net Business Position</string>
+    <string name="total_parcels">Total Parcels</string>
+    <string name="payable_shops">Payable to Shops</string>
+    <string name="reseller_profit_owed">Reseller Profit Owed</string>
+    <string name="expected_receivable">Expected Receivable</string>
+    <string name="already_collected">Already Collected</string>
+    <string name="as_of_now">Live figures — updated instantly</string>
+
+    <!-- Shops -->
+    <string name="add_shop">Add Shop</string>
+    <string name="shop_name">Shop Name</string>
+    <string name="account_number">Account Number</string>
+    <string name="balance">Balance</string>
+    <string name="purchases">Purchases</string>
+    <string name="payments">Payments</string>
+    <string name="add_purchase">Add Purchase</string>
+    <string name="record_payment">Record Payment</string>
+    <string name="product_name">Product Name</string>
+    <string name="quantity">Quantity</string>
+    <string name="total_amount">Total Amount (Rs.)</string>
+    <string name="payment_amount">Payment Amount (Rs.)</string>
+    <string name="payment_date">Payment Date</string>
+    <string name="no_shops">No shops yet. Tap + to add your first shop.</string>
+    <string name="no_purchases">No purchases recorded yet.</string>
+    <string name="no_payments">No payments recorded yet.</string>
+
+    <!-- Orders -->
+    <string name="add_order">Add Order</string>
+    <string name="tracking_id">Tracking ID</string>
+    <string name="order_date">Order Date</string>
+    <string name="weight_kg">Weight (kg)</string>
+    <string name="parcel_amount">Parcel Amount (Rs.)</string>
+    <string name="real_amount">Real Amount (Rs.)</string>
+    <string name="dispatched_by">Dispatched By</string>
+    <string name="myself">Myself</string>
+    <string name="reseller">Reseller</string>
+    <string name="status">Status</string>
+    <string name="dispatched">Dispatched</string>
+    <string name="received">Received</string>
+    <string name="returned">Return</string>
+    <string name="paid">Paid</string>
+    <string name="net_amount">Net Amount</string>
+    <string name="tax_amount">Tax (4%%)</string>
+    <string name="delivery_charge">Delivery Charge</string>
+    <string name="subtotal">Subtotal (filtered)</string>
+    <string name="no_orders">No orders yet. Tap + to log your first parcel.</string>
+    <string name="filter_all">All</string>
+
+    <!-- Resellers -->
+    <string name="add_reseller">Add Reseller</string>
+    <string name="reseller_name">Reseller Name</string>
+    <string name="address">Address</string>
+    <string name="payable_profit">Payable Profit</string>
+    <string name="settle_payment">Settle Payment</string>
+    <string name="payout_amount">Payout Amount (Rs.)</string>
+    <string name="payable_now">Payable Now</string>
+    <string name="expected_pending">Expected — Not Yet Payable</string>
+    <string name="no_resellers">No resellers yet. Tap + to add one.</string>
+    <string name="reseller_gross_profit">Gross Profit (this order)</string>
+    <string name="reseller_net_profit">Reseller Net Profit</string>
+
+    <!-- Common -->
+    <string name="save">Save</string>
+    <string name="cancel">Cancel</string>
+    <string name="delete">Delete</string>
+    <string name="confirm">Confirm</string>
+    <string name="rs_prefix">Rs. </string>
+    <string name="payment_recorded">Payment recorded successfully</string>
+    <string name="payout_settled">Payout settled successfully</string>
+    <string name="order_saved">Order saved</string>
+    <string name="shop_saved">Shop saved</string>
+    <string name="select_reseller">Select Reseller</string>
+    <string name="change_status">Change Status</string>
+
+    <!-- Onboarding -->
+    <string name="onboarding_title_1">Track Your Shops</string>
+    <string name="onboarding_desc_1">Log purchases from every shop and track exactly what you owe them in real time.</string>
+    <string name="onboarding_title_2">Manage Orders</string>
+    <string name="onboarding_desc_2">Record every COD parcel, apply tax and delivery deductions automatically, and track status from dispatch to payment.</string>
+    <string name="onboarding_title_3">Pay Your Resellers</string>
+    <string name="onboarding_desc_3">See each reseller\'s profit after deductions, and settle payouts with a single tap.</string>
+</resources>

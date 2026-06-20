@@ -1,0 +1,178 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <style name="Theme.Balencio" parent="Theme.Material3.Light.NoActionBar">
+        <!-- Brand colors -->
+        <item name="colorPrimary">@color/purple_600</item>
+        <item name="colorPrimaryVariant">@color/purple_900</item>
+        <item name="colorOnPrimary">@color/surface_0</item>
+        <item name="colorSecondary">@color/peach_400</item>
+        <item name="colorOnSecondary">@color/purple_900</item>
+        <item name="colorSurface">@color/surface_0</item>
+        <item name="colorOnSurface">@color/ink_900</item>
+        <item name="android:colorBackground">@color/surface_50</item>
+        <item name="colorError">@color/error_500</item>
+
+        <!-- Shape -->
+        <item name="shapeAppearanceMediumComponent">@style/ShapeAppearance.Balencio.Medium</item>
+        <item name="shapeAppearanceLargeComponent">@style/ShapeAppearance.Balencio.Large</item>
+
+        <!-- Typography -->
+        <item name="textAppearanceHeadlineLarge">@style/TextAppearance.Balencio.Display</item>
+        <item name="textAppearanceHeadlineMedium">@style/TextAppearance.Balencio.H1</item>
+        <item name="textAppearanceHeadlineSmall">@style/TextAppearance.Balencio.H2</item>
+        <item name="textAppearanceBodyLarge">@style/TextAppearance.Balencio.BodyStrong</item>
+        <item name="textAppearanceBodyMedium">@style/TextAppearance.Balencio.Body</item>
+        <item name="textAppearanceLabelLarge">@style/TextAppearance.Balencio.Button</item>
+
+        <!-- Ripple -->
+        <item name="colorControlHighlight">#1F48426D</item>
+    </style>
+
+    <!-- Splash Theme (full-bleed purple) -->
+    <style name="Theme.Balencio.Splash" parent="Theme.Balencio">
+        <item name="android:colorBackground">@color/purple_900</item>
+        <item name="android:windowFullscreen">true</item>
+        <item name="android:statusBarColor">@color/purple_900</item>
+        <item name="android:navigationBarColor">@color/purple_900</item>
+    </style>
+
+    <!-- Shape Appearances -->
+    <style name="ShapeAppearance.Balencio.Medium" parent="">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">@dimen/radius_list_card</item>
+    </style>
+
+    <style name="ShapeAppearance.Balencio.Large" parent="">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">@dimen/radius_stat_card</item>
+    </style>
+
+    <!-- Typography -->
+    <style name="TextAppearance.Balencio.Display" parent="TextAppearance.Material3.HeadlineLarge">
+        <item name="fontFamily">@font/poppins_semibold</item>
+        <item name="android:textSize">@dimen/text_display</item>
+        <item name="android:textColor">@color/ink_900</item>
+    </style>
+
+    <style name="TextAppearance.Balencio.H1" parent="TextAppearance.Material3.HeadlineMedium">
+        <item name="fontFamily">@font/poppins_semibold</item>
+        <item name="android:textSize">@dimen/text_h1</item>
+        <item name="android:textColor">@color/ink_900</item>
+    </style>
+
+    <style name="TextAppearance.Balencio.H2" parent="TextAppearance.Material3.HeadlineSmall">
+        <item name="fontFamily">@font/poppins_medium</item>
+        <item name="android:textSize">@dimen/text_h2</item>
+        <item name="android:textColor">@color/ink_900</item>
+    </style>
+
+    <style name="TextAppearance.Balencio.BodyStrong" parent="TextAppearance.Material3.BodyLarge">
+        <item name="fontFamily">@font/inter_medium</item>
+        <item name="android:textSize">@dimen/text_body</item>
+        <item name="android:textColor">@color/ink_900</item>
+    </style>
+
+    <style name="TextAppearance.Balencio.Body" parent="TextAppearance.Material3.BodyMedium">
+        <item name="fontFamily">@font/inter_regular</item>
+        <item name="android:textSize">@dimen/text_body</item>
+        <item name="android:textColor">@color/ink_900</item>
+    </style>
+
+    <style name="TextAppearance.Balencio.Figure" parent="TextAppearance.Material3.BodyLarge">
+        <item name="fontFamily">@font/poppins_semibold</item>
+        <item name="android:textSize">@dimen/text_figure_md</item>
+    </style>
+
+    <style name="TextAppearance.Balencio.FigureLarge" parent="TextAppearance.Material3.HeadlineLarge">
+        <item name="fontFamily">@font/poppins_semibold</item>
+        <item name="android:textSize">@dimen/hero_figure_size</item>
+    </style>
+
+    <style name="TextAppearance.Balencio.Button" parent="TextAppearance.Material3.LabelLarge">
+        <item name="fontFamily">@font/poppins_medium</item>
+        <item name="android:textSize">@dimen/text_button</item>
+    </style>
+
+    <style name="TextAppearance.Balencio.Caption" parent="TextAppearance.Material3.BodySmall">
+        <item name="fontFamily">@font/inter_regular</item>
+        <item name="android:textSize">@dimen/text_caption</item>
+        <item name="android:textColor">@color/ink_500</item>
+    </style>
+
+    <!-- Button Styles -->
+    <style name="Widget.Balencio.Button.Primary" parent="Widget.Material3.Button">
+        <item name="android:backgroundTint">@color/peach_400</item>
+        <item name="android:textColor">@color/purple_900</item>
+        <item name="cornerRadius">@dimen/radius_button</item>
+        <item name="android:minHeight">@dimen/touch_target_min</item>
+        <item name="android:textAppearance">@style/TextAppearance.Balencio.Button</item>
+    </style>
+
+    <style name="Widget.Balencio.Button.Secondary" parent="Widget.Material3.Button">
+        <item name="android:backgroundTint">@color/purple_600</item>
+        <item name="android:textColor">@color/surface_0</item>
+        <item name="cornerRadius">@dimen/radius_button</item>
+        <item name="android:minHeight">@dimen/touch_target_min</item>
+        <item name="android:textAppearance">@style/TextAppearance.Balencio.Button</item>
+    </style>
+
+    <style name="Widget.Balencio.Button.Outline" parent="Widget.Material3.Button.OutlinedButton">
+        <item name="strokeColor">@color/purple_600</item>
+        <item name="android:textColor">@color/purple_600</item>
+        <item name="cornerRadius">@dimen/radius_button</item>
+        <item name="android:minHeight">@dimen/touch_target_min</item>
+        <item name="android:textAppearance">@style/TextAppearance.Balencio.Button</item>
+    </style>
+
+    <style name="Widget.Balencio.Button.Payment" parent="Widget.Material3.Button">
+        <item name="android:backgroundTint">@color/success_500</item>
+        <item name="android:textColor">@color/surface_0</item>
+        <item name="cornerRadius">@dimen/radius_button</item>
+        <item name="android:minHeight">@dimen/touch_target_min</item>
+        <item name="android:textAppearance">@style/TextAppearance.Balencio.Button</item>
+    </style>
+
+    <!-- Input Style -->
+    <style name="Widget.Balencio.TextInputLayout" parent="Widget.Material3.TextInputLayout.OutlinedBox">
+        <item name="boxStrokeColor">@color/input_stroke_color</item>
+        <item name="boxCornerRadiusTopStart">@dimen/radius_input</item>
+        <item name="boxCornerRadiusTopEnd">@dimen/radius_input</item>
+        <item name="boxCornerRadiusBottomStart">@dimen/radius_input</item>
+        <item name="boxCornerRadiusBottomEnd">@dimen/radius_input</item>
+        <item name="hintTextColor">@color/purple_600</item>
+    </style>
+
+    <style name="Widget.Balencio.TextInputLayout.Line" parent="Widget.Material3.TextInputLayout.FilledBox">
+        <item name="boxBackgroundColor">@android:color/transparent</item>
+        <item name="boxStrokeColor">@color/purple_600</item>
+        <item name="boxStrokeWidth">1dp</item>
+        <item name="boxStrokeWidthFocused">2dp</item>
+        <item name="hintTextColor">@color/purple_600</item>
+    </style>
+
+    <style name="Widget.Balencio.TextInputLayout.Payment" parent="Widget.Balencio.TextInputLayout.Line">
+        <item name="boxBackgroundColor">@color/payment_surface_light</item>
+        <item name="boxStrokeColor">@color/success_500</item>
+        <item name="hintTextColor">@color/success_500</item>
+    </style>
+
+    <!-- Card Styles -->
+    <style name="Widget.Balencio.Card.Hero" parent="Widget.Material3.CardView.Elevated">
+        <item name="cardBackgroundColor">@color/purple_900</item>
+        <item name="cardCornerRadius">@dimen/radius_stat_card</item>
+        <item name="cardElevation">@dimen/elevation_card</item>
+    </style>
+
+    <style name="Widget.Balencio.Card.Stat" parent="Widget.Material3.CardView.Elevated">
+        <item name="cardBackgroundColor">@color/surface_0</item>
+        <item name="cardCornerRadius">@dimen/radius_stat_card</item>
+        <item name="cardElevation">@dimen/elevation_card</item>
+    </style>
+
+    <style name="Widget.Balencio.Card.List" parent="Widget.Material3.CardView.Elevated">
+        <item name="cardBackgroundColor">@color/surface_0</item>
+        <item name="cardCornerRadius">@dimen/radius_list_card</item>
+        <item name="cardElevation">0.5dp</item>
+    </style>
+</resources>
