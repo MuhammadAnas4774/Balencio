@@ -1,0 +1,19 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="400dp"
+    android:height="40dp"
+    android:viewportWidth="100"
+    android:viewportHeight="40">
+
+    <!-- The mask matching the main background (surface_50), creating the wave cutout for the purple header -->
+    <path
+        android:fillColor="@color/surface_50"
+        android:pathData="M 0,20 C 30,40 70,5 100,25 L 100,40 L 0,40 Z" />
+
+    <!-- The light purple line hovering above the wave -->
+    <path
+        android:strokeColor="#7A6FA8"
+        android:strokeWidth="1.2"
+        android:fillColor="@android:color/transparent"
+        android:pathData="M 0,16 C 30,36 70,1 100,21" />
+
+</vector>

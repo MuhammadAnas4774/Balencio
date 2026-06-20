@@ -1,0 +1,16 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="400dp"
+    android:height="200dp"
+    android:viewportWidth="100"
+    android:viewportHeight="100">
+    <!-- Solid purple background wave -->
+    <path
+        android:fillColor="@color/purple_900"
+        android:pathData="M 0,0 L 100,0 L 100,60 C 70,110 30,30 0,70 Z" />
+    
+    <!-- Decorative peach wave overlay -->
+    <path
+        android:fillColor="@color/peach_400"
+        android:fillAlpha="0.15"
+        android:pathData="M 0,0 L 100,0 L 100,50 C 60,90 20,40 0,60 Z" />
+</vector>

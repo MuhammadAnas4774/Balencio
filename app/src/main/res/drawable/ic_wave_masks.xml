@@ -1,0 +1,12 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="400dp"
+    android:height="60dp"
+    android:viewportWidth="100"
+    android:viewportHeight="60">
+
+    <!-- White (surface_50) mask covering the bottom part to shape the header into a wave -->
+    <path
+        android:fillColor="@color/surface_50"
+        android:pathData="M 0,60 L 100,60 L 100,30 C 70,60 30,10 0,40 Z" />
+
+</vector>

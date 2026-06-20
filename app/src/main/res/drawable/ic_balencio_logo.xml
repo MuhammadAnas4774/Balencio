@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Balencio logo mark: 3D "B" built from box + bar chart + arrow -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="96dp"
+    android:height="96dp"
+    android:viewportWidth="96"
+    android:viewportHeight="96">
+
+    <!-- Background circle -->
+    <path
+        android:fillColor="#312C51"
+        android:pathData="M48,48 m-48,0 a48,48 0 1,0 96,0 a48,48 0 1,0 -96,0" />
+
+    <!-- Box base (peach) -->
+    <path
+        android:fillColor="#F0C38E"
+        android:pathData="M24,52 L48,64 L72,52 L72,68 L48,80 L24,68 Z" />
+
+    <!-- Box top-left panel -->
+    <path
+        android:fillColor="#E8B678"
+        android:pathData="M24,52 L48,40 L48,64 L24,52 Z" />
+
+    <!-- Box top-right panel -->
+    <path
+        android:fillColor="#F5CF9E"
+        android:pathData="M48,40 L72,52 L72,52 L48,64 Z" />
+
+    <!-- Box lid line -->
+    <path
+        android:fillColor="#312C51"
+        android:strokeColor="#312C51"
+        android:strokeWidth="1.5"
+        android:pathData="M24,52 L48,40 L72,52" />
+
+    <!-- Bar chart bars (purple/600) -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:fillAlpha="0.9"
+        android:pathData="M30,48 L34,48 L34,36 L30,36 Z" />
+    <path
+        android:fillColor="#FFFFFF"
+        android:fillAlpha="0.9"
+        android:pathData="M37,48 L41,48 L41,30 L37,30 Z" />
+    <path
+        android:fillColor="#F0C38E"
+        android:pathData="M44,48 L48,48 L48,22 L44,22 Z" />
+
+    <!-- Rising arrow -->
+    <path
+        android:fillColor="#F0C38E"
+        android:pathData="M50,24 L58,16 L58,21 L66,21 L66,26 L58,26 L58,31 Z" />
+
+</vector>

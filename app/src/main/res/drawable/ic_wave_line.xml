@@ -1,0 +1,13 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="400dp"
+    android:height="60dp"
+    android:viewportWidth="100"
+    android:viewportHeight="60">
+  <!-- Thin purple wave line matching the exact shape of the header wave mask -->
+  <path
+      android:pathData="M 0,40 C 30,10 70,60 100,30"
+      android:strokeColor="#5A4A8A"
+      android:strokeWidth="1.5"
+      android:strokeLineCap="round"
+      android:fillColor="#00000000" />
+</vector>
