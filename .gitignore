@@ -1,0 +1,18 @@
+﻿# Built outputs
+/build/
+/app/build/
+
+# Gradle wrapper
+.gradle/
+
+# IDE files
+.idea/
+*.iml
+*.iws
+
+# Local secrets
+local.properties
+
+# OS
+.DS_Store
+Thumbs.db
