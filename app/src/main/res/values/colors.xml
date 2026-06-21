@@ -9,6 +9,8 @@
     <!-- Semantic -->
     <color name="success_500">#3FA66B</color>
     <color name="error_500">#E1574C</color>
+    <color name="error_surface_light">#FFEBEE</color>
+    <color name="error_surface_icon">#FFCDD2</color>
 
     <!-- Neutrals -->
     <color name="surface_0">#FFFFFF</color>
