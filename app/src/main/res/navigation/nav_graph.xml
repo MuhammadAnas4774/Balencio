@@ -9,7 +9,17 @@
         android:id="@+id/dashboardFragment"
         android:name="com.balencio.app.ui.dashboard.DashboardFragment"
         android:label="Dashboard"
-        tools:layout="@layout/fragment_dashboard" />
+        tools:layout="@layout/fragment_dashboard">
+        <action
+            android:id="@+id/action_dashboard_to_debtDetails"
+            app:destination="@id/debtDetailsFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/debtDetailsFragment"
+        android:name="com.balencio.app.ui.dashboard.DebtDetailsFragment"
+        android:label="Debt Details"
+        tools:layout="@layout/fragment_debt_details" />
 
     <fragment
         android:id="@+id/shopsFragment"
