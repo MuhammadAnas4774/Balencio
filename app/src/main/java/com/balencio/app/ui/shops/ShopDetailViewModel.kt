@@ -33,6 +33,11 @@ class ShopDetailViewModel(private val repo: ShopRepository, private val shopId: 
         repo.recordPayment(shopId, amount, datePaid)
     }
 
+    fun deleteShop(onDeleted: () -> Unit) = viewModelScope.launch {
+        shop.value?.let { repo.deleteShop(it) }
+        onDeleted()
+    }
+
     class Factory(private val ctx: Context, private val shopId: Long) : ViewModelProvider.Factory {
         override fun <T : ViewModel> create(modelClass: Class<T>): T {
             val db = BalencioDatabase.getDatabase(ctx)

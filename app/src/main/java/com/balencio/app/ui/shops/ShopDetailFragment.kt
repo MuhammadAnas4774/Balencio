@@ -9,6 +9,7 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.view.Window
+import androidx.appcompat.app.AlertDialog
 import androidx.core.widget.doOnTextChanged
 import androidx.core.content.ContextCompat
 import androidx.fragment.app.Fragment
@@ -47,6 +48,8 @@ class ShopDetailFragment : Fragment() {
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         b.ivBack.setOnClickListener { findNavController().popBackStack() }
+
+        b.btnDeleteShop.setOnClickListener { showDeleteConfirmation() }
 
         vm.shop.observe(viewLifecycleOwner) { shop ->
             b.tvShopName.text = shop.shopName
@@ -90,7 +93,11 @@ class ShopDetailFragment : Fragment() {
         b.rvPurchases.layoutManager = LinearLayoutManager(requireContext())
         b.rvPurchases.adapter = purAdapter
         b.rvPurchases.isNestedScrollingEnabled = false
-        vm.purchases.observe(viewLifecycleOwner) { purAdapter.submitList(it.take(2)) }
+        vm.purchases.observe(viewLifecycleOwner) { list ->
+            val preview = list.take(2)
+            purAdapter.submitList(preview)
+            b.emptyPurchases.visibility = if (preview.isEmpty()) View.VISIBLE else View.GONE
+        }
 
         // Payments list
         val payAdapter = object : ListAdapter<ShopPayment, RecyclerView.ViewHolder>(object : DiffUtil.ItemCallback<ShopPayment>() {
@@ -110,7 +117,11 @@ class ShopDetailFragment : Fragment() {
         b.rvPayments.layoutManager = LinearLayoutManager(requireContext())
         b.rvPayments.adapter = payAdapter
         b.rvPayments.isNestedScrollingEnabled = false
-        vm.payments.observe(viewLifecycleOwner) { payAdapter.submitList(it.take(1)) }
+        vm.payments.observe(viewLifecycleOwner) { list ->
+            val preview = list.take(1)
+            payAdapter.submitList(preview)
+            b.emptyPayments.visibility = if (preview.isEmpty()) View.VISIBLE else View.GONE
+        }
 
         b.btnAddPurchase.setOnClickListener {
             val action = ShopDetailFragmentDirections.actionShopDetailToAddPurchase(args.shopId)
@@ -177,6 +188,28 @@ class ShopDetailFragment : Fragment() {
             }
             vm.recordPayment(amt, selectedDate)
             Snackbar.make(b.root, getString(R.string.payment_recorded), Snackbar.LENGTH_SHORT).show()
+            dialog.dismiss()
+        }
+
+        dialog.show()
+    }
+
+    private fun showDeleteConfirmation() {
+        val shopName = vm.shop.value?.shopName ?: "this shop"
+        val dialogBinding = com.balencio.app.databinding.DialogDeleteShopBinding.inflate(layoutInflater)
+        
+        dialogBinding.tvDeleteMessage.text = "Are you sure you want to delete \"$shopName\"? All purchases and payments will be permanently removed."
+        
+        val dialog = Dialog(requireContext()).apply {
+            requestWindowFeature(Window.FEATURE_NO_TITLE)
+            setContentView(dialogBinding.root)
+            window?.setBackgroundDrawable(ColorDrawable(Color.TRANSPARENT))
+            window?.setLayout(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT)
+        }
+
+        dialogBinding.btnCancel.setOnClickListener { dialog.dismiss() }
+        dialogBinding.btnDelete.setOnClickListener {
+            vm.deleteShop { findNavController().popBackStack() }
             dialog.dismiss()
         }
 

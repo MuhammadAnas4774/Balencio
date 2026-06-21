@@ -72,7 +72,10 @@ class ShopTransactionsFragment : Fragment() {
                 }
             }
             binding.rvTransactions.adapter = purAdapter
-            vm.filteredPurchases.observe(viewLifecycleOwner) { purAdapter.submitList(it) }
+            vm.filteredPurchases.observe(viewLifecycleOwner) { list ->
+                purAdapter.submitList(list)
+                binding.emptyTransactions.visibility = if (list.isEmpty()) View.VISIBLE else View.GONE
+            }
         } else {
             binding.tvTitle.text = "All Payments"
             val payAdapter = object : ListAdapter<ShopPayment, RecyclerView.ViewHolder>(object : DiffUtil.ItemCallback<ShopPayment>() {
@@ -90,7 +93,10 @@ class ShopTransactionsFragment : Fragment() {
                 }
             }
             binding.rvTransactions.adapter = payAdapter
-            vm.filteredPayments.observe(viewLifecycleOwner) { payAdapter.submitList(it) }
+            vm.filteredPayments.observe(viewLifecycleOwner) { list ->
+                payAdapter.submitList(list)
+                binding.emptyTransactions.visibility = if (list.isEmpty()) View.VISIBLE else View.GONE
+            }
         }
     }
 
@@ -103,6 +109,11 @@ class ShopTransactionsFragment : Fragment() {
         binding.ivDateFilterCalendar.setColorFilter(green)
         binding.tvDateFilterValue.setTextColor(green)
         binding.ivDateFilterArrow.setColorFilter(green)
+        // Update empty state icon/colours for payments
+        binding.emptyTransactionsIconCard.setCardBackgroundColor(ContextCompat.getColor(ctx, R.color.payment_surface_light))
+        binding.emptyTransactionsIcon.setImageResource(R.drawable.ic_wallet)
+        binding.emptyTransactionsIcon.setColorFilter(green)
+        binding.tvEmptySubtitle.text = "No payments recorded for this period"
     }
 
     private fun setupDateFilter() {
