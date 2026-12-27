@@ -18,6 +18,7 @@ import com.balencio.app.ui.kit.DateRangeChip
 import com.balencio.app.ui.kit.Dates
 import com.balencio.app.ui.kit.Money
 import com.balencio.app.ui.kit.Rows
+import com.balencio.app.ui.kit.belowCamera
 import com.balencio.app.ui.kit.modelOf
 import com.balencio.app.ui.kit.open
 
@@ -30,6 +31,7 @@ class OrdersFragment : Fragment(R.layout.fragment_orders) {
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         val b = FragmentOrdersBinding.bind(view)
+        b.top.belowCamera()
         val rows = Rows(ItemSlipBinding::inflate, { slip: Slip -> slip.row.order.id }) { show(it) }
         b.list.adapter = rows
 

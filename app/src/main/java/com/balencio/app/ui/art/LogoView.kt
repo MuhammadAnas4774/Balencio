@@ -28,6 +28,13 @@ class LogoView @JvmOverloads constructor(context: Context, attrs: AttributeSet? 
     private val settle = OvershootInterpolator(1.6f)
     private val through = PathInterpolator(0.65f, 0f, 0.2f, 1f)
 
+    private val b = sprite(11f, 1f, 87f, 97.5f) {
+        it.drawPath(outer, ink.fill(ink.white))
+        it.drawPath(inner, ink.fill(ink.mist))
+        it.drawPath(holes, ink.fill(ink.purple))
+    }
+    private val parcel = sprite(-20f, -20f, 20f, 20f) { ink.parcel(it, 0f, 0f, 15.5f, ink.peach, edge = ink.purple) }
+
     init { setOnClickListener { replay() } }
 
     override fun paint(on: Canvas) {
@@ -38,9 +45,7 @@ class LogoView @JvmOverloads constructor(context: Context, attrs: AttributeSet? 
         val size = 0.9f + 0.1f * letter
         on.save()
         on.scale(size, size, 48f, 50f)
-        on.drawPath(outer, ink.fill(ink.white, letter))
-        on.drawPath(inner, ink.fill(ink.mist, letter))
-        on.drawPath(holes, ink.fill(gap, letter))
+        on.put(b, letter)
         on.restore()
 
         // Each bar starts a little sooner after the last, like a wave.
@@ -53,7 +58,7 @@ class LogoView @JvmOverloads constructor(context: Context, attrs: AttributeSet? 
         }
 
         val drop = part(170, 420, settle)
-        ink.parcel(on, 43.5f, 33f - 20f * (1 - drop), 15.5f, ink.peach, part(170, 160), edge = gap)
+        on.put(parcel, 43.5f, 33f - 20f * (1 - drop), alpha = part(170, 160))
 
         // The line, then its head, which lands as the line gets there. Both gaps go down first,
         // so the head joins the line instead of being cut off from it.

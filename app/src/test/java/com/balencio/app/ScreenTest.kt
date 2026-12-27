@@ -34,7 +34,6 @@ import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
 import org.robolectric.shadows.ShadowDialog
-import org.robolectric.shadows.ShadowPopupMenu
 import java.io.File
 import java.util.GregorianCalendar
 
@@ -136,10 +135,7 @@ abstract class ScreenTest {
     /** Picks from the menu behind the three dots. */
     protected fun menu(@StringRes item: Int) {
         tap(R.id.action)
-        val menu = ShadowPopupMenu.getLatestPopupMenu().menu
-        val row = (0 until menu.size()).map(menu::getItem).first { it.title == word(item) }
-        menu.performIdentifierAction(row.itemId, 0)
-        settle()
+        tapWords(word(item))
     }
 
     /** The rows of a list. Its layout knows which ones are only still fading out. */

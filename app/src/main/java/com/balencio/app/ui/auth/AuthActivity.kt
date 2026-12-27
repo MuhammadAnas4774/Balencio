@@ -3,20 +3,22 @@ package com.balencio.app.ui.auth
 import android.content.Intent
 import android.os.Bundle
 import androidx.activity.viewModels
-import androidx.appcompat.app.AppCompatActivity
 import androidx.core.content.edit
 import androidx.navigation.fragment.NavHostFragment
 import com.balencio.app.R
 import com.balencio.app.databinding.ActivityAuthBinding
 import com.balencio.app.ui.MainActivity
+import com.balencio.app.ui.kit.FullScreenActivity
 
-class AuthActivity : AppCompatActivity() {
+class AuthActivity : FullScreenActivity() {
 
     private val vm: AuthViewModel by viewModels()
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        setContentView(ActivityAuthBinding.inflate(layoutInflater).root)
+        val page = ActivityAuthBinding.inflate(layoutInflater).root
+        setContentView(page)
+        fit(page)
 
         // Set every time, because this is also what brings the open page back after the phone turns.
         val nav = (supportFragmentManager.findFragmentById(R.id.auth_nav_host) as NavHostFragment).navController

@@ -20,6 +20,7 @@ import com.balencio.app.data.model.OrderStatus
 import com.balencio.app.databinding.FragmentOrderBinding
 import com.balencio.app.databinding.ItemMoneyLineBinding
 import com.balencio.app.ui.kit.Dates
+import com.balencio.app.ui.kit.ask
 import com.balencio.app.ui.kit.askToDelete
 import com.balencio.app.ui.kit.label
 import com.balencio.app.ui.kit.nav
@@ -94,9 +95,9 @@ class OrderFragment : Fragment(R.layout.fragment_order) {
             b.other.setOnClickListener { setStatus(order, OrderStatus.DISPATCHED) }
         }
 
-        b.header.action.setOnClickListener { anchor ->
+        b.header.action.setOnClickListener {
             showMenu(
-                anchor,
+                order.trackingId,
                 R.string.edit to { open(R.id.orderFormFragment, bundleOf("orderId" to order.id)) },
                 R.string.change_status to { chooseStatus(order) },
                 R.string.delete to { delete(order) }
@@ -126,7 +127,7 @@ class OrderFragment : Fragment(R.layout.fragment_order) {
                 }
             }
             .setNegativeButton(R.string.go_back, null)
-            .show()
+            .ask()
     }
 
     private fun delete(order: Order) = askToDelete(

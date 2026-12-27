@@ -66,7 +66,7 @@ fun Fragment.askBeforeLeaving(isChanged: () -> Boolean) {
                 .setMessage(R.string.leave_text)
                 .setNegativeButton(R.string.leave_stay, null)
                 .setPositiveButton(R.string.leave_go) { _, _ -> leave() }
-                .show()
+                .ask()
         }
     })
 }

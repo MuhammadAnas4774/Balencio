@@ -24,6 +24,7 @@ import com.balencio.app.ui.home.PayeeKind
 import com.balencio.app.ui.kit.FormViewModel
 import com.balencio.app.ui.kit.Money
 import com.balencio.app.ui.kit.Sheet
+import com.balencio.app.ui.kit.ask
 import com.balencio.app.ui.kit.bindForm
 import com.balencio.app.ui.kit.isOwed
 import com.balencio.app.ui.kit.open
@@ -162,7 +163,7 @@ class PaySheet : Sheet<SheetPayBinding>(SheetPayBinding::inflate) {
             .setMessage(getString(R.string.advance_question, Money.rs(extra), payee.name))
             .setNegativeButton(R.string.go_back, null)
             .setPositiveButton(R.string.save_advance) { _, _ -> vm.save(amount, b.date.date) }
-            .show()
+            .ask()
     }
 
     private fun delete(payment: Payment) {

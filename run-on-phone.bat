@@ -25,13 +25,15 @@ if errorlevel 1 (
 )
 
 echo Building Balencio and putting it on your phone...
-call gradlew.bat installDebug --console=plain -q
+call gradlew.bat installPhone --console=plain -q
 if errorlevel 1 (
   echo.
   echo It did not build or install. The reason is written above.
   goto :failed
 )
 
+echo Getting it ready to run at full speed...
+"%ADB%" shell cmd package compile -m speed -f com.balencio.app >nul 2>&1
 "%ADB%" shell monkey -p com.balencio.app -c android.intent.category.LAUNCHER 1 >nul 2>&1
 echo Done. Balencio is open on your phone.
 timeout /t 4 >nul

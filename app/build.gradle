@@ -23,6 +23,13 @@ android {
             minifyEnabled false
             proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
         }
+        // What run-on-phone.bat installs. It runs at full speed like a finished app, which a debug
+        // build does not, and it can replace a debug build without losing what is saved.
+        phone {
+            initWith release
+            signingConfig signingConfigs.debug
+            matchingFallbacks = ['release']
+        }
     }
 
     compileOptions {

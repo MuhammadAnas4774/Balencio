@@ -19,6 +19,7 @@ import com.balencio.app.ui.art.DeliveryScene
 import com.balencio.app.ui.art.SceneView
 import com.balencio.app.ui.art.ShopScene
 import com.balencio.app.ui.kit.Motion
+import com.balencio.app.ui.kit.belowCamera
 import com.google.android.material.tabs.TabLayoutMediator
 
 class WelcomeFragment : Fragment(R.layout.fragment_welcome) {
@@ -33,11 +34,21 @@ class WelcomeFragment : Fragment(R.layout.fragment_welcome) {
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         val b = FragmentWelcomeBinding.bind(view)
-        b.pager.adapter = Pages()
+        b.root.belowCamera()
+        val scenes = pages.map { it.scene(requireContext()) }
+        scenes.forEach { it.active = false }
+        b.pager.adapter = Pages(scenes)
+        // Ready before the first swipe, so nothing has to be made while a finger is moving.
+        b.pager.offscreenPageLimit = pages.size - 1
         TabLayoutMediator(b.dots, b.pager) { tab, i ->
             tab.contentDescription = getString(R.string.welcome_page, i + 1, pages.size)
         }.attach()
         b.pager.registerOnPageChangeCallback(object : ViewPager2.OnPageChangeCallback() {
+            // Only what can be seen moves, and each scene waits for its page before it begins.
+            override fun onPageScrolled(position: Int, offset: Float, pixels: Int) {
+                scenes.forEachIndexed { i, scene -> scene.active = i == position || offset > 0.02f && i == position + 1 }
+            }
+
             override fun onPageSelected(position: Int) {
                 val last = position == pages.lastIndex
                 b.next.setText(if (last) R.string.welcome_start else R.string.next)
@@ -56,13 +67,14 @@ class WelcomeFragment : Fragment(R.layout.fragment_welcome) {
         findNavController().navigate(R.id.action_welcome_to_login)
     }
 
-    private inner class Pages : RecyclerView.Adapter<Holder>() {
+    private inner class Pages(private val scenes: List<SceneView>) : RecyclerView.Adapter<Holder>() {
         override fun getItemCount() = pages.size
         override fun onCreateViewHolder(parent: ViewGroup, type: Int) =
             Holder(ItemWelcomeBinding.inflate(LayoutInflater.from(parent.context), parent, false))
         override fun onBindViewHolder(holder: Holder, position: Int) = with(holder.b) {
             scene.removeAllViews()
-            scene.addView(pages[position].scene(root.context))
+            (scenes[position].parent as? ViewGroup)?.removeView(scenes[position])
+            scene.addView(scenes[position])
             title.setText(pages[position].title)
             text.setText(pages[position].text)
         }

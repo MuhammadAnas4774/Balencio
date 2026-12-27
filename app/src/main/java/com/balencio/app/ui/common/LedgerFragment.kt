@@ -148,8 +148,8 @@ abstract class LedgerFragment : Fragment(R.layout.fragment_ledger) {
             b.second.text = Money.plain(ledger.second)
             b.onTheWay.isVisible = ledger.onTheWay.isOwed
             b.onTheWay.text = getString(R.string.on_the_way, Money.rs(ledger.onTheWay))
-            b.header.action.setOnClickListener { anchor ->
-                showMenu(anchor, R.string.edit to ::edit, R.string.delete to { delete(ledger) })
+            b.header.action.setOnClickListener {
+                showMenu(ledger.name, R.string.edit to ::edit, R.string.delete to { delete(ledger) })
             }
             showHistory()
         }

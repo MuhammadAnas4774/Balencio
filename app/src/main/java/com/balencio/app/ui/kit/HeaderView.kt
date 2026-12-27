@@ -25,6 +25,7 @@ class HeaderView @JvmOverloads constructor(context: Context, attrs: AttributeSet
 
     init {
         orientation = HORIZONTAL
+        belowCamera()
         ViewCompat.setAccessibilityHeading(b.title, true)
         context.obtainStyledAttributes(attrs, R.styleable.HeaderView).run {
             title = getString(R.styleable.HeaderView_title).orEmpty()

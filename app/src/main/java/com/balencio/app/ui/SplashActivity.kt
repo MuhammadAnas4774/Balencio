@@ -4,20 +4,20 @@ import android.content.Intent
 import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
-import androidx.appcompat.app.AppCompatActivity
 import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
 import com.balencio.app.R
 import com.balencio.app.data.repository.SessionManager
 import com.balencio.app.databinding.ActivitySplashBinding
 import com.balencio.app.ui.art.LogoView
 import com.balencio.app.ui.auth.AuthActivity
+import com.balencio.app.ui.kit.FullScreenActivity
 import com.balencio.app.ui.kit.Motion
 
 /**
  * The logo puts itself together once, in about a second, and the app opens.
  * A tap skips it, and it is left out when the phone has animations turned off.
  */
-class SplashActivity : AppCompatActivity() {
+class SplashActivity : FullScreenActivity() {
 
     private val handler = Handler(Looper.getMainLooper())
     private var left = false

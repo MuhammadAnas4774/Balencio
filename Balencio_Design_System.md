@@ -52,6 +52,14 @@ A big number shrinks to fit its place instead of being cut off.
 - Slips are set apart by space, not by outlines or shadows.
 - One peach button on a page: the next thing to do.
 
+## Full screen
+
+The app uses the whole screen. The battery bar and the phone's own bottom bar are hidden on every page, sheet and question, and swiping in from the top or bottom edge shows them for a moment.
+
+- Pages come from `FullScreenActivity`. Questions are shown with `ask()`, never `show()`, or the bars come back.
+- Colour runs up behind the camera, and words start below it: use `belowCamera()` on the first block of a page. `HeaderView` already does.
+- The keyboard pushes the page up, and the bottom bar steps aside for it.
+
 ## Parts
 
 All in `ui/kit`. Build screens from these before drawing anything new.
@@ -92,6 +100,7 @@ There are no picture files in the app. Every picture is drawn in code, in the ap
 - Each plays its entrance once when it is first seen. After that only a quiet loop runs, and it stops while hidden.
 - One thing leads in every scene, and the rest follow it. Nothing makes the person wait: buttons work from the start.
 - With animations off in the phone's settings, the finished picture is simply there.
+- Pieces that keep their shape are a `sprite`: drawn once, then only moved, turned or faded. Check a new scene on a phone with the lab page in the test build; it should not miss frames.
 - A new picture means a new scene, never an image file. A test fails if one is added.
 
 ## Words

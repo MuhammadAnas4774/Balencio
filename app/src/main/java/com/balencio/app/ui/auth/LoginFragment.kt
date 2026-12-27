@@ -9,6 +9,7 @@ import androidx.navigation.fragment.findNavController
 import com.balencio.app.R
 import com.balencio.app.data.repository.AuthProblem
 import com.balencio.app.databinding.FragmentLoginBinding
+import com.balencio.app.ui.kit.belowCamera
 
 class LoginFragment : Fragment(R.layout.fragment_login) {
 
@@ -16,6 +17,7 @@ class LoginFragment : Fragment(R.layout.fragment_login) {
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         val b = FragmentLoginBinding.bind(view)
+        b.content.belowCamera()
         if ((requireActivity() as AuthActivity).takeLogoShown()) b.logo.finish()
 
         fun logIn() {

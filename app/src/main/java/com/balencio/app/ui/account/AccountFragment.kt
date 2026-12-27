@@ -18,6 +18,7 @@ import com.balencio.app.databinding.SheetPasswordBinding
 import com.balencio.app.ui.auth.AuthActivity
 import com.balencio.app.ui.kit.Once
 import com.balencio.app.ui.kit.Sheet
+import com.balencio.app.ui.kit.ask
 import com.balencio.app.ui.kit.open
 import com.balencio.app.ui.kit.snack
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
@@ -64,7 +65,7 @@ class AccountFragment : Fragment(R.layout.fragment_account) {
                 .setMessage(R.string.log_out_text)
                 .setNegativeButton(R.string.stay, null)
                 .setPositiveButton(R.string.log_out) { _, _ -> logOut() }
-                .show()
+                .ask()
         }
     }
 

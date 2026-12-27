@@ -108,6 +108,7 @@ class ShopsTest : ScreenTest() {
         tap(list().first { it.words(R.id.title) == "Boots, 2" })
         tap(R.id.delete); tapWords(word(R.string.delete))
         assertEquals("17,500", text(R.id.owed))
+        assertTrue("the message leaves the bottom bar free", messageBottom() <= topOf(R.id.bottomBar))
         tapWords(word(R.string.undo))
         assertEquals("22,500", text(R.id.owed))
     }
@@ -131,5 +132,11 @@ class ShopsTest : ScreenTest() {
         view<View>(R.id.tabShops).performClick(); view<View>(R.id.tabOrders).performClick()
         view<View>(R.id.tabShops).performClick(); back()
         assertScreen("homeFragment")
+    }
+
+    private fun topOf(id: Int) = IntArray(2).also { at -> view<View>(id).getLocationInWindow(at) }[1]
+    private fun messageBottom(): Int {
+        val message = top().findViewById<View>(com.google.android.material.R.id.snackbar_text)
+        return IntArray(2).also { message.getLocationInWindow(it) }[1] + message.height
     }
 }

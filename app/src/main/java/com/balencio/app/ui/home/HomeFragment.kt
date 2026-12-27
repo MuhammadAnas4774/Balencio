@@ -11,7 +11,9 @@ import com.balencio.app.data.model.OrderStatus
 import com.balencio.app.databinding.FragmentHomeBinding
 import com.balencio.app.ui.MainActivity
 import com.balencio.app.ui.kit.Money
+import com.balencio.app.ui.kit.belowCamera
 import com.balencio.app.ui.kit.open
+import com.balencio.app.ui.kit.tallerByCamera
 import kotlin.math.abs
 
 class HomeFragment : Fragment(R.layout.fragment_home) {
@@ -21,6 +23,8 @@ class HomeFragment : Fragment(R.layout.fragment_home) {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         val b = FragmentHomeBinding.bind(view)
 
+        b.content.belowCamera()
+        b.band.tallerByCamera()
         b.account.setOnClickListener { open(R.id.accountFragment) }
         b.position.setOnClickListener { open(R.id.breakdownSheet) }
         b.shops.setOnClickListener { open(R.id.toPayFragment) }

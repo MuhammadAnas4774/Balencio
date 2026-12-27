@@ -1,10 +1,7 @@
 package com.balencio.app.ui
 
 import android.os.Bundle
-import androidx.appcompat.app.AppCompatActivity
 import androidx.core.os.bundleOf
-import androidx.core.view.ViewCompat
-import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.isVisible
 import androidx.navigation.FloatingWindow
 import androidx.navigation.NavController
@@ -14,8 +11,9 @@ import com.balencio.app.R
 import com.balencio.app.data.model.OrderStatus
 import com.balencio.app.databinding.ActivityMainBinding
 import com.balencio.app.ui.kit.BottomBarView.Tab
+import com.balencio.app.ui.kit.FullScreenActivity
 
-class MainActivity : AppCompatActivity() {
+class MainActivity : FullScreenActivity() {
 
     private lateinit var b: ActivityMainBinding
     private lateinit var nav: NavController
@@ -49,10 +47,7 @@ class MainActivity : AppCompatActivity() {
             if (tab != null) b.bottomBar.select(tab)
         }
         // The bar would sit on top of the keyboard and hide half the list.
-        ViewCompat.setOnApplyWindowInsetsListener(b.root) { _, insets ->
-            b.bottomBar.isVisible = barWanted && !insets.isVisible(WindowInsetsCompat.Type.ime())
-            insets
-        }
+        fit(b.root) { typing -> b.bottomBar.isVisible = barWanted && !typing }
     }
 
     /** Orders with only this status, from the parcel counts on Home. */

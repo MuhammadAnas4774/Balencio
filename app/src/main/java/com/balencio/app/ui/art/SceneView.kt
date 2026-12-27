@@ -41,7 +41,38 @@ abstract class SceneView(
     private var entered = false
     private var running: ValueAnimator? = null
 
+    private val sprites = mutableListOf<Sprite>()
+    private var unit = 0f
+
+    /** The entrance is over, so everything is in its final place. */
+    protected val settled: Boolean get() = now >= entrance
+
+    /** False holds it still, for a page that is off to the side. It goes on from there when true again. */
+    var active = true
+        set(value) {
+            if (field == value) return
+            field = value
+            if (value) goOn() else halt()
+        }
+
     init { importantForAccessibility = IMPORTANT_FOR_ACCESSIBILITY_NO }
+
+    /** A piece that keeps its shape, drawn within these edges. */
+    protected fun sprite(left: Float, top: Float, right: Float, bottom: Float, art: (Canvas) -> Unit) =
+        Sprite(left, top, right, bottom, art).also { sprites += it }
+
+    protected fun Canvas.put(sprite: Sprite, alpha: Float = 1f) = sprite.draw(this, unit, alpha)
+
+    /** Draws [sprite] with its own middle at [x], [y]. */
+    protected fun Canvas.put(sprite: Sprite, x: Float, y: Float, size: Float = 1f, turned: Float = 0f, alpha: Float = 1f) {
+        if (size <= 0) return
+        save()
+        translate(x, y)
+        if (turned != 0f) rotate(turned)
+        if (size != 1f) scale(size, size)
+        put(sprite, alpha)
+        restore()
+    }
 
     /** Draws the moment given by [part] and [turn]. */
     protected abstract fun paint(on: Canvas)
@@ -79,7 +110,7 @@ abstract class SceneView(
         still = !Motion.isOn(context)
         when {
             still -> { entered = true; now = entrance.toFloat(); turn = 0f; invalidate() }
-            !isShown -> Unit // It starts when it is seen.
+            !isShown || !active -> invalidate() // It starts when it is seen.
             !entered -> play(entrance, repeat = false) { now = it * entrance; turn = 0f }
             loop > 0 && loops -> play(loop, repeat = true) { now = entrance.toFloat(); turn = it }
             else -> { now = entrance.toFloat(); invalidate() }
@@ -118,6 +149,13 @@ abstract class SceneView(
     override fun onDetachedFromWindow() {
         super.onDetachedFromWindow()
         halt()
+        sprites.forEach { it.forget() }
+    }
+
+    // Ahead of the first frame, so the entrance does not start with a stutter.
+    override fun onSizeChanged(width: Int, height: Int, oldWidth: Int, oldHeight: Int) {
+        unit = min(width / wide, height / tall)
+        sprites.forEach { it.prepare(unit) }
     }
 
     override fun onMeasure(widthSpec: Int, heightSpec: Int) {
@@ -132,10 +170,9 @@ abstract class SceneView(
     }
 
     override fun onDraw(canvas: Canvas) {
-        val scale = min(width / wide, height / tall)
         canvas.save()
-        canvas.translate((width - wide * scale) / 2, (height - tall * scale) / 2)
-        canvas.scale(scale, scale)
+        canvas.translate((width - wide * unit) / 2, (height - tall * unit) / 2)
+        canvas.scale(unit, unit)
         paint(canvas)
         canvas.restore()
     }

@@ -30,6 +30,8 @@
         <item name="android:statusBarColor">@color/purple_900</item>
         <item name="android:navigationBarColor">@color/purple_900</item>
         <item name="android:windowLightStatusBar">false</item>
+        <!-- The one full layer behind every page. Pages paint over it, so nothing else should. -->
+        <item name="android:windowBackground">@color/purple_900</item>
         <item name="bottomSheetDialogTheme">@style/Sheet</item>
         <item name="materialAlertDialogTheme">@style/Dialog</item>
 

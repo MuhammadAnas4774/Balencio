@@ -27,6 +27,8 @@ import java.util.concurrent.TimeUnit
  */
 fun newApp() {
     ReflectionHelpers.setStaticField(ViewModelProvider.AndroidViewModelFactory::class.java, "sInstance", null)
+    // The same goes for the queue of messages: one left showing by the last test would block all of these.
+    ReflectionHelpers.setStaticField(Class.forName("com.google.android.material.snackbar.SnackbarManager"), "snackbarManager", null)
     SceneView.loops = false
 }
 
@@ -88,6 +90,7 @@ fun assertNothingCutOff(root: View) {
         assertTrue("$name is cut off below", layout.height <= view.height + 1)
         if (generateSequence(view.parent) { it.parent }.any { it is HorizontalScrollView }) continue // Meant to scroll.
         view.getLocationInWindow(here)
+        if (here[0] >= root.rootView.width || here[0] + view.width <= 0) continue // The next page, waiting to be swiped in.
         assertTrue("$name runs off the side", here[0] >= 0 && here[0] + view.width <= root.rootView.width + 1)
     }
 }

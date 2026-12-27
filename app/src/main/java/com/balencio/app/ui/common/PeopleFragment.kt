@@ -14,6 +14,7 @@ import com.balencio.app.ui.home.PayeeKind
 import com.balencio.app.ui.kit.EmptyView
 import com.balencio.app.ui.kit.Money
 import com.balencio.app.ui.kit.Rows
+import com.balencio.app.ui.kit.belowCamera
 import com.balencio.app.ui.kit.isOwed
 import com.balencio.app.ui.kit.open
 import kotlin.math.abs
@@ -25,6 +26,7 @@ abstract class PeopleFragment(private val kind: PayeeKind) : Fragment(R.layout.f
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         val b = FragmentPeopleBinding.bind(view)
+        b.top.belowCamera()
         val shop = kind == PayeeKind.SHOP
         val form = if (shop) R.id.shopFormFragment else R.id.resellerFormFragment
 
