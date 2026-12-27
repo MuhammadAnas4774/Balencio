@@ -11,17 +11,13 @@
         android:orientation="vertical"
         android:paddingHorizontal="@dimen/page">
 
-        <ImageView
-            android:id="@+id/image"
+        <FrameLayout
+            android:id="@+id/scene"
             android:layout_width="match_parent"
             android:layout_height="0dp"
             android:layout_marginBottom="12dp"
             android:layout_weight="1"
-            android:adjustViewBounds="true"
-            android:importantForAccessibility="no"
-            android:minHeight="180dp"
-            android:scaleType="fitCenter"
-            tools:src="@drawable/welcome_parcels" />
+            android:minHeight="200dp" />
 
         <TextView
             android:id="@+id/title"

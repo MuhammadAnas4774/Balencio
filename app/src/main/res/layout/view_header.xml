@@ -25,7 +25,7 @@
         android:layout_marginStart="2dp"
         android:layout_weight="1"
         android:ellipsize="end"
-        android:maxLines="1"
+        android:maxLines="3"
         android:textColor="@color/surface_0"
         tools:text="Rehman Shoes" />
 

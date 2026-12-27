@@ -20,9 +20,13 @@
 
         <TextView
             style="@style/Text.Tab"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="3dp"
+            android:layout_width="match_parent"
+            android:layout_height="20dp"
+            android:layout_marginTop="2dp"
+            android:gravity="center"
+            app:autoSizeMaxTextSize="13sp"
+            app:autoSizeMinTextSize="9dp"
+            app:autoSizeTextType="uniform"
             android:text="@string/tab_home" />
     </LinearLayout>
 
@@ -44,9 +48,13 @@
 
         <TextView
             style="@style/Text.Tab"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="3dp"
+            android:layout_width="match_parent"
+            android:layout_height="20dp"
+            android:layout_marginTop="2dp"
+            android:gravity="center"
+            app:autoSizeMaxTextSize="13sp"
+            app:autoSizeMinTextSize="9dp"
+            app:autoSizeTextType="uniform"
             android:text="@string/tab_shops" />
     </LinearLayout>
 
@@ -82,9 +90,13 @@
 
         <TextView
             style="@style/Text.Tab"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="3dp"
+            android:layout_width="match_parent"
+            android:layout_height="20dp"
+            android:layout_marginTop="2dp"
+            android:gravity="center"
+            app:autoSizeMaxTextSize="13sp"
+            app:autoSizeMinTextSize="9dp"
+            app:autoSizeTextType="uniform"
             android:text="@string/tab_orders" />
     </LinearLayout>
 
@@ -106,9 +118,13 @@
 
         <TextView
             style="@style/Text.Tab"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="3dp"
+            android:layout_width="match_parent"
+            android:layout_height="20dp"
+            android:layout_marginTop="2dp"
+            android:gravity="center"
+            app:autoSizeMaxTextSize="13sp"
+            app:autoSizeMinTextSize="9dp"
+            app:autoSizeTextType="uniform"
             android:text="@string/tab_resellers" />
     </LinearLayout>
 </merge>

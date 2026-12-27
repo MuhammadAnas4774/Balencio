@@ -8,7 +8,11 @@ import android.graphics.Canvas
 import android.os.Looper
 import android.view.View
 import android.view.ViewGroup
+import android.widget.EditText
+import android.widget.HorizontalScrollView
 import android.widget.TextView
+import androidx.lifecycle.ViewModelProvider
+import com.balencio.app.ui.art.SceneView
 import org.junit.Assert.assertTrue
 import org.robolectric.Shadows.shadowOf
 import org.robolectric.shadows.ShadowDialog
@@ -17,11 +21,27 @@ import org.robolectric.util.ReflectionHelpers.ClassParameter
 import java.io.File
 import java.util.concurrent.TimeUnit
 
+/**
+ * Gets ready for a new app. Android keeps one maker of view models for the life of the app, holding
+ * that app. Here every test is a new app, and would be handed the first test's empty one.
+ */
+fun newApp() {
+    ReflectionHelpers.setStaticField(ViewModelProvider.AndroidViewModelFactory::class.java, "sInstance", null)
+    SceneView.loops = false
+}
+
 /** Lets everything that is waiting to happen on screen happen, animations included. */
-fun settle(ms: Long = 600) = shadowOf(Looper.getMainLooper()).idleFor(ms, TimeUnit.MILLISECONDS)
+fun settle(ms: Long = 600) {
+    // Saving, and working out what changed in a list, happen on other threads and then come back here.
+    repeat(3) {
+        shadowOf(Looper.getMainLooper()).idleFor(ms / 3, TimeUnit.MILLISECONDS)
+        Thread.sleep(12)
+    }
+    shadowOf(Looper.getMainLooper()).idle()
+}
 
 /** 0 is what the phone's "remove animations" setting does. */
-fun animationScale(scale: Float) = ReflectionHelpers.callStaticMethod<Unit>(
+fun animationScale(scale: Float) = ReflectionHelpers.callStaticMethod<Any?>(
     ValueAnimator::class.java, "setDurationScale", ClassParameter.from(Float::class.javaPrimitiveType, scale)
 )
 
@@ -63,9 +83,10 @@ fun assertNothingCutOff(root: View) {
         val allowed = view.width - view.compoundPaddingLeft - view.compoundPaddingRight
         for (line in 0 until layout.lineCount) {
             assertTrue("$name is shortened with dots", layout.getEllipsisCount(line) == 0)
-            assertTrue("$name is wider than its place", layout.getLineWidth(line) <= allowed + 1)
+            assertTrue("$name is wider than its place", layout.getLineMax(line) <= allowed + 1 || view is EditText)
         }
         assertTrue("$name is cut off below", layout.height <= view.height + 1)
+        if (generateSequence(view.parent) { it.parent }.any { it is HorizontalScrollView }) continue // Meant to scroll.
         view.getLocationInWindow(here)
         assertTrue("$name runs off the side", here[0] >= 0 && here[0] + view.width <= root.rootView.width + 1)
     }

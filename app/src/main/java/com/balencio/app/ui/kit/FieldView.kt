@@ -19,7 +19,7 @@ import com.google.android.material.textfield.TextInputLayout
  * One form field: its name above, the box, and a mistake or a hint underneath.
  * A field of kind "pick" cannot be typed in; tapping it calls [onPick].
  */
-class FieldView @JvmOverloads constructor(context: Context, attrs: AttributeSet? = null) :
+open class FieldView @JvmOverloads constructor(context: Context, attrs: AttributeSet? = null) :
     LinearLayout(context, attrs) {
 
     private val b = ViewFieldBinding.inflate(LayoutInflater.from(context), this)
@@ -51,7 +51,7 @@ class FieldView @JvmOverloads constructor(context: Context, attrs: AttributeSet?
         b.label.labelFor = b.input.id
         context.obtainStyledAttributes(attrs, R.styleable.FieldView).run {
             label = getString(R.styleable.FieldView_label).orEmpty()
-            b.box.prefixText = getString(R.styleable.FieldView_prefix)
+            b.box.prefixText = getString(R.styleable.FieldView_prefix)?.plus("\u00A0")
             b.box.suffixText = getString(R.styleable.FieldView_suffix)
             getString(R.styleable.FieldView_help)?.let { b.box.helperText = it }
             applyKind(getInt(R.styleable.FieldView_kind, KIND_TEXT))

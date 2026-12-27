@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/surface_50"
+    android:orientation="vertical">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@color/purple_900"
+        android:orientation="vertical"
+        android:paddingBottom="22dp">
+
+        <com.balencio.app.ui.kit.HeaderView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            app:title="@string/to_pay" />
+
+        <TextView
+            style="@style/Text"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginHorizontal="@dimen/page"
+            android:text="@string/you_owe_in_all"
+            android:textColor="@color/ink_100" />
+
+        <TextView
+            android:id="@+id/total"
+            style="@style/Text.Number"
+            android:layout_width="match_parent"
+            android:layout_height="66dp"
+            android:gravity="center_vertical"
+            android:maxLines="1"
+            app:autoSizeMaxTextSize="58dp"
+            app:autoSizeMinTextSize="14dp"
+            app:autoSizeTextType="uniform"
+            android:layout_marginHorizontal="@dimen/page"
+            android:textColor="@color/surface_0"
+            tools:text="Rs 27,040" />
+    </LinearLayout>
+
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent">
+
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/list"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:clipToPadding="false"
+            android:paddingHorizontal="@dimen/page"
+            android:paddingTop="22dp"
+            android:paddingBottom="10dp"
+            app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
+            tools:listitem="@layout/item_payee" />
+
+        <com.balencio.app.ui.kit.EmptyView
+            android:id="@+id/empty"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="56dp"
+            android:paddingHorizontal="@dimen/page"
+            android:visibility="gone"
+            app:scene="balance"
+            app:text="@string/nobody_to_pay_text"
+            app:title="@string/nobody_to_pay" />
+    </FrameLayout>
+</LinearLayout>

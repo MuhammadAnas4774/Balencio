@@ -23,7 +23,6 @@
             android:layout_height="wrap_content"
             android:importantForAutofill="no"
             android:maxLines="1"
-            android:minHeight="58dp"
-            android:paddingVertical="0dp" />
+            android:paddingVertical="17dp" />
     </com.google.android.material.textfield.TextInputLayout>
 </merge>

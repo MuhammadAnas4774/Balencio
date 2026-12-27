@@ -1,0 +1,206 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/surface_50"
+    android:orientation="vertical">
+
+    <com.balencio.app.ui.kit.HeaderView
+        android:id="@+id/header"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@color/purple_900" />
+
+    <androidx.core.widget.NestedScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1">
+
+        <LinearLayout
+            android:id="@+id/fields"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingHorizontal="@dimen/page"
+            android:paddingTop="4dp"
+            android:paddingBottom="@dimen/page">
+
+        <com.balencio.app.ui.kit.FieldView
+            android:id="@+id/tracking"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="22dp"
+            app:kind="code"
+            app:label="@string/tracking_number" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/openDuplicate"
+                style="@style/Button.Text"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="-16dp"
+                android:text="@string/open_that_parcel"
+                android:textSize="16sp"
+                android:visibility="gone" />
+
+            <TextView
+                style="@style/Text.Label"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="22dp"
+                android:layout_marginBottom="8dp"
+                android:text="@string/who_sent_it" />
+
+            <com.google.android.material.button.MaterialButtonToggleGroup
+                android:id="@+id/sender"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@drawable/segment_track"
+                android:padding="5dp"
+                app:selectionRequired="true"
+                app:singleSelection="true">
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/me"
+                    style="@style/Segment"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="@string/me" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/reseller"
+                    style="@style/Segment"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="@string/a_reseller" />
+            </com.google.android.material.button.MaterialButtonToggleGroup>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:baselineAligned="false">
+
+        <com.balencio.app.ui.kit.FieldView
+            android:id="@+id/price"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="22dp"
+            android:layout_marginEnd="16dp"
+            android:layout_weight="1.2"
+            app:prefix="@string/rs"
+            app:kind="money"
+            app:label="@string/customer_pays" />
+
+        <com.balencio.app.ui.kit.FieldView
+            android:id="@+id/weight"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="22dp"
+            android:layout_weight="1"
+            app:suffix="@string/kg"
+            app:kind="money"
+            app:label="@string/weight" />
+
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/resellerPart"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical">
+
+        <com.balencio.app.ui.kit.FieldView
+            android:id="@+id/who"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="22dp"
+            app:kind="pick"
+            app:label="@string/reseller" />
+
+        <com.balencio.app.ui.kit.FieldView
+            android:id="@+id/yours"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="22dp"
+            app:help="@string/your_price_help"
+            app:prefix="@string/rs"
+            app:kind="money"
+            app:label="@string/your_price" />
+
+            </LinearLayout>
+
+        <com.balencio.app.ui.kit.DateFieldView
+            android:id="@+id/date"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="22dp"
+            app:kind="pick"
+            app:label="@string/date" />
+
+        </LinearLayout>
+    </androidx.core.widget.NestedScrollView>
+
+    <LinearLayout
+        android:id="@+id/panel"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@drawable/total_panel"
+        android:orientation="vertical"
+        android:paddingHorizontal="@dimen/page"
+        android:paddingTop="18dp"
+        android:paddingBottom="@dimen/page">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical">
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginEnd="12dp"
+                android:layout_weight="1"
+                android:orientation="vertical">
+
+                <TextView
+                    android:id="@+id/totalLabel"
+                    style="@style/Text.Strong"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:textColor="@color/purple_900"
+                    tools:text="You keep" />
+
+                <TextView
+                    android:id="@+id/note"
+                    style="@style/Text.Small"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="2dp"
+                    android:minLines="2"
+                    android:textColor="@color/purple_900"
+                    tools:text="After Rs 120 tax and Rs 380 delivery" />
+            </LinearLayout>
+
+            <TextView
+                android:id="@+id/total"
+                style="@style/Text.Number"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:textColor="@color/purple_900"
+                android:textSize="50sp"
+                tools:text="2,500" />
+        </LinearLayout>
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/save"
+            style="@style/Button.Dark"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="14dp"
+            android:text="@string/save_parcel" />
+    </LinearLayout>
+</LinearLayout>

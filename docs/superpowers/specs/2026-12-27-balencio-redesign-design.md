@@ -190,3 +190,8 @@ Each phase is committed on the `redesign` branch. Nothing is pushed or merged wi
 7. **Shops.**
 8. **Resellers.**
 9. **Reports and final check:** every screen and button on the phone, small and large screens, large text, animations off.
+
+## Changes after approval
+
+- **No picture files (asked for on 27 December 2026).** The logo and every illustration are drawn in code and animated. The app icon is the redrawn B logo instead of the plain parcel box.
+- **Opening.** The logo draws itself in about one second, once, when the app opens. A tap skips it. The old version waited 3 seconds.

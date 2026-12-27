@@ -1,114 +1,115 @@
 package com.balencio.app.ui.orders
 
-import com.balencio.app.ui.kit.Money
 import android.os.Bundle
-import android.view.LayoutInflater
 import android.view.View
-import android.view.ViewGroup
-import android.view.animation.AnimationUtils
-import androidx.core.content.ContextCompat
+import android.view.inputmethod.InputMethodManager
+import androidx.core.content.getSystemService
+import androidx.core.os.bundleOf
+import androidx.core.view.isVisible
+import androidx.core.widget.doAfterTextChanged
 import androidx.fragment.app.Fragment
-import androidx.fragment.app.viewModels
-import androidx.navigation.fragment.findNavController
-import androidx.recyclerview.widget.DiffUtil
-import androidx.recyclerview.widget.LinearLayoutManager
-import androidx.recyclerview.widget.ListAdapter
-import androidx.recyclerview.widget.RecyclerView
 import com.balencio.app.R
-import com.balencio.app.data.model.Order
+import com.balencio.app.data.model.OrderFilter
+import com.balencio.app.data.model.OrderRow
 import com.balencio.app.data.model.OrderStatus
-import com.balencio.app.data.repository.SessionManager
 import com.balencio.app.databinding.FragmentOrdersBinding
-import com.balencio.app.databinding.ItemOrderBinding
-import java.text.SimpleDateFormat
-import java.util.*
+import com.balencio.app.databinding.ItemSlipBinding
+import com.balencio.app.ui.kit.DateRangeChip
+import com.balencio.app.ui.kit.Dates
+import com.balencio.app.ui.kit.Money
+import com.balencio.app.ui.kit.Rows
+import com.balencio.app.ui.kit.modelOf
+import com.balencio.app.ui.kit.open
 
-class OrdersFragment : Fragment() {
+class OrdersFragment : Fragment(R.layout.fragment_orders) {
 
-    private var _b: FragmentOrdersBinding? = null
-    private val b get() = _b!!
-    private val fmt = SimpleDateFormat("dd MMM yyyy", Locale.getDefault())
+    /** [day] is set on the first parcel of each day, and drawn above it. */
+    private data class Slip(val row: OrderRow, val day: String?)
 
-    private val vm: OrderViewModel by viewModels {
-        OrderViewModel.Factory(requireContext(), SessionManager(requireContext()).getUserId())
-    }
-
-    override fun onCreateView(inf: LayoutInflater, c: ViewGroup?, s: Bundle?): View {
-        _b = FragmentOrdersBinding.inflate(inf, c, false); return b.root
-    }
+    private val vm: OrdersViewModel by modelOf(R.id.ordersFragment)
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
-        val adapter = object : ListAdapter<Order, RecyclerView.ViewHolder>(DIFF) {
-            override fun onCreateViewHolder(p: ViewGroup, t: Int) =
-                object : RecyclerView.ViewHolder(
-                    ItemOrderBinding.inflate(LayoutInflater.from(p.context), p, false).root) {}
+        val b = FragmentOrdersBinding.bind(view)
+        val rows = Rows(ItemSlipBinding::inflate, { slip: Slip -> slip.row.order.id }) { show(it) }
+        b.list.adapter = rows
 
-            override fun onBindViewHolder(h: RecyclerView.ViewHolder, pos: Int) {
-                val bd = ItemOrderBinding.bind(h.itemView)
-                val order = getItem(pos)
-                bd.tvTrackingId.text = order.trackingId
-                bd.tvDate.text = fmt.format(Date(order.orderDate))
-                bd.tvNetAmount.text = Money.rs(order.netAmount)
-                applyStatus(bd, order.status)
-                h.itemView.setOnClickListener {
-                    val action = OrdersFragmentDirections.actionOrdersToOrderDetail(order.id)
-                    findNavController().navigate(action)
-                }
+        val chips = mapOf(
+            null to b.all, OrderStatus.DISPATCHED to b.dispatched, OrderStatus.RECEIVED to b.received,
+            OrderStatus.RETURN to b.returned, OrderStatus.PAID to b.paid
+        )
+        chips.forEach { (status, chip) -> chip.setOnClickListener { vm.setStatus(status) } }
+
+        b.filter.setOnClickListener { open(R.id.orderFilterSheet) }
+        val days = DateRangeChip(this, b.days, vm::setRange)
+        b.reseller.setOnClickListener { open(R.id.orderFilterSheet) }
+        b.reseller.setOnCloseIconClickListener { vm.setReseller(null) }
+        b.reseller.closeIconContentDescription = getString(R.string.show_everyone)
+
+        fun showSearch(on: Boolean) {
+            b.searchBar.isVisible = on
+            val keyboard = requireContext().getSystemService<InputMethodManager>()
+            if (on) {
+                b.searchText.requestFocus()
+                keyboard?.showSoftInput(b.searchText, 0)
+            } else {
+                keyboard?.hideSoftInputFromWindow(b.searchText.windowToken, 0)
+                b.searchText.text = null
             }
         }
+        b.search.setOnClickListener { showSearch(!b.searchBar.isVisible) }
+        b.searchClose.setOnClickListener { showSearch(false) }
+        b.searchBar.isVisible = vm.filter.value!!.search.isNotEmpty()
+        b.searchText.setText(vm.filter.value!!.search)
+        b.searchText.doAfterTextChanged { vm.setSearch(it.toString()) }
 
-        b.rvOrders.layoutManager = LinearLayoutManager(requireContext())
-        b.rvOrders.adapter = adapter
-
-        vm.rows.observe(viewLifecycleOwner) { rows ->
-            val orders = rows.map { it.order }
-            adapter.submitList(orders)
-            b.tvEmpty.visibility = if (orders.isEmpty()) View.VISIBLE else View.GONE
+        vm.filter.observe(viewLifecycleOwner) { filter ->
+            chips.getValue(filter.status).isChecked = true
+            chips.getValue(filter.status).let { chip -> b.statusScroll.post { b.statusScroll.smoothScrollTo(chip.left, 0) } }
+            days.show(filter.range)
+            b.days.isVisible = filter.range != null
+            b.active.isVisible = filter.range != null || filter.resellerId != null
+        }
+        vm.resellerName.observe(viewLifecycleOwner) { name ->
+            b.reseller.isVisible = name != null
+            b.reseller.text = name
         }
 
-        vm.total.observe(viewLifecycleOwner) { total ->
-            b.tvSubtotal.text = Money.rs(total)
-        }
-
-        // Status chip filters
-        b.chipAll.setOnClickListener { vm.changeFilter { it.copy(status = null) } }
-        b.chipDispatched.setOnClickListener { vm.changeFilter { it.copy(status = OrderStatus.DISPATCHED) } }
-        b.chipReceived.setOnClickListener { vm.changeFilter { it.copy(status = OrderStatus.RECEIVED) } }
-        b.chipReturn.setOnClickListener { vm.changeFilter { it.copy(status = OrderStatus.RETURN) } }
-        b.chipPaid.setOnClickListener { vm.changeFilter { it.copy(status = OrderStatus.PAID) } }
-
-        b.fab.setOnClickListener {
-            findNavController().navigate(R.id.addOrderFragment)
-        }
-    }
-
-    private fun applyStatus(bd: ItemOrderBinding, status: OrderStatus) {
-        val (dotRes, chipBg, chipColor, label) = when (status) {
-            OrderStatus.DISPATCHED -> listOf(R.drawable.dot_dispatched, R.drawable.bg_chip_dispatched, R.color.status_dispatched, "Dispatched")
-            OrderStatus.RECEIVED   -> listOf(R.drawable.dot_received,   R.drawable.bg_chip_received,   R.color.status_received,   "Received")
-            OrderStatus.RETURN     -> listOf(R.drawable.dot_return,     R.drawable.bg_chip_return,     R.color.status_return,     "Return")
-            OrderStatus.PAID       -> listOf(R.drawable.dot_paid,       R.drawable.bg_chip_paid,       R.color.status_paid,       "Paid")
-        }
-        bd.statusDot.setBackgroundResource(dotRes as Int)
-        bd.tvStatus.setBackgroundResource(chipBg as Int)
-        bd.tvStatus.setTextColor(ContextCompat.getColor(requireContext(), chipColor as Int))
-        bd.tvStatus.text = label as String
-        // Color the amount by status
-        val amountColor = when (status) {
-            OrderStatus.PAID       -> R.color.success_500
-            OrderStatus.RETURN     -> R.color.coral_400
-            OrderStatus.RECEIVED   -> R.color.status_received
-            OrderStatus.DISPATCHED -> R.color.ink_900
-        }
-        bd.tvNetAmount.setTextColor(ContextCompat.getColor(requireContext(), amountColor))
-    }
-
-    companion object {
-        val DIFF = object : DiffUtil.ItemCallback<Order>() {
-            override fun areItemsTheSame(a: Order, b: Order) = a.id == b.id
-            override fun areContentsTheSame(a: Order, b: Order) = a == b
+        vm.rows.observe(viewLifecycleOwner) { list ->
+            var last: String? = null
+            rows.submitList(list.map { row ->
+                val day = Dates.dayLabel(row.order.orderDate)
+                Slip(row, day.takeIf { it != last }).also { last = day }
+            })
+            showEmpty(b, list.isEmpty(), vm.filter.value!!)
+            b.summary.text = resources.getQuantityString(
+                R.plurals.parcels_total, list.size, list.size, Money.rs(list.sumOf { it.order.netAmount })
+            )
         }
     }
 
-    override fun onDestroyView() { super.onDestroyView(); _b = null }
+    private fun showEmpty(b: FragmentOrdersBinding, empty: Boolean, filter: OrderFilter) {
+        b.empty.isVisible = empty
+        if (!empty) return
+        if (filter == OrderFilter()) {
+            b.empty.show(getString(R.string.no_parcels), getString(R.string.no_parcels_text), getString(R.string.new_parcel)) {
+                open(R.id.orderFormFragment)
+            }
+        } else {
+            b.empty.show(getString(R.string.no_match_title), getString(R.string.no_match_text), getString(R.string.show_all)) {
+                b.searchText.text = null
+                b.searchBar.isVisible = false
+                vm.clear()
+            }
+        }
+    }
+
+    private fun ItemSlipBinding.show(slip: Slip) {
+        val order = slip.row.order
+        day.isVisible = slip.day != null
+        day.text = slip.day
+        bind(order, order.netAmount, resources.sentBy(slip.row))
+        root.findViewById<View>(R.id.slip).setOnClickListener {
+            open(R.id.orderFragment, bundleOf("orderId" to order.id))
+        }
+    }
 }

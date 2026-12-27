@@ -37,6 +37,16 @@ object Dates {
     /** 26 Dec, for tight places. */
     fun short(ms: Long): String = format("d MMM", ms)
 
+    /** The whole month, [ago] months before this one. */
+    fun month(ago: Int, now: Long = System.currentTimeMillis()): DateRange {
+        val first = calendar(startOfDay(now)).apply { set(Calendar.DAY_OF_MONTH, 1); add(Calendar.MONTH, -ago) }
+        val from = first.timeInMillis
+        first.add(Calendar.MONTH, 1)
+        return DateRange(from, first.timeInMillis - 1)
+    }
+
+    fun monthLabel(ago: Int, now: Long = System.currentTimeMillis()): String = format("MMMM yyyy", month(ago, now).from)
+
     private fun format(pattern: String, ms: Long) = SimpleDateFormat(pattern, Locale.ENGLISH).format(Date(ms))
 
     private fun calendar(ms: Long, zone: TimeZone = TimeZone.getDefault()) =

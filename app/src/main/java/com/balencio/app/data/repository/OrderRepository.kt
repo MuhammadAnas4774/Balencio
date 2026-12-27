@@ -39,6 +39,9 @@ class OrderRepository(private val orderDao: OrderDao) {
         orderDao.update(priced(order.copy(status = OrderStatus.RETURN, returnPaidBy = payer, returnCharge = amount)))
     }
 
+    /** Undoes a change of status, back to exactly what was saved before. */
+    suspend fun putBack(before: Order) = orderDao.update(before)
+
     suspend fun delete(order: Order) = orderDao.delete(order)
 
     /** Puts back a deleted parcel exactly as it was. */

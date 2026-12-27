@@ -65,6 +65,7 @@ class ResellerRepository(
     suspend fun recordPayout(resellerId: Long, amount: Double, datePaid: Long = System.currentTimeMillis()): Long =
         payoutDao.insert(ResellerPayout(resellerId = resellerId, amountPaid = amount, datePaid = datePaid))
 
+    suspend fun findPayout(id: Long): ResellerPayout? = payoutDao.findById(id)
     suspend fun updatePayout(payout: ResellerPayout) = payoutDao.update(payout)
     suspend fun deletePayout(payout: ResellerPayout) = payoutDao.delete(payout)
     suspend fun restorePayout(payout: ResellerPayout) { payoutDao.insert(payout) }

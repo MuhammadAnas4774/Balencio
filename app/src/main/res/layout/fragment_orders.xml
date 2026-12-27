@@ -1,81 +1,223 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.coordinatorlayout.widget.CoordinatorLayout
-    xmlns:android="http://schemas.android.com/apk/res/android"
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/surface_50">
+    android:background="@color/surface_50"
+    android:orientation="vertical">
 
-    <LinearLayout android:layout_width="match_parent" android:layout_height="match_parent"
-        android:orientation="vertical">
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@color/purple_900"
+        android:orientation="vertical"
+        android:paddingTop="20dp"
+        android:paddingBottom="16dp">
 
-        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
-            android:orientation="horizontal" android:paddingHorizontal="@dimen/screen_margin"
-            android:paddingTop="@dimen/space_lg" android:paddingBottom="@dimen/space_sm"
-            android:gravity="center_vertical">
-            <TextView android:layout_width="0dp" android:layout_height="wrap_content"
-                android:layout_weight="1" android:fontFamily="@font/poppins_semibold"
-                android:text="@string/nav_orders" android:textColor="@color/ink_900"
-                android:textSize="@dimen/text_h1" />
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:paddingHorizontal="@dimen/page">
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginEnd="12dp"
+                android:layout_weight="1"
+                android:orientation="vertical">
+
+                <TextView
+                    style="@style/Text.Title"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:accessibilityHeading="true"
+                    android:text="@string/tab_orders"
+                    android:textColor="@color/surface_0"
+                    android:textSize="48sp" />
+
+                <TextView
+                    android:id="@+id/summary"
+                    style="@style/Text"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:accessibilityLiveRegion="polite"
+                    android:textColor="@color/ink_100"
+                    android:textSize="16sp"
+                    tools:text="19 parcels, Rs 61,360 for you" />
+            </LinearLayout>
+
+            <ImageView
+                android:id="@+id/search"
+                style="@style/IconButton.OnDark"
+                android:clickable="true"
+                android:contentDescription="@string/search_orders"
+                android:focusable="true"
+                android:src="@drawable/ic_search" />
+
+            <ImageView
+                android:id="@+id/filter"
+                style="@style/IconButton.OnDark"
+                android:layout_marginStart="10dp"
+                android:clickable="true"
+                android:contentDescription="@string/filter_orders"
+                android:focusable="true"
+                android:src="@drawable/ic_filter" />
+
         </LinearLayout>
 
-        <HorizontalScrollView android:layout_width="match_parent" android:layout_height="wrap_content"
-            android:paddingHorizontal="@dimen/screen_margin" android:scrollbars="none"
-            android:layout_marginBottom="@dimen/space_sm">
-            <LinearLayout android:id="@+id/chipGroup" android:layout_width="wrap_content"
-                android:layout_height="wrap_content" android:orientation="horizontal">
-                <com.google.android.material.chip.Chip android:id="@+id/chipAll"
-                    android:layout_width="wrap_content" android:layout_height="wrap_content"
-                    android:text="@string/filter_all" android:layout_marginEnd="6dp"
-                    style="@style/Widget.Material3.Chip.Filter" />
-                <com.google.android.material.chip.Chip android:id="@+id/chipDispatched"
-                    android:layout_width="wrap_content" android:layout_height="wrap_content"
-                    android:text="@string/dispatched" android:layout_marginEnd="6dp"
-                    style="@style/Widget.Material3.Chip.Filter" />
-                <com.google.android.material.chip.Chip android:id="@+id/chipReceived"
-                    android:layout_width="wrap_content" android:layout_height="wrap_content"
-                    android:text="@string/received" android:layout_marginEnd="6dp"
-                    style="@style/Widget.Material3.Chip.Filter" />
-                <com.google.android.material.chip.Chip android:id="@+id/chipReturn"
-                    android:layout_width="wrap_content" android:layout_height="wrap_content"
-                    android:text="@string/returned" android:layout_marginEnd="6dp"
-                    style="@style/Widget.Material3.Chip.Filter" />
-                <com.google.android.material.chip.Chip android:id="@+id/chipPaid"
-                    android:layout_width="wrap_content" android:layout_height="wrap_content"
-                    android:text="@string/paid" style="@style/Widget.Material3.Chip.Filter" />
-            </LinearLayout>
+        <LinearLayout
+            android:id="@+id/searchBar"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginHorizontal="@dimen/page"
+            android:layout_marginTop="16dp"
+            android:background="@drawable/slip"
+            android:gravity="center_vertical"
+            android:paddingStart="16dp"
+            android:visibility="gone"
+            tools:visibility="visible">
+
+            <EditText
+                android:id="@+id/searchText"
+                style="@style/Text.Input"
+                android:layout_width="0dp"
+                android:layout_height="52dp"
+                android:layout_weight="1"
+                android:background="@null"
+                android:hint="@string/search_hint"
+                android:imeOptions="actionSearch"
+                android:importantForAutofill="no"
+                android:inputType="textNoSuggestions"
+                android:maxLength="60"
+                android:textColorHint="@color/purple_600" />
+
+            <ImageView
+                android:id="@+id/searchClose"
+                style="@style/IconButton"
+                android:clickable="true"
+                android:contentDescription="@string/close_search"
+                android:focusable="true"
+                android:src="@drawable/ic_close" />
+
+        </LinearLayout>
+
+        <HorizontalScrollView
+            android:id="@+id/statusScroll"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="14dp"
+            android:clipToPadding="false"
+            android:paddingHorizontal="@dimen/page"
+            android:requiresFadingEdge="none"
+            android:scrollbars="none">
+
+            <com.google.android.material.chip.ChipGroup
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                app:chipSpacingHorizontal="10dp"
+                app:selectionRequired="true"
+                app:singleLine="true"
+                app:singleSelection="true">
+
+                <com.google.android.material.chip.Chip
+                    android:id="@+id/all"
+                    style="@style/Chip"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/all" />
+
+                <com.google.android.material.chip.Chip
+                    android:id="@+id/dispatched"
+                    style="@style/Chip"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/status_dispatched" />
+
+                <com.google.android.material.chip.Chip
+                    android:id="@+id/received"
+                    style="@style/Chip"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/status_received" />
+
+                <com.google.android.material.chip.Chip
+                    android:id="@+id/returned"
+                    style="@style/Chip"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/status_return" />
+
+                <com.google.android.material.chip.Chip
+                    android:id="@+id/paid"
+                    style="@style/Chip"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/status_paid" />
+
+            </com.google.android.material.chip.ChipGroup>
         </HorizontalScrollView>
 
-        <androidx.recyclerview.widget.RecyclerView android:id="@+id/rvOrders"
-            android:layout_width="match_parent" android:layout_height="0dp"
-            android:layout_weight="1" android:paddingHorizontal="@dimen/screen_margin"
-            android:clipToPadding="false" />
+        <HorizontalScrollView
+            android:id="@+id/active"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="2dp"
+            android:clipToPadding="false"
+            android:paddingHorizontal="@dimen/page"
+            android:scrollbars="none"
+            android:visibility="gone"
+            tools:visibility="visible">
 
-        <TextView android:id="@+id/tvEmpty" android:layout_width="match_parent"
-            android:layout_height="wrap_content" android:gravity="center"
-            android:padding="@dimen/space_xl" android:fontFamily="@font/inter_regular"
-            android:text="@string/no_orders" android:textColor="@color/ink_500"
-            android:textSize="@dimen/text_body" android:visibility="gone" />
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content">
 
-        <LinearLayout android:id="@+id/subtotalBar"
-            android:layout_width="match_parent" android:layout_height="wrap_content"
-            android:background="@color/purple_900" android:orientation="horizontal"
-            android:paddingHorizontal="@dimen/screen_margin" android:paddingVertical="12dp">
-            <TextView android:layout_width="0dp" android:layout_height="wrap_content"
-                android:layout_weight="1" android:fontFamily="@font/inter_regular"
-                android:textColor="@color/ink_500" android:text="@string/subtotal" />
-            <TextView android:id="@+id/tvSubtotal"
-                android:layout_width="wrap_content" android:layout_height="wrap_content"
-                android:fontFamily="@font/poppins_semibold" android:textColor="@color/peach_400"
-                android:textSize="16sp" android:text="Rs. 0" />
-        </LinearLayout>
+                <com.google.android.material.chip.Chip
+                    android:id="@+id/days"
+                    style="@style/Chip.Active"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginEnd="10dp"
+                    tools:text="26 Dec to 27 Dec" />
+
+                <com.google.android.material.chip.Chip
+                    android:id="@+id/reseller"
+                    style="@style/Chip.Active"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    tools:text="Hina" />
+            </LinearLayout>
+        </HorizontalScrollView>
     </LinearLayout>
 
-    <com.google.android.material.floatingactionbutton.FloatingActionButton
-        android:id="@+id/fab" android:layout_width="wrap_content" android:layout_height="wrap_content"
-        android:layout_gravity="bottom|end" android:layout_marginEnd="@dimen/space_lg"
-        android:layout_marginBottom="80dp" android:contentDescription="Add Order"
-        android:src="@android:drawable/ic_input_add"
-        app:backgroundTint="@color/peach_400" app:tint="@color/purple_900" />
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent">
 
-</androidx.coordinatorlayout.widget.CoordinatorLayout>
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/list"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:clipToPadding="false"
+            android:paddingHorizontal="@dimen/page"
+            android:paddingTop="10dp"
+            android:paddingBottom="10dp"
+            app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
+            tools:listitem="@layout/item_slip" />
+
+        <androidx.core.widget.NestedScrollView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content">
+
+            <com.balencio.app.ui.kit.EmptyView
+                android:id="@+id/empty"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:paddingHorizontal="@dimen/page"
+                android:paddingVertical="48dp"
+                android:visibility="gone" />
+        </androidx.core.widget.NestedScrollView>
+    </FrameLayout>
+</LinearLayout>

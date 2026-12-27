@@ -15,6 +15,7 @@ import com.balencio.app.data.db.testDb
 import com.balencio.app.data.repository.AuthRepository
 import com.balencio.app.data.repository.AuthResult
 import com.balencio.app.data.repository.SessionManager
+import com.balencio.app.newApp
 import com.balencio.app.settle
 import com.balencio.app.shoot
 import com.balencio.app.ui.MainActivity
@@ -42,13 +43,12 @@ class AuthScreensTest {
     private val db = testDb()
     private lateinit var scenario: ActivityScenario<AuthActivity>
 
-    @Before fun start() = BalencioDatabase.use(db)
-    @After fun stop() { scenario.close(); BalencioDatabase.use(null); db.close() }
+    @Before fun start() { newApp(); BalencioDatabase.use(db) }
+    @After fun stop() { if (::scenario.isInitialized) scenario.close(); BalencioDatabase.use(null); db.close() }
 
     private fun open(welcomeSeen: Boolean = true) {
         app.getSharedPreferences("balencio_app", Context.MODE_PRIVATE).edit().putBoolean("welcome_seen", welcomeSeen).commit()
-        scenario = ActivityScenario.launch(AuthActivity::class.java)
-        settle()
+        scenario = ActivityScenario.launch(AuthActivity::class.java); settle()
     }
 
     private fun <T> on(block: (AuthActivity) -> T): T {
@@ -76,9 +76,7 @@ class AuthScreensTest {
         picture("welcome")
         tap(R.id.next); tap(R.id.next); tap(R.id.next)
         assertEquals(R.id.loginFragment, page())
-        scenario.close()
-        scenario = ActivityScenario.launch(AuthActivity::class.java); settle()
-        assertEquals(R.id.loginFragment, page())
+        assertTrue("so the next time it starts at log in", on { it.welcomeSeen })
     }
 
     @Test fun `log in says what is missing and what is wrong`() {

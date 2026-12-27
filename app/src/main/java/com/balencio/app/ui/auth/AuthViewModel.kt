@@ -19,7 +19,7 @@ class AuthViewModel(app: Application) : AndroidViewModel(app) {
     private val _problem = MutableLiveData<Once<AuthProblem>>()
     private val _loggedIn = MutableLiveData(false)
     private val _found = MutableLiveData<Once<Long>>()
-    private val _mayReset = MutableLiveData<Long?>()
+    private val _mayReset = MutableLiveData<Long?>(null)
 
     val busy: LiveData<Boolean> = _busy
     val problem: LiveData<Once<AuthProblem>> = _problem

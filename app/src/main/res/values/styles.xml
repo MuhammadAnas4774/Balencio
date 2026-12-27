@@ -142,8 +142,43 @@
         <item name="rippleColor">#33FFFFFF</item>
     </style>
 
+    <!-- A filter that is on, with a cross to turn it off. -->
+    <style name="Chip.Active">
+        <item name="chipBackgroundColor">@color/peach_400</item>
+        <item name="android:textColor">@color/purple_900</item>
+        <item name="closeIconTint">@color/purple_900</item>
+        <item name="closeIconVisible">true</item>
+        <item name="android:checkable">false</item>
+    </style>
+    <style name="Chip.Light">
+        <item name="chipBackgroundColor">@color/chip_light_fill</item>
+        <item name="android:textColor">@color/chip_light_text</item>
+        <item name="closeIconTint">@color/chip_light_text</item>
+        <item name="rippleColor">#24312C51</item>
+    </style>
+
+    <!-- A big two-line choice. -->
+    <style name="Choice" parent="">
+        <item name="android:button">@null</item>
+        <item name="android:background">@drawable/choice</item>
+        <item name="android:textAppearance">@style/Text.Strong</item>
+        <item name="fontFamily">@font/sofia_bold</item>
+        <item name="android:textSize">19sp</item>
+        <item name="android:textColor">@color/purple_900</item>
+        <item name="android:gravity">center_vertical</item>
+        <item name="android:minHeight">92dp</item>
+        <item name="android:paddingStart">16dp</item>
+        <item name="android:paddingEnd">12dp</item>
+        <item name="android:paddingTop">12dp</item>
+        <item name="android:paddingBottom">12dp</item>
+        <item name="android:lineSpacingMultiplier">1.1</item>
+        <item name="android:stateListAnimator">@animator/press</item>
+    </style>
+
     <style name="FieldBox" parent="Widget.Material3.TextInputLayout.OutlinedBox">
         <item name="hintEnabled">false</item>
+        <!-- Shows "Rs" and "kg" before anything is typed. -->
+        <item name="expandedHintEnabled">false</item>
         <item name="boxBackgroundColor">@color/surface_0</item>
         <item name="boxStrokeColor">@color/field_stroke</item>
         <item name="boxStrokeWidth">1.5dp</item>
@@ -201,7 +236,6 @@
     </style>
 
     <style name="Dialog" parent="ThemeOverlay.Material3.MaterialAlertDialog">
-        <item name="android:background">@color/surface_0</item>
         <item name="colorSurface">@color/surface_0</item>
         <item name="materialAlertDialogTitleTextStyle">@style/Dialog.Title</item>
         <item name="materialAlertDialogBodyTextStyle">@style/Dialog.Body</item>

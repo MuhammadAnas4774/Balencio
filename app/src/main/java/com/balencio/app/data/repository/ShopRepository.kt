@@ -12,6 +12,7 @@ class ShopRepository(
     fun observeBalances(userId: Long): LiveData<List<ShopBalance>> = shopDao.observeBalances(userId)
     fun observeBalance(shopId: Long): LiveData<ShopBalance?> = shopDao.observeBalance(shopId)
     fun observeTotalBought(userId: Long): LiveData<Double> = purchaseDao.observeTotalBought(userId)
+    fun observePurchases(userId: Long): LiveData<List<Purchase>> = purchaseDao.observeForUser(userId)
     fun getPurchases(shopId: Long): LiveData<List<Purchase>> = purchaseDao.getPurchasesForShop(shopId)
     fun getPayments(shopId: Long): LiveData<List<ShopPayment>> = shopPaymentDao.getPaymentsForShop(shopId)
 
@@ -48,6 +49,7 @@ class ShopRepository(
     suspend fun recordPayment(shopId: Long, amount: Double, datePaid: Long = System.currentTimeMillis()): Long =
         shopPaymentDao.insert(ShopPayment(shopId = shopId, amountPaid = amount, datePaid = datePaid))
 
+    suspend fun findPayment(id: Long): ShopPayment? = shopPaymentDao.findById(id)
     suspend fun updatePayment(payment: ShopPayment) = shopPaymentDao.update(payment)
     suspend fun deletePayment(payment: ShopPayment) = shopPaymentDao.delete(payment)
     suspend fun restorePayment(payment: ShopPayment) { shopPaymentDao.insert(payment) }

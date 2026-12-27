@@ -15,7 +15,7 @@ class Code128Test {
         val code = bars("TRK-4815")
         assertEquals(123, code.length)
         assertEquals("11010010000", code.take(11))
-        assertEquals("11000111010", code.substring(99, 110)) // value 41
+        assertEquals("11000100010", code.substring(99, 110)) // 41 is 2 3 1 3 1 1 wide
         assertEquals("1100011101011", code.takeLast(13))
     }
 

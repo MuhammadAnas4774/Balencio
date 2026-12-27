@@ -1,8 +1,11 @@
 package com.balencio.app.data.engine
 
 import com.balencio.app.data.model.DispatchedByType
+import com.balencio.app.data.model.MonthReport
 import com.balencio.app.data.model.Order
+import com.balencio.app.data.model.OrderRow
 import com.balencio.app.data.model.OrderStatus
+import com.balencio.app.data.model.Purchase
 import com.balencio.app.data.model.ReturnPayer
 
 /**
@@ -61,6 +64,26 @@ object CalcEngine {
      */
     fun aheadBy(keptFromParcels: Double, boughtFromShops: Double): Double =
         keptFromParcels - boughtFromShops
+
+    /** Everything dated from [from] up to and including [to]. */
+    fun monthReport(orders: List<OrderRow>, purchases: List<Purchase>, from: Long, to: Long): MonthReport {
+        val rows = orders.filter { it.order.orderDate in from..to }
+        val sold = rows.map { it.order }.filter { it.status != OrderStatus.RETURN }
+        val returned = rows.map { it.order }.filter { it.status == OrderStatus.RETURN }
+        return MonthReport(
+            parcels = rows.size,
+            returned = returned.size,
+            kept = rows.sumOf { yourNetAmount(it.order) },
+            tax = sold.sumOf { taxAmount(it.parcelAmount, it.status) },
+            delivery = sold.sumOf { deliveryCharge(it.weightKg) },
+            lostOnReturns = returned.sumOf { -yourNetAmount(it) },
+            bought = purchases.filter { it.dateCreated in from..to }.sumOf { it.totalAmount },
+            byReseller = rows.filter { it.order.dispatchedByType == DispatchedByType.RESELLER }
+                .groupBy { it.order.resellerId }.values
+                .map { theirs -> theirs.first().resellerName to theirs.sumOf { resellerNetProfitOnOrder(it.order) } }
+                .sortedByDescending { it.second }
+        )
+    }
 
     private fun returnPayer(order: Order) = order.returnPaidBy ?: defaultReturnPayer(order.dispatchedByType)
 

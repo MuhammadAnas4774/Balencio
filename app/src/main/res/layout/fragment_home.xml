@@ -1,0 +1,384 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.core.widget.NestedScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/surface_50"
+    android:visibility="invisible"
+    tools:visibility="visible">
+
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content">
+
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="296dp"
+            android:background="@color/purple_900" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingBottom="@dimen/page">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:paddingHorizontal="@dimen/page"
+                android:paddingTop="20dp">
+
+                <TextView
+                    style="@style/Text.Section"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="@string/app_name"
+                    android:textColor="@color/surface_0"
+                    android:textSize="21sp" />
+
+                <TextView
+                    android:id="@+id/account"
+                    style="@style/Text.Strong"
+                    android:layout_width="48dp"
+                    android:layout_height="48dp"
+                    android:background="@drawable/slip_button"
+                    android:contentDescription="@string/your_account"
+                    android:gravity="center"
+                    android:stateListAnimator="@animator/press"
+                    android:textColor="@color/surface_0"
+                    android:textSize="18dp"
+                    tools:text="S" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/position"
+                style="@style/Slip"
+                android:layout_marginHorizontal="@dimen/page"
+                android:layout_marginTop="18dp"
+                android:background="@drawable/slip_peach"
+                android:orientation="vertical">
+
+                <TextView
+                    android:id="@+id/positionLabel"
+                    style="@style/Text.Strong"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginHorizontal="@dimen/page"
+                    android:layout_marginTop="@dimen/page"
+                    android:textColor="@color/purple_900"
+                    tools:text="You are ahead by" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="108dp"
+                    android:layout_marginHorizontal="@dimen/page"
+                    android:baselineAligned="false">
+
+                    <TextView
+                        style="@style/Text.Number"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="20dp"
+                        android:layout_marginEnd="8dp"
+                        android:text="@string/rs"
+                        android:textColor="@color/purple_900"
+                        android:textSize="42dp" />
+
+                    <TextView
+                        android:id="@+id/positionAmount"
+                        style="@style/Text.Display"
+                        android:layout_width="0dp"
+                        android:layout_height="match_parent"
+                        android:layout_weight="1"
+                        android:gravity="center_vertical"
+                        android:maxLines="1"
+                        app:autoSizeMaxTextSize="104dp"
+                        app:autoSizeMinTextSize="28dp"
+                        app:autoSizeTextType="uniform"
+                        tools:text="6,660" />
+                </LinearLayout>
+
+                <com.balencio.app.ui.kit.TearView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    app:lineColor="@color/purple_900"
+                    app:notchColor="@color/purple_900" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginHorizontal="@dimen/page"
+                    android:layout_marginTop="12dp"
+                    android:layout_marginBottom="20dp"
+                    android:baselineAligned="false">
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginEnd="12dp"
+                        android:layout_gravity="bottom"
+                        android:layout_weight="1"
+                        android:orientation="vertical">
+
+                        <TextView
+                            style="@style/Text"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:text="@string/from_parcels"
+                            android:textColor="@color/purple_900"
+                            android:textSize="16sp" />
+
+                        <TextView
+            android:id="@+id/fromParcels"
+            style="@style/Text.Number"
+            android:layout_width="match_parent"
+            android:layout_height="46dp"
+            android:gravity="center_vertical"
+            android:maxLines="1"
+            app:autoSizeMaxTextSize="38dp"
+            app:autoSizeMinTextSize="14dp"
+            app:autoSizeTextType="uniform"
+            android:textColor="@color/purple_900"
+            tools:text="61,360" />
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_gravity="bottom"
+                        android:layout_weight="1"
+                        android:orientation="vertical">
+
+                        <TextView
+                            style="@style/Text"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:text="@string/bought_from_shops"
+                            android:textColor="@color/purple_900"
+                            android:textSize="16sp" />
+
+                        <TextView
+            android:id="@+id/bought"
+            style="@style/Text.Number"
+            android:layout_width="match_parent"
+            android:layout_height="46dp"
+            android:gravity="center_vertical"
+            android:maxLines="1"
+            app:autoSizeMaxTextSize="38dp"
+            app:autoSizeMinTextSize="14dp"
+            app:autoSizeTextType="uniform"
+            android:textColor="@color/purple_900"
+            tools:text="54,700" />
+                    </LinearLayout>
+                </LinearLayout>
+            </LinearLayout>
+
+            <com.balencio.app.ui.kit.EmptyView
+                android:id="@+id/empty"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:paddingHorizontal="@dimen/page"
+                app:button="@string/add_first"
+                app:scene="delivery"
+                app:text="@string/home_empty_text"
+                app:title="@string/home_empty_title" />
+
+            <LinearLayout
+                android:id="@+id/rest"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical">
+
+            <TextView
+                style="@style/Text.Section"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginHorizontal="@dimen/page"
+                android:layout_marginTop="@dimen/between_sections"
+                android:accessibilityHeading="true"
+                android:text="@string/parcels" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginHorizontal="16dp"
+                android:layout_marginTop="8dp"
+                android:baselineAligned="false">
+
+                <include
+                    android:id="@+id/dispatched"
+                    layout="@layout/cell_status"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1" />
+                <include
+                    android:id="@+id/received"
+                    layout="@layout/cell_status"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1" />
+                <include
+                    android:id="@+id/returned"
+                    layout="@layout/cell_status"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1" />
+                <include
+                    android:id="@+id/paid"
+                    layout="@layout/cell_status"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1" />
+            </LinearLayout>
+
+            <Space
+                android:layout_width="match_parent"
+                android:layout_height="16dp" />
+
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="1dp"
+                android:layout_marginHorizontal="@dimen/page"
+                android:background="@color/ink_100" />
+
+            <LinearLayout
+                android:id="@+id/shops"
+                style="@style/Row"
+                android:paddingHorizontal="@dimen/page">
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:orientation="vertical">
+
+                    <TextView
+                        style="@style/Text.Strong"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="@string/tab_shops" />
+
+                    <TextView
+                        android:id="@+id/shopsCount"
+                        style="@style/Text.Small"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content" />
+                </LinearLayout>
+
+                <TextView
+                    android:id="@+id/shopsAmount"
+                    style="@style/Text.Number"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="12dp"
+                    android:textSize="32sp"
+                    tools:text="25,700" />
+
+                <ImageView
+                    android:layout_width="22dp"
+                    android:layout_height="22dp"
+                    android:layout_marginStart="6dp"
+                    android:layout_marginEnd="-4dp"
+                    android:importantForAccessibility="no"
+                    android:src="@drawable/ic_right"
+                    app:tint="@color/purple_600" />
+            </LinearLayout>
+
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="1dp"
+                android:layout_marginHorizontal="@dimen/page"
+                android:background="@color/ink_100" />
+
+            <LinearLayout
+                android:id="@+id/resellers"
+                style="@style/Row"
+                android:paddingHorizontal="@dimen/page">
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:orientation="vertical">
+
+                    <TextView
+                        style="@style/Text.Strong"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="@string/tab_resellers" />
+
+                    <TextView
+                        android:id="@+id/resellersCount"
+                        style="@style/Text.Small"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content" />
+                </LinearLayout>
+
+                <TextView
+                    android:id="@+id/resellersAmount"
+                    style="@style/Text.Number"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="12dp"
+                    android:textSize="32sp"
+                    tools:text="25,700" />
+
+                <ImageView
+                    android:layout_width="22dp"
+                    android:layout_height="22dp"
+                    android:layout_marginStart="6dp"
+                    android:layout_marginEnd="-4dp"
+                    android:importantForAccessibility="no"
+                    android:src="@drawable/ic_right"
+                    app:tint="@color/purple_600" />
+            </LinearLayout>
+
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="1dp"
+                android:layout_marginHorizontal="@dimen/page"
+                android:background="@color/ink_100" />
+
+            <LinearLayout
+                android:id="@+id/reports"
+                style="@style/Row"
+                android:paddingHorizontal="@dimen/page">
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:orientation="vertical">
+
+                    <TextView
+                        style="@style/Text.Strong"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="@string/reports" />
+
+                    <TextView
+                        android:text="@string/reports_hint"
+                        style="@style/Text.Small"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content" />
+                </LinearLayout>
+
+                <ImageView
+                    android:layout_width="22dp"
+                    android:layout_height="22dp"
+                    android:layout_marginStart="6dp"
+                    android:layout_marginEnd="-4dp"
+                    android:importantForAccessibility="no"
+                    android:src="@drawable/ic_right"
+                    app:tint="@color/purple_600" />
+            </LinearLayout>
+
+            </LinearLayout>
+        </LinearLayout>
+    </FrameLayout>
+</androidx.core.widget.NestedScrollView>

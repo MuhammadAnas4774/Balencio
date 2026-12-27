@@ -5,6 +5,7 @@ import android.content.Context
 import android.os.Build
 import android.provider.Settings
 import android.view.View
+import android.view.animation.BounceInterpolator
 import android.view.animation.PathInterpolator
 
 object Motion {
@@ -23,5 +24,15 @@ object Motion {
         view.scaleY = 1.7f
         view.alpha = 0f
         view.animate().scaleX(1f).scaleY(1f).alpha(1f).setDuration(260).setInterpolator(easeOut).start()
+    }
+
+    /** A small jump, for something that has just been added to. */
+    fun hop(view: View) {
+        if (!isOn(view.context)) return
+        val up = 9 * view.resources.displayMetrics.density
+        view.animate().cancel()
+        view.animate().translationY(-up).setDuration(120).setInterpolator(easeOut).withEndAction {
+            view.animate().translationY(0f).setDuration(260).setInterpolator(BounceInterpolator()).start()
+        }.start()
     }
 }

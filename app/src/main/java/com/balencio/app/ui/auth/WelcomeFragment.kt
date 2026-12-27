@@ -1,10 +1,10 @@
 package com.balencio.app.ui.auth
 
+import android.content.Context
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
-import androidx.annotation.DrawableRes
 import androidx.annotation.StringRes
 import androidx.core.view.isInvisible
 import androidx.fragment.app.Fragment
@@ -14,17 +14,21 @@ import androidx.viewpager2.widget.ViewPager2
 import com.balencio.app.R
 import com.balencio.app.databinding.FragmentWelcomeBinding
 import com.balencio.app.databinding.ItemWelcomeBinding
+import com.balencio.app.ui.art.BalanceScene
+import com.balencio.app.ui.art.DeliveryScene
+import com.balencio.app.ui.art.SceneView
+import com.balencio.app.ui.art.ShopScene
 import com.balencio.app.ui.kit.Motion
 import com.google.android.material.tabs.TabLayoutMediator
 
 class WelcomeFragment : Fragment(R.layout.fragment_welcome) {
 
-    private class Page(@StringRes val title: Int, @StringRes val text: Int, @DrawableRes val image: Int)
+    private class Page(@StringRes val title: Int, @StringRes val text: Int, val scene: (Context) -> SceneView)
 
     private val pages = listOf(
-        Page(R.string.welcome_title_1, R.string.welcome_text_1, R.drawable.welcome_parcels),
-        Page(R.string.welcome_title_2, R.string.welcome_text_2, R.drawable.welcome_shops),
-        Page(R.string.welcome_title_3, R.string.welcome_text_3, R.drawable.welcome_resellers)
+        Page(R.string.welcome_title_1, R.string.welcome_text_1, { DeliveryScene(it) }),
+        Page(R.string.welcome_title_2, R.string.welcome_text_2, { ShopScene(it) }),
+        Page(R.string.welcome_title_3, R.string.welcome_text_3, { BalanceScene(it) })
     )
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
@@ -57,7 +61,8 @@ class WelcomeFragment : Fragment(R.layout.fragment_welcome) {
         override fun onCreateViewHolder(parent: ViewGroup, type: Int) =
             Holder(ItemWelcomeBinding.inflate(LayoutInflater.from(parent.context), parent, false))
         override fun onBindViewHolder(holder: Holder, position: Int) = with(holder.b) {
-            image.setImageResource(pages[position].image)
+            scene.removeAllViews()
+            scene.addView(pages[position].scene(root.context))
             title.setText(pages[position].title)
             text.setText(pages[position].text)
         }

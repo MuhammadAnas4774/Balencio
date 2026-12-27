@@ -31,8 +31,13 @@ class AuthActivity : AppCompatActivity() {
         }
     }
 
+    /** True once, when the logo has just played on the way in. The log in page then shows it finished. */
+    fun takeLogoShown(): Boolean = intent.getBooleanExtra(LOGO_SHOWN, false).also { intent.removeExtra(LOGO_SHOWN) }
+
     /** The welcome pages are shown once per phone. */
     var welcomeSeen: Boolean
         get() = getSharedPreferences("balencio_app", MODE_PRIVATE).getBoolean("welcome_seen", false)
         set(value) = getSharedPreferences("balencio_app", MODE_PRIVATE).edit { putBoolean("welcome_seen", value) }
+
+    companion object { const val LOGO_SHOWN = "logo_shown" }
 }

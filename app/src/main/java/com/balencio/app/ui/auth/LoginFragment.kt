@@ -16,6 +16,7 @@ class LoginFragment : Fragment(R.layout.fragment_login) {
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         val b = FragmentLoginBinding.bind(view)
+        if ((requireActivity() as AuthActivity).takeLogoShown()) b.logo.finish()
 
         fun logIn() {
             val who = b.identifier.text

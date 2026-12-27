@@ -42,3 +42,15 @@ data class OrderFilter(
     val resellerId: Long? = null,
     val search: String = ""
 )
+
+/** One month. [byReseller] is each reseller's profit, highest first; the name is null when they were deleted. */
+data class MonthReport(
+    val parcels: Int,
+    val returned: Int,
+    val kept: Double,
+    val tax: Double,
+    val delivery: Double,
+    val lostOnReturns: Double,
+    val bought: Double,
+    val byReseller: List<Pair<String?, Double>>
+)

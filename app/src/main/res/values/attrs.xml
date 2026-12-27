@@ -32,5 +32,11 @@
         <attr name="title" />
         <attr name="text" format="string" />
         <attr name="button" format="string" />
+        <attr name="scene" format="enum">
+            <enum name="parcel" value="0" />
+            <enum name="delivery" value="1" />
+            <enum name="shop" value="2" />
+            <enum name="balance" value="3" />
+        </attr>
     </declare-styleable>
 </resources>
