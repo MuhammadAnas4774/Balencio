@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:clipChildren="false"
+    android:orientation="vertical"
+    android:paddingBottom="@dimen/between_slips">
+
+    <TextView
+        android:id="@+id/heading"
+        style="@style/Text.Section"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="14dp"
+        android:layout_marginBottom="12dp"
+        android:accessibilityHeading="true"
+        tools:text="@string/they_owe_you" />
+
+    <LinearLayout
+        android:id="@+id/slip"
+        style="@style/Slip"
+        android:gravity="center_vertical"
+        android:minHeight="92dp"
+        android:paddingVertical="18dp"
+        android:paddingStart="18dp"
+        android:paddingEnd="14dp">
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginEnd="12dp"
+            android:layout_weight="1"
+            android:orientation="vertical">
+
+            <TextView
+                android:id="@+id/name"
+                style="@style/Text.Strong"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                tools:text="Rehman Shoes" />
+
+            <TextView
+                android:id="@+id/kind"
+                style="@style/Text.Small"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="2dp"
+                tools:text="Shop" />
+
+            <TextView
+                android:id="@+id/amount"
+                style="@style/Text.Number"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:textSize="36sp"
+                tools:text="17,500" />
+        </LinearLayout>
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/pay"
+            style="@style/Button.Main"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:minWidth="88dp"
+            android:minHeight="48dp"
+            android:text="@string/pay"
+            android:textSize="17sp" />
+    </LinearLayout>
+</LinearLayout>

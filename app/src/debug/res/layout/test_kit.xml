@@ -1,0 +1,141 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Every shared part on one page, for checking by eye. Only in test builds. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="@color/surface_50"
+    android:orientation="vertical"
+    tools:ignore="HardcodedText,UseCompoundDrawables">
+
+    <com.balencio.app.ui.kit.HeaderView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@color/purple_900"
+        app:actionIcon="@drawable/ic_more"
+        app:actionLabel="More"
+        app:title="Rehman Shoes" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@color/purple_900"
+        android:orientation="vertical"
+        android:paddingHorizontal="24dp"
+        android:paddingBottom="24dp">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@drawable/slip_peach"
+            android:orientation="vertical">
+
+            <TextView
+                style="@style/Text"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="24dp"
+                android:layout_marginTop="24dp"
+                android:text="You are ahead by" />
+
+            <TextView
+                style="@style/Text.Display"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="24dp"
+                android:text="6,660" />
+
+            <com.balencio.app.ui.kit.TearView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                app:lineColor="@color/purple_900"
+                app:notchColor="@color/purple_900" />
+
+            <com.balencio.app.ui.kit.BarcodeView
+                android:layout_width="match_parent"
+                android:layout_height="34dp"
+                android:layout_margin="24dp" />
+        </LinearLayout>
+    </LinearLayout>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center"
+        android:padding="24dp">
+
+        <com.balencio.app.ui.kit.StampView android:layout_width="wrap_content" android:layout_height="wrap_content" />
+        <com.balencio.app.ui.kit.StampView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="12dp" />
+        <com.balencio.app.ui.kit.StampView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="12dp" />
+        <com.balencio.app.ui.kit.StampView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="12dp" />
+    </LinearLayout>
+
+    <com.balencio.app.ui.kit.StampView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center"
+        android:layout_margin="12dp"
+        app:large="true" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center">
+
+        <ImageView android:layout_width="44dp" android:layout_height="44dp" android:layout_margin="12dp" android:src="@drawable/parcel_dispatched" />
+        <ImageView android:layout_width="44dp" android:layout_height="44dp" android:layout_margin="12dp" android:src="@drawable/parcel_received" />
+        <ImageView android:layout_width="44dp" android:layout_height="44dp" android:layout_margin="12dp" android:src="@drawable/parcel_return" />
+        <ImageView android:layout_width="44dp" android:layout_height="44dp" android:layout_margin="12dp" android:src="@drawable/parcel_paid" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="24dp">
+
+        <com.google.android.material.button.MaterialButton style="@style/Button.Main" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Mark as paid" />
+        <com.google.android.material.button.MaterialButton style="@style/Button.Dark" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="14dp" android:text="Save parcel" />
+        <com.google.android.material.button.MaterialButton style="@style/Button.Quiet" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="14dp" android:text="Add purchase" />
+
+        <com.balencio.app.ui.kit.FieldView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="24dp"
+            app:help="Before tax and delivery"
+            app:kind="money"
+            app:label="Customer pays"
+            app:prefix="Rs" />
+
+        <com.balencio.app.ui.kit.FieldView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="24dp"
+            app:kind="pick"
+            app:label="Reseller" />
+
+        <com.balencio.app.ui.kit.FieldView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="24dp"
+            app:kind="money"
+            app:label="Customer pays"
+            app:prefix="Rs"
+            app:suffix="kg" />
+    </LinearLayout>
+
+    <com.balencio.app.ui.kit.EmptyView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:padding="24dp"
+        app:button="New parcel"
+        app:text="Add the first one and it shows up here."
+        app:title="No parcels yet" />
+
+    <com.balencio.app.ui.kit.BottomBarView
+        android:layout_width="match_parent"
+        android:layout_height="80dp"
+        android:background="@color/purple_900"
+        android:paddingHorizontal="6dp" />
+</LinearLayout>

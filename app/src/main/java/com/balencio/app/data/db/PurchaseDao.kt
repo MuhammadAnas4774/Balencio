@@ -15,6 +15,20 @@ interface PurchaseDao {
     @Query("SELECT * FROM purchases WHERE shopId = :shopId ORDER BY dateCreated DESC")
     fun getPurchasesForShop(shopId: Long): LiveData<List<Purchase>>
 
-    @Query("SELECT COALESCE(SUM(totalAmount), 0) FROM purchases WHERE shopId = :shopId")
-    suspend fun getTotalAmountSync(shopId: Long): Double
+    @Update
+    suspend fun update(purchase: Purchase)
+
+    @Query("SELECT * FROM purchases WHERE id = :id")
+    suspend fun findById(id: Long): Purchase?
+
+    /** Everything ever bought, paid for or not. */
+    @Query("""
+        SELECT COALESCE(SUM(p.totalAmount), 0)
+        FROM purchases p JOIN shops s ON s.id = p.shopId
+        WHERE s.userId = :userId
+    """)
+    fun observeTotalBought(userId: Long): LiveData<Double>
+
+    @Query("SELECT p.* FROM purchases p JOIN shops s ON s.id = p.shopId WHERE s.userId = :userId")
+    fun observeForUser(userId: Long): LiveData<List<Purchase>>
 }

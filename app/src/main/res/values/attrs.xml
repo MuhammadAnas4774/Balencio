@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <declare-styleable name="StampView">
+        <attr name="large" format="boolean" />
+    </declare-styleable>
+    <declare-styleable name="TearView">
+        <attr name="notchColor" format="color" />
+        <attr name="lineColor" format="color" />
+    </declare-styleable>
+    <declare-styleable name="HeaderView">
+        <attr name="title" />
+        <attr name="actionIcon" format="reference" />
+        <attr name="actionLabel" format="string" />
+    </declare-styleable>
+    <declare-styleable name="FieldView">
+        <attr name="label" format="string" />
+        <attr name="prefix" format="string" />
+        <attr name="suffix" format="string" />
+        <attr name="help" format="string" />
+        <attr name="kind" format="enum">
+            <enum name="text" value="0" />
+            <enum name="money" value="1" />
+            <enum name="phone" value="2" />
+            <enum name="email" value="3" />
+            <enum name="password" value="4" />
+            <enum name="name" value="5" />
+            <enum name="code" value="6" />
+            <enum name="pick" value="7" />
+        </attr>
+    </declare-styleable>
+    <declare-styleable name="EmptyView">
+        <attr name="title" />
+        <attr name="text" format="string" />
+        <attr name="button" format="string" />
+        <attr name="scene" format="enum">
+            <enum name="parcel" value="0" />
+            <enum name="delivery" value="1" />
+            <enum name="shop" value="2" />
+            <enum name="balance" value="3" />
+        </attr>
+    </declare-styleable>
+</resources>

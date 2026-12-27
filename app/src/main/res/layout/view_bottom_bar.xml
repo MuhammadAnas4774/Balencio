@@ -1,0 +1,130 @@
+<?xml version="1.0" encoding="utf-8"?>
+<merge xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <LinearLayout
+        android:id="@+id/tabHome"
+        android:layout_width="0dp"
+        android:layout_height="match_parent"
+        android:layout_weight="1"
+        android:background="?attr/selectableItemBackgroundBorderless"
+        android:gravity="center"
+        android:orientation="vertical">
+
+        <ImageView
+            android:layout_width="25dp"
+            android:layout_height="25dp"
+            android:importantForAccessibility="no"
+            android:src="@drawable/ic_home"
+            app:tint="@color/tab" />
+
+        <TextView
+            style="@style/Text.Tab"
+            android:layout_width="match_parent"
+            android:layout_height="20dp"
+            android:layout_marginTop="2dp"
+            android:gravity="center"
+            app:autoSizeMaxTextSize="13sp"
+            app:autoSizeMinTextSize="9dp"
+            app:autoSizeTextType="uniform"
+            android:text="@string/tab_home" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:id="@+id/tabShops"
+        android:layout_width="0dp"
+        android:layout_height="match_parent"
+        android:layout_weight="1"
+        android:background="?attr/selectableItemBackgroundBorderless"
+        android:gravity="center"
+        android:orientation="vertical">
+
+        <ImageView
+            android:layout_width="25dp"
+            android:layout_height="25dp"
+            android:importantForAccessibility="no"
+            android:src="@drawable/ic_shop"
+            app:tint="@color/tab" />
+
+        <TextView
+            style="@style/Text.Tab"
+            android:layout_width="match_parent"
+            android:layout_height="20dp"
+            android:layout_marginTop="2dp"
+            android:gravity="center"
+            app:autoSizeMaxTextSize="13sp"
+            app:autoSizeMinTextSize="9dp"
+            app:autoSizeTextType="uniform"
+            android:text="@string/tab_shops" />
+    </LinearLayout>
+
+    <ImageView
+        android:id="@+id/add"
+        android:layout_width="58dp"
+        android:layout_height="58dp"
+        android:layout_gravity="center_vertical"
+        android:layout_marginHorizontal="8dp"
+        android:background="@drawable/add_button"
+        android:clickable="true"
+        android:contentDescription="@string/add"
+        android:focusable="true"
+        android:scaleType="center"
+        android:src="@drawable/ic_plus"
+        android:stateListAnimator="@animator/press" />
+
+    <LinearLayout
+        android:id="@+id/tabOrders"
+        android:layout_width="0dp"
+        android:layout_height="match_parent"
+        android:layout_weight="1"
+        android:background="?attr/selectableItemBackgroundBorderless"
+        android:gravity="center"
+        android:orientation="vertical">
+
+        <ImageView
+            android:layout_width="25dp"
+            android:layout_height="25dp"
+            android:importantForAccessibility="no"
+            android:src="@drawable/ic_box"
+            app:tint="@color/tab" />
+
+        <TextView
+            style="@style/Text.Tab"
+            android:layout_width="match_parent"
+            android:layout_height="20dp"
+            android:layout_marginTop="2dp"
+            android:gravity="center"
+            app:autoSizeMaxTextSize="13sp"
+            app:autoSizeMinTextSize="9dp"
+            app:autoSizeTextType="uniform"
+            android:text="@string/tab_orders" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:id="@+id/tabResellers"
+        android:layout_width="0dp"
+        android:layout_height="match_parent"
+        android:layout_weight="1"
+        android:background="?attr/selectableItemBackgroundBorderless"
+        android:gravity="center"
+        android:orientation="vertical">
+
+        <ImageView
+            android:layout_width="25dp"
+            android:layout_height="25dp"
+            android:importantForAccessibility="no"
+            android:src="@drawable/ic_people"
+            app:tint="@color/tab" />
+
+        <TextView
+            style="@style/Text.Tab"
+            android:layout_width="match_parent"
+            android:layout_height="20dp"
+            android:layout_marginTop="2dp"
+            android:gravity="center"
+            app:autoSizeMaxTextSize="13sp"
+            app:autoSizeMinTextSize="9dp"
+            app:autoSizeTextType="uniform"
+            android:text="@string/tab_resellers" />
+    </LinearLayout>
+</merge>

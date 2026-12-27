@@ -9,8 +9,6 @@
     <!-- Semantic -->
     <color name="success_500">#3FA66B</color>
     <color name="error_500">#E1574C</color>
-    <color name="error_surface_light">#FFEBEE</color>
-    <color name="error_surface_icon">#FFCDD2</color>
 
     <!-- Neutrals -->
     <color name="surface_0">#FFFFFF</color>
@@ -19,22 +17,7 @@
     <color name="ink_500">#8884A3</color>
     <color name="ink_100">#E7E4F0</color>
 
-    <!-- Status Colors -->
-    <color name="status_dispatched">#48426D</color>
-    <color name="status_dispatched_bg">#1A48426D</color>
-    <color name="status_received">#F0C38E</color>
-    <color name="status_received_bg">#1AF0C38E</color>
-    <color name="status_return">#F1AA9B</color>
-    <color name="status_return_bg">#1AF1AA9B</color>
-    <color name="status_paid">#3FA66B</color>
-    <color name="status_paid_bg">#1A3FA66B</color>
-
-    <!-- Payment greens -->
-    <color name="payment_surface_light">#E8F5E9</color>
+    <!-- Tints behind Paid and Dispatched -->
     <color name="payment_surface_icon">#C8E6C9</color>
     <color name="purchase_border">#E0DAF5</color>
-    <color name="payment_border">#A8D5B0</color>
-    <color name="header_scrim">#66312C51</color>
-    <color name="black_08">#14000000</color>
-    <color name="white">#FFFFFF</color>
 </resources>

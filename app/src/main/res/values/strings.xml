@@ -1,30 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">Balencio</string>
-    <string name="tagline">Calculate · Track · Grow</string>
 
     <!-- Auth -->
-    <string name="login">Login</string>
-    <string name="signup">Sign Up</string>
-    <string name="create_account">Create Account</string>
-    <string name="full_name">Full Name</string>
-    <string name="phone_number">Phone Number</string>
-    <string name="email">Email Address</string>
     <string name="password">Password</string>
-    <string name="confirm_password">Confirm Password</string>
-    <string name="no_account">Don\'t have an account? Sign up</string>
-    <string name="have_account">Already have an account? Login</string>
-    <string name="get_started">Get Started</string>
     <string name="skip">Skip</string>
-
-    <!-- Errors -->
-    <string name="error_phone_invalid">Enter a valid Pakistani number (03XXXXXXXXX or +923XXXXXXXXX)</string>
-    <string name="error_email_invalid">Enter a valid email address</string>
-    <string name="error_password_short">Password must be at least 6 characters</string>
-    <string name="error_password_mismatch">Passwords do not match</string>
-    <string name="error_field_required">This field is required</string>
-    <string name="error_login_failed">Incorrect phone/email or password</string>
-    <string name="error_account_exists">An account with this phone or email already exists</string>
 
     <!-- Nav -->
     <string name="nav_dashboard">Dashboard</string>
@@ -32,86 +12,328 @@
     <string name="nav_orders">Orders</string>
     <string name="nav_resellers">Resellers</string>
 
-    <!-- Dashboard -->
-    <string name="net_position">Net Business Position</string>
-    <string name="total_parcels">Total Parcels</string>
-    <string name="payable_shops">Payable to Shops</string>
-    <string name="reseller_profit_owed">Reseller Profit Owed</string>
-    <string name="expected_receivable">Expected Receivable</string>
-    <string name="already_collected">Already Collected</string>
-    <string name="as_of_now">Live figures — updated instantly</string>
+    <!-- Parcel Slip: shared -->
+    <string name="tab_home">Home</string>
+    <string name="tab_shops">Shops</string>
+    <string name="tab_orders">Orders</string>
+    <string name="tab_resellers">Resellers</string>
+    <string name="add">Add</string>
+    <string name="back">Back</string>
+    <string name="undo">Undo</string>
+    <string name="status_dispatched">Dispatched</string>
+    <string name="status_received">Received</string>
+    <string name="status_return">Return</string>
+    <string name="status_paid">Paid</string>
 
-    <!-- Shops -->
-    <string name="add_shop">Add Shop</string>
-    <string name="shop_name">Shop Name</string>
-    <string name="account_number">Account Number</string>
-    <string name="balance">Balance</string>
-    <string name="purchases">Purchases</string>
-    <string name="payments">Payments</string>
-    <string name="add_purchase">Add Purchase</string>
-    <string name="record_payment">Record Payment</string>
-    <string name="product_name">Product Name</string>
-    <string name="quantity">Quantity</string>
-    <string name="total_amount">Total Amount (Rs.)</string>
-    <string name="payment_amount">Payment Amount (Rs.)</string>
-    <string name="payment_date">Payment Date</string>
-    <string name="no_shops">No shops yet. Tap + to add your first shop.</string>
-    <string name="no_purchases">No purchases recorded yet.</string>
-    <string name="no_payments">No payments recorded yet.</string>
+    <!-- Getting in -->
+    <string name="next">Next</string>
+    <string name="welcome_title_1">Every parcel, from sent to paid</string>
+    <string name="welcome_text_1">Write a parcel down once. Tax and delivery are taken off for you, so you see what you keep.</string>
+    <string name="welcome_title_2">Know what you owe each shop</string>
+    <string name="welcome_text_2">Add what you buy and what you pay. The balance is always worked out for you.</string>
+    <string name="welcome_title_3">Pay resellers the right amount</string>
+    <string name="welcome_text_3">See each reseller\'s profit, and choose who pays when a parcel comes back.</string>
+    <string name="welcome_start">Start</string>
+    <string name="welcome_page">Page %1$d of %2$d</string>
+    <string name="phone_or_email">Phone or email</string>
+    <string name="phone">Phone number</string>
+    <string name="email_label">Email</string>
+    <string name="your_name">Your name</string>
+    <string name="log_in">Log in</string>
+    <string name="create_new_account">Create a new account</string>
+    <string name="new_account">New account</string>
+    <string name="create_account_button">Create account</string>
+    <string name="forgot_password">Forgot password?</string>
+    <string name="forgot_title">Set a new password</string>
+    <string name="forgot_with_lock">Type the phone number or email on your account. Then unlock this phone the usual way to show it is yours.</string>
+    <string name="forgot_without_lock">Type the phone number and the email on your account. Both must match.</string>
+    <string name="confirm_phone_title">Is this your phone?</string>
+    <string name="confirm_phone_text">Unlock it to set a new Balencio password.</string>
+    <string name="new_password">New password</string>
+    <string name="save_new_password">Save new password</string>
+    <string name="password_help">At least 6 letters or numbers</string>
+    <string name="type_phone">Type your phone number</string>
+    <string name="type_email">Type your email</string>
+    <string name="type_phone_or_email">Type your phone number or email</string>
+    <string name="type_password">Type your password</string>
+    <string name="type_name">Type your name</string>
+    <string name="wrong_password">That password is not right. Try again, or tap Forgot password.</string>
+    <string name="no_account">No account on this phone uses that. Check it, or create a new account.</string>
+    <string name="no_match">No account on this phone has both of these.</string>
+    <string name="phone_wrong">Type it like 03001234567</string>
+    <string name="phone_taken">This phone number already has an account. Log in instead.</string>
+    <string name="email_wrong">Type it like name@mail.com</string>
+    <string name="email_taken">This email already has an account. Log in instead.</string>
+    <string name="password_short">Use 6 to 36 letters or numbers</string>
+    <string name="leave_title">Leave without saving?</string>
+    <string name="leave_text">What you typed here will be lost.</string>
+    <string name="leave_stay">Keep typing</string>
+    <string name="leave_go">Leave</string>
+
+    <!-- Parcel Slip: shared words -->
+    <string name="rs">Rs</string>
+    <string name="close">Close</string>
+    <string name="more">More</string>
+    <string name="more_order">Edit, change status or delete</string>
+    <string name="delete">Delete</string>
+    <string name="edit">Edit</string>
+    <string name="keep">Keep it</string>
+    <string name="go_back">Go back</string>
+    <string name="date">Date</string>
+    <string name="weight">Weight</string>
+    <string name="kg">kg</string>
+    <string name="kilos">%1$s kg</string>
+    <string name="you">you</string>
+    <string name="you_capital">You</string>
+    <string name="me">Me</string>
+    <string name="shop">Shop</string>
+    <string name="reseller">Reseller</string>
+
+    <!-- Home -->
+    <string name="your_account">Your account</string>
+    <string name="ahead_by">You are ahead by</string>
+    <string name="behind_by">You are behind by</string>
+    <string name="from_parcels">From parcels</string>
+    <string name="bought_from_shops">Bought from shops</string>
+    <string name="parcels">Parcels</string>
+    <string name="nothing_to_pay">Nothing to pay</string>
+    <string name="count_to_pay">%1$d to pay</string>
+    <string name="reports">Reports</string>
+    <string name="reports_hint">What you kept each month</string>
+    <string name="add_first">Add your first</string>
+    <string name="home_empty_title">Start with a parcel or a shop</string>
+    <string name="home_empty_text">Add a parcel you sent, or a shop you buy from. Your totals show up here.</string>
+    <string name="where_it_comes_from">Where this comes from</string>
+    <string name="already_paid_to_you">Already paid to you</string>
+    <string name="still_to_come">Still to come</string>
+    <string name="lost_on_returns">Lost on returns</string>
+    <string name="breakdown_note">What resellers earn is already taken out. Paying a shop does not change this number, because the stock was counted when you bought it.</string>
+    <string name="to_pay">To pay</string>
+    <string name="you_owe_in_all">You owe in all</string>
+    <string name="they_owe_you">They owe you</string>
+    <string name="nobody_to_pay">All paid</string>
+    <string name="nobody_to_pay_text">You do not owe any shop or reseller.</string>
+
+    <!-- Add -->
+    <string name="new_parcel">New parcel</string>
+    <string name="new_parcel_hint">You or a reseller sent one</string>
+    <string name="stock_bought">Stock bought</string>
+    <string name="stock_bought_hint">From a shop, paid or not</string>
+    <string name="pay_a_shop">Pay a shop</string>
+    <string name="pay_a_shop_hint">Write down what you paid</string>
+    <string name="pay_a_reseller">Pay a reseller</string>
+    <string name="pay_a_reseller_hint">Give them their profit</string>
+    <string name="new_shop">New shop</string>
+    <string name="new_shop_hint">Someone you buy from</string>
+    <string name="new_reseller">New reseller</string>
+    <string name="new_reseller_hint">Someone who sends parcels for you</string>
+    <string name="which_shop">Which shop?</string>
+    <string name="which_reseller">Which reseller?</string>
+    <string name="no_shops_short">You have not added a shop yet.</string>
+    <string name="no_resellers_short">You have not added a reseller yet.</string>
+
+    <!-- Paying -->
+    <string name="pay">Pay</string>
+    <string name="pay_name">Pay %1$s</string>
+    <string name="pay_all">Pay all %1$s</string>
+    <string name="you_owe">You owe %1$s</string>
+    <string name="you_owe_short">You owe</string>
+    <string name="owes_you_short">Owes you</string>
+    <string name="name_owes_you">%1$s owes you %2$s</string>
+    <string name="name_owes_you_label">%1$s owes you</string>
+    <string name="amount_paid">How much did you pay?</string>
+    <string name="save_payment">Save payment</string>
+    <string name="change_payment">Change payment</string>
+    <string name="delete_payment">Delete this payment</string>
+    <string name="payment_changed">Payment changed</string>
+    <string name="payment_deleted">Payment deleted</string>
+    <string name="paid_name">Paid %1$s to %2$s</string>
+    <string name="choose_first">Choose who you paid</string>
+    <string name="type_paid">Type how much you paid</string>
+    <string name="more_than_owed">More than you owe</string>
+    <string name="advance_question">That is %1$s more than you owe %2$s. Save it as an advance?</string>
+    <string name="save_advance">Save it</string>
+
+    <!-- Account -->
+    <string name="change_password">Change password</string>
+    <string name="current_password">Password now</string>
+    <string name="current_password_wrong">That is not your password now</string>
+    <string name="password_changed">Password changed</string>
+    <string name="log_out">Log out</string>
+    <string name="log_out_title">Log out?</string>
+    <string name="log_out_text">Everything stays saved on this phone. Log in again to see it.</string>
+    <string name="stay">Stay</string>
+    <string name="made_by">Made By Thara</string>
 
     <!-- Orders -->
-    <string name="add_order">Add Order</string>
-    <string name="tracking_id">Tracking ID</string>
-    <string name="order_date">Order Date</string>
-    <string name="weight_kg">Weight (kg)</string>
-    <string name="parcel_amount">Parcel Amount (Rs.)</string>
-    <string name="real_amount">Real Amount (Rs.)</string>
-    <string name="dispatched_by">Dispatched By</string>
-    <string name="myself">Myself</string>
-    <string name="reseller">Reseller</string>
-    <string name="status">Status</string>
-    <string name="dispatched">Dispatched</string>
-    <string name="received">Received</string>
-    <string name="returned">Return</string>
+    <string name="order">Order</string>
+    <string name="all">All</string>
+    <string name="search_orders">Search by tracking number</string>
+    <string name="search_hint">Tracking number</string>
+    <string name="close_search">Close search</string>
+    <string name="filter_orders">Filter by day or reseller</string>
+    <string name="filter">Filter</string>
+    <string name="when_sent">When was it sent?</string>
+    <string name="any_day">Any day</string>
+    <string name="today">Today</string>
+    <string name="last_7_days">Last 7 days</string>
+    <string name="this_month">This month</string>
+    <string name="choose_days">Choose days</string>
+    <string name="pick_days">Pick the first and last day</string>
+    <string name="from_to">%1$s to %2$s</string>
+    <string name="show_every_day">Show every day</string>
+    <string name="show_everyone">Show everyone</string>
+    <string name="everyone">Everyone</string>
+    <string name="show_parcels">Show parcels</string>
+    <string name="clear_filters">Clear filters</string>
+    <string name="show_all">Show all parcels</string>
+    <string name="no_parcels">No parcels yet</string>
+    <string name="no_parcels_text">Add the first one and it shows up here.</string>
+    <string name="no_match_title">No parcels match</string>
+    <string name="no_match_text">Try fewer filters or another tracking number.</string>
+    <string name="sent_by">Sent by</string>
+    <string name="sent_by_name">Sent by %1$s</string>
+    <string name="deleted_reseller">Deleted reseller</string>
+    <string name="the_reseller">The reseller</string>
+    <string name="customer_pays">Customer pays</string>
+    <string name="tax_line" formatted="false">Tax, 4%</string>
+    <string name="delivery">Delivery</string>
+    <string name="name_profit">%1$s\'s profit</string>
+    <string name="name_covers">%1$s covers the loss</string>
+    <string name="you_keep">You keep</string>
+    <string name="you_lose">You lose</string>
+    <string name="return_cost">Cost of the return</string>
+    <string name="paid_by">Paid by</string>
+    <string name="mark_received">Mark as received</string>
+    <string name="mark_paid">Mark as paid</string>
+    <string name="it_came_back">It came back</string>
+    <string name="change_return">Change who pays</string>
+    <string name="undo_return">Undo return</string>
+    <string name="change_status">Change status</string>
+    <string name="now_status">%1$s is now %2$s</string>
+    <string name="delete_name">Delete %1$s?</string>
+    <string name="name_deleted">%1$s deleted</string>
+    <string name="delete_parcel_text">It will no longer count in any total.</string>
+    <string name="name_came_back">%1$s came back</string>
+    <string name="who_pays_delivery">Who pays the delivery?</string>
+    <string name="name_pays">%1$s pays</string>
+    <string name="usual_rule">The usual rule</string>
+    <string name="i_pay">I pay</string>
+    <string name="my_mistake">It was my mistake</string>
+    <string name="amount_to_charge">Amount to charge</string>
+    <string name="save_return">Save return</string>
+    <string name="type_amount_or_zero">Type an amount, or 0 for nothing</string>
+    <string name="return_result_them">%1$s comes off what you owe %2$s. You lose nothing.</string>
+    <string name="return_result_you">You lose %1$s. What you owe %2$s stays the same.</string>
+    <string name="return_result_own">You lose %1$s on this parcel.</string>
+
+    <!-- Parcel form -->
+    <string name="edit_parcel">Edit parcel</string>
+    <string name="tracking_number">Tracking number</string>
+    <string name="who_sent_it">Who sent it?</string>
+    <string name="a_reseller">A reseller</string>
+    <string name="your_price">Your price</string>
+    <string name="your_price_help">What the reseller pays you for it</string>
+    <string name="save_parcel">Save parcel</string>
+    <string name="save_changes">Save changes</string>
+    <string name="parcel_saved">Parcel saved</string>
+    <string name="changes_saved">Changes saved</string>
+    <string name="fill_price_weight">Fill in the price and weight</string>
+    <string name="fill_price_weight_yours">Fill in the price, weight and your price</string>
+    <string name="note_after">After %1$s tax and %2$s delivery</string>
+    <string name="note_name_gets">%1$s gets %2$s after tax and delivery</string>
+    <string name="note_name_loses">%1$s loses %2$s on this parcel</string>
+    <string name="type_tracking">Type the tracking number</string>
+    <string name="tracking_used">Another parcel already has this number</string>
+    <string name="open_that_parcel">Open that parcel</string>
+    <string name="type_price">Type what the customer pays</string>
+    <string name="type_weight">Type the weight in kilos</string>
+    <string name="type_your_price">Type your price</string>
+    <string name="choose_reseller">Choose the reseller</string>
+
+    <!-- Shops and resellers -->
+    <string name="no_shops">No shops yet</string>
+    <string name="no_shops_text">Add a shop you buy from, and see what you owe it.</string>
+    <string name="no_resellers">No resellers yet</string>
+    <string name="no_resellers_text">Add someone who sends parcels for you, and see what they have earned.</string>
+    <string name="bought">Bought</string>
+    <string name="earned">Earned</string>
     <string name="paid">Paid</string>
-    <string name="net_amount">Net Amount</string>
-    <string name="tax_amount">Tax (4%%)</string>
-    <string name="delivery_charge">Delivery Charge</string>
-    <string name="subtotal">Subtotal (filtered)</string>
-    <string name="no_orders">No orders yet. Tap + to log your first parcel.</string>
-    <string name="filter_all">All</string>
-
-    <!-- Resellers -->
-    <string name="add_reseller">Add Reseller</string>
-    <string name="reseller_name">Reseller Name</string>
-    <string name="address">Address</string>
-    <string name="payable_profit">Payable Profit</string>
-    <string name="settle_payment">Settle Payment</string>
-    <string name="payout_amount">Payout Amount (Rs.)</string>
-    <string name="payable_now">Payable Now</string>
-    <string name="expected_pending">Expected — Not Yet Payable</string>
-    <string name="no_resellers">No resellers yet. Tap + to add one.</string>
-    <string name="reseller_gross_profit">Gross Profit (this order)</string>
-    <string name="reseller_net_profit">Reseller Net Profit</string>
-
-    <!-- Common -->
-    <string name="save">Save</string>
-    <string name="cancel">Cancel</string>
-    <string name="delete">Delete</string>
-    <string name="confirm">Confirm</string>
-    <string name="rs_prefix">Rs. </string>
-    <string name="payment_recorded">Payment recorded successfully</string>
-    <string name="payout_settled">Payout settled successfully</string>
-    <string name="order_saved">Order saved</string>
+    <string name="add_purchase">Add purchase</string>
+    <string name="record_payment">Record payment</string>
+    <string name="history">History</string>
+    <string name="you_paid">You paid</string>
+    <string name="on_the_way">%1$s more when parcels on the way arrive</string>
+    <string name="status_and_day">%1$s, %2$s</string>
+    <string name="product_count">%1$s, %2$d</string>
+    <string name="nothing_these_days">Nothing on these days.</string>
+    <string name="no_history_shop">Nothing here yet. Add what you buy and what you pay.</string>
+    <string name="no_history_reseller">Nothing here yet. Their parcels and your payments show up here.</string>
+    <string name="delete_nothing_else">Nothing else is deleted with it.</string>
+    <string name="delete_still_owe">You still owe them %1$s.</string>
+    <string name="delete_still_owed">They still owe you %1$s.</string>
+    <string name="edit_shop">Edit shop</string>
+    <string name="shop_name">Shop name</string>
+    <string name="save_shop">Save shop</string>
     <string name="shop_saved">Shop saved</string>
-    <string name="select_reseller">Select Reseller</string>
-    <string name="change_status">Change Status</string>
+    <string name="type_shop_name">Type the shop\'s name</string>
+    <string name="shop_name_used">You already have a shop with this name</string>
+    <string name="phone_optional">Phone number (optional)</string>
+    <string name="account_optional">Account number (optional)</string>
+    <string name="account_help">Bank, Easypaisa or JazzCash</string>
+    <string name="address_optional">Address (optional)</string>
+    <string name="already_owe">Do you already owe them?</string>
+    <string name="already_owe_help">Leave empty if not</string>
+    <string name="type_number">Type a number, or leave it empty</string>
+    <string name="edit_reseller">Edit reseller</string>
+    <string name="reseller_name">Reseller name</string>
+    <string name="save_reseller">Save reseller</string>
+    <string name="reseller_saved">Reseller saved</string>
+    <string name="type_reseller_name">Type the reseller\'s name</string>
+    <string name="edit_purchase">Edit purchase</string>
+    <string name="what_bought">What did you buy?</string>
+    <string name="how_many">How many?</string>
+    <string name="total_price">Total price</string>
+    <string name="save_purchase">Save purchase</string>
+    <string name="purchase_saved">Purchase saved</string>
+    <string name="delete_purchase">Delete this purchase</string>
+    <string name="delete_purchase_text">What you owe the shop goes down by its price.</string>
+    <string name="choose_shop">Choose the shop</string>
+    <string name="type_product">Type what you bought</string>
+    <string name="type_quantity">Type a whole number, 1 or more</string>
+    <string name="type_total">Type the total price</string>
 
-    <!-- Onboarding -->
-    <string name="onboarding_title_1">Track Your Shops</string>
-    <string name="onboarding_desc_1">Log purchases from every shop and track exactly what you owe them in real time.</string>
-    <string name="onboarding_title_2">Manage Orders</string>
-    <string name="onboarding_desc_2">Record every COD parcel, apply tax and delivery deductions automatically, and track status from dispatch to payment.</string>
-    <string name="onboarding_title_3">Pay Your Resellers</string>
-    <string name="onboarding_desc_3">See each reseller\'s profit after deductions, and settle payouts with a single tap.</string>
+    <!-- Reports -->
+    <string name="month_before">Month before</string>
+    <string name="month_after">Month after</string>
+    <string name="you_kept">You kept</string>
+    <string name="you_lost">You lost</string>
+    <string name="parcels_sent">Parcels sent</string>
+    <string name="came_back">Came back</string>
+    <string name="profit_by_reseller">Profit by reseller</string>
+    <string name="empty_month">Nothing this month</string>
+    <string name="empty_month_text">No parcels were sent and no stock was bought.</string>
+
+    <plurals name="parcels_total">
+        <item quantity="one">%1$d parcel, %2$s for you</item>
+        <item quantity="other">%1$d parcels, %2$s for you</item>
+    </plurals>
+    <plurals name="status_count">
+        <item quantity="one">%1$s, %2$d parcel</item>
+        <item quantity="other">%1$s, %2$d parcels</item>
+    </plurals>
+    <plurals name="purchases">
+        <item quantity="one">%1$d purchase</item>
+        <item quantity="other">%1$d purchases</item>
+    </plurals>
+    <plurals name="payments">
+        <item quantity="one">%1$d payment</item>
+        <item quantity="other">%1$d payments</item>
+    </plurals>
+    <plurals name="parcels_stay">
+        <item quantity="one">%1$d parcel stays in your list.</item>
+        <item quantity="other">%1$d parcels stay in your list.</item>
+    </plurals>
+    <string name="delete_shop_text">This also deletes %1$s and %2$s.</string>
+    <string name="delete_reseller_text">%1$s What you paid them (%2$s) is deleted.</string>
 </resources>

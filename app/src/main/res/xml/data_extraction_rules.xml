@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Android 12 and newer. The session file is locked to one phone, so a copy of it is useless. -->
+<data-extraction-rules>
+    <cloud-backup>
+        <exclude domain="sharedpref" path="balencio_session.xml" />
+        <exclude domain="sharedpref" path="balencio_session_plain.xml" />
+    </cloud-backup>
+    <device-transfer>
+        <exclude domain="sharedpref" path="balencio_session.xml" />
+        <exclude domain="sharedpref" path="balencio_session_plain.xml" />
+    </device-transfer>
+</data-extraction-rules>

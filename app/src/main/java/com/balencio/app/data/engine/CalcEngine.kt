@@ -1,100 +1,94 @@
 package com.balencio.app.data.engine
 
-import com.balencio.app.data.model.Order
-import com.balencio.app.data.model.OrderStatus
 import com.balencio.app.data.model.DispatchedByType
+import com.balencio.app.data.model.MonthReport
+import com.balencio.app.data.model.Order
+import com.balencio.app.data.model.OrderRow
+import com.balencio.app.data.model.OrderStatus
+import com.balencio.app.data.model.Purchase
+import com.balencio.app.data.model.ReturnPayer
 
 /**
- * Pure calculation engine — no Android dependencies, fully unit-testable.
- * Implements all 15 formulas from the Balencio Calculation Reference Sheet.
+ * Every money rule in the app, with no Android code, so each one can be tested alone.
+ * The rules are written out in docs/superpowers/specs/2026-12-27-balencio-redesign-design.md.
  */
 object CalcEngine {
 
-    // ── Formula 4: Delivery charge tiers ──────────────────────────────────
+    private const val TAX_RATE = 0.04
+
     fun deliveryCharge(weightKg: Double): Double = when {
         weightKg <= 1.0 -> 280.0
         weightKg <= 3.0 -> 380.0
-        else            -> 480.0
+        else -> 480.0
     }
 
-    // ── Formula 3: Tax — skipped if Return ────────────────────────────────
+    /** A returned parcel was never sold, so it has no tax. */
     fun taxAmount(baseAmount: Double, status: OrderStatus): Double =
-        if (status == OrderStatus.RETURN) 0.0 else baseAmount * 0.04
+        if (status == OrderStatus.RETURN) 0.0 else baseAmount * TAX_RATE
 
-    // ── Formulas 5–7: Your net amount from an order ───────────────────────
-    /**
-     * For SELF-dispatched orders:
-     *   Normal: parcelAmount − tax − delivery  (Formula 5)
-     *   Return: parcelAmount − delivery        (Formula 6)
-     *
-     * For RESELLER-dispatched orders:
-     *   Your income = realAmount ONLY (Formula 7) — nothing deducted from your side.
-     */
-    fun yourNetAmount(order: Order): Double {
-        return if (order.dispatchedByType == DispatchedByType.RESELLER) {
+    /** Whoever sent the parcel pays when it comes back, unless you choose otherwise. */
+    fun defaultReturnPayer(type: DispatchedByType): ReturnPayer =
+        if (type == DispatchedByType.RESELLER) ReturnPayer.RESELLER else ReturnPayer.SELF
+
+    /** What this parcel puts in your pocket. A return you pay for is a minus. */
+    fun yourNetAmount(order: Order): Double = when {
+        order.status == OrderStatus.RETURN ->
+            if (returnPayer(order) == ReturnPayer.SELF) minus(returnCharge(order)) else 0.0
+        order.dispatchedByType == DispatchedByType.RESELLER ->
             order.realAmount ?: 0.0
-        } else {
-            val tax = taxAmount(order.parcelAmount, order.status)
-            val delivery = deliveryCharge(order.weightKg)
-            order.parcelAmount - tax - delivery
-        }
+        else ->
+            order.parcelAmount - taxAmount(order.parcelAmount, order.status) - deliveryCharge(order.weightKg)
     }
 
-    // ── Formula 8: Reseller gross profit per order ────────────────────────
-    fun resellerGrossProfit(order: Order): Double {
-        if (order.dispatchedByType != DispatchedByType.RESELLER) return 0.0
-        return order.parcelAmount - (order.realAmount ?: order.parcelAmount)
+    /** What this parcel gives its reseller: the markup, less tax and delivery. */
+    fun resellerNetProfitOnOrder(order: Order): Double = when {
+        order.dispatchedByType != DispatchedByType.RESELLER -> 0.0
+        order.status == OrderStatus.RETURN ->
+            if (returnPayer(order) == ReturnPayer.RESELLER) minus(returnCharge(order)) else 0.0
+        else ->
+            order.parcelAmount - (order.realAmount ?: order.parcelAmount) -
+                taxAmount(order.parcelAmount, order.status) - deliveryCharge(order.weightKg)
     }
 
-    // ── Formula 9/10: Reseller net profit per order ───────────────────────
+    /** What a reseller has earned so far: delivered parcels, less returns charged to them. */
+    fun resellerEarned(orders: List<Order>): Double =
+        orders.filter { it.status != OrderStatus.DISPATCHED }.sumOf { resellerNetProfitOnOrder(it) }
+
+    /** What a reseller will earn once the parcels still on the way are delivered. */
+    fun resellerOnTheWay(orders: List<Order>): Double =
+        orders.filter { it.status == OrderStatus.DISPATCHED }.sumOf { resellerNetProfitOnOrder(it) }
+
     /**
-     * Non-Return: gross − (parcelAmount × 4%) − delivery  (Formula 9)
-     * Return:     gross − delivery only                    (Formula 10)
-     * Both deductions come OUT of reseller profit, NOT your real amount.
+     * How far ahead you are. Stock counts when you buy it, not when you pay for it,
+     * so paying a shop does not move this number.
      */
-    fun resellerNetProfitOnOrder(order: Order): Double {
-        if (order.dispatchedByType != DispatchedByType.RESELLER) return 0.0
-        val gross = resellerGrossProfit(order)
-        val tax = taxAmount(order.parcelAmount, order.status)
-        val delivery = deliveryCharge(order.weightKg)
-        return gross - tax - delivery
+    fun aheadBy(keptFromParcels: Double, boughtFromShops: Double): Double =
+        keptFromParcels - boughtFromShops
+
+    /** Everything dated from [from] up to and including [to]. */
+    fun monthReport(orders: List<OrderRow>, purchases: List<Purchase>, from: Long, to: Long): MonthReport {
+        val rows = orders.filter { it.order.orderDate in from..to }
+        val sold = rows.map { it.order }.filter { it.status != OrderStatus.RETURN }
+        val returned = rows.map { it.order }.filter { it.status == OrderStatus.RETURN }
+        return MonthReport(
+            parcels = rows.size,
+            returned = returned.size,
+            kept = rows.sumOf { yourNetAmount(it.order) },
+            tax = sold.sumOf { taxAmount(it.parcelAmount, it.status) },
+            delivery = sold.sumOf { deliveryCharge(it.weightKg) },
+            lostOnReturns = returned.sumOf { -yourNetAmount(it) },
+            bought = purchases.filter { it.dateCreated in from..to }.sumOf { it.totalAmount },
+            byReseller = rows.filter { it.order.dispatchedByType == DispatchedByType.RESELLER }
+                .groupBy { it.order.resellerId }.values
+                .map { theirs -> theirs.first().resellerName to theirs.sumOf { resellerNetProfitOnOrder(it.order) } }
+                .sortedByDescending { it.second }
+        )
     }
 
-    // ── Formula 1: Shop balance ───────────────────────────────────────────
-    fun shopBalance(totalPurchases: Double, totalPayments: Double): Double =
-        totalPurchases - totalPayments
+    private fun returnPayer(order: Order) = order.returnPaidBy ?: defaultReturnPayer(order.dispatchedByType)
 
-    // ── Formula 11: Reseller total payable ───────────────────────────────
-    /**
-     * Only Received/Paid orders count (money actually collected).
-     * resellerPayableProfit = SUM(netProfitOnOrder for Received/Paid) − SUM(payouts)
-     */
-    fun resellerPayableProfit(
-        netProfitsOnCollectedOrders: List<Double>,
-        totalPayoutsGiven: Double
-    ): Double = netProfitsOnCollectedOrders.sum() - totalPayoutsGiven
+    private fun returnCharge(order: Order) = order.returnCharge ?: deliveryCharge(order.weightKg)
 
-    // ── Dashboard aggregations ────────────────────────────────────────────
-    // Formula 13
-    fun expectedReceivable(orderNetAmounts: List<Pair<OrderStatus, Double>>): Double =
-        orderNetAmounts
-            .filter { it.first == OrderStatus.DISPATCHED || it.first == OrderStatus.RECEIVED }
-            .sumOf { it.second }
-
-    // Formula 14
-    fun alreadyCollected(orderNetAmounts: List<Pair<OrderStatus, Double>>): Double =
-        orderNetAmounts
-            .filter { it.first == OrderStatus.PAID }
-            .sumOf { it.second }
-
-    // Formula 15
-    fun netBusinessPosition(
-        alreadyCollected: Double,
-        expectedReceivable: Double,
-        totalPayableToShops: Double,
-        totalResellerProfitOwed: Double
-    ): Double = (alreadyCollected + expectedReceivable) - totalPayableToShops - totalResellerProfitOwed
-
-    // ── Helper: format rupee amounts ──────────────────────────────────────
-    fun formatRs(amount: Double): String = "Rs. %,.0f".format(amount)
+    /** Avoids -0.0, which prints as a minus. */
+    private fun minus(amount: Double) = if (amount == 0.0) 0.0 else -amount
 }

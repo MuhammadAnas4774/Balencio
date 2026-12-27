@@ -7,6 +7,7 @@ import androidx.room.PrimaryKey
 
 enum class OrderStatus { DISPATCHED, RECEIVED, RETURN, PAID }
 enum class DispatchedByType { SELF, RESELLER }
+enum class ReturnPayer { SELF, RESELLER }
 
 @Entity(
     tableName = "orders",
@@ -32,5 +33,8 @@ data class Order(
     val taxAmount: Double = 0.0,
     val netAmount: Double = 0.0,
     val status: OrderStatus = OrderStatus.DISPATCHED,
-    val isSettled: Boolean = false
+    val isSettled: Boolean = false,
+    // Only set while status == RETURN
+    val returnPaidBy: ReturnPayer? = null,
+    val returnCharge: Double? = null
 )
