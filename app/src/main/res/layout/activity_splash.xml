@@ -8,8 +8,8 @@
 
     <com.balencio.app.ui.art.LogoView
         android:id="@+id/logo"
-        android:layout_width="150dp"
-        android:layout_height="150dp"
+        android:layout_width="112dp"
+        android:layout_height="168dp"
         android:clickable="false" />
 
     <TextView
@@ -17,7 +17,7 @@
         style="@style/Text.Title"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_marginTop="18dp"
+        android:layout_marginTop="22dp"
         android:layout_marginBottom="40dp"
         android:text="@string/app_name"
         android:textColor="@color/surface_0"

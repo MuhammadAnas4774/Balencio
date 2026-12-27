@@ -196,3 +196,4 @@ Each phase is committed on the `redesign` branch. Nothing is pushed or merged wi
 - **No picture files (asked for on 27 December 2026).** The logo and every illustration are drawn in code and animated. The app icon is the redrawn B logo instead of the plain parcel box.
 - **Opening.** The logo draws itself in about one second, once, when the app opens. A tap skips it. The old version waited 3 seconds.
 - **Full screen (asked for on 27 December 2026).** The battery bar and the phone's bottom bar are hidden everywhere. The three-dot menus became sheets, because the small pop-up menu brought the bars back.
+- **New logo (asked for on 27 December 2026).** The old mark did not go with the title font or the slips. The new one is a B made from the app's own slip.

@@ -4,7 +4,7 @@ How the app looks and why, for anyone changing a screen. The money rules and the
 
 The idea: every record looks like a courier's label. A white or peach slip, a tear line where the money begins, a barcode, and a rubber stamp for the status. Everything around those pieces stays plain and has plenty of space.
 
-The logo is the B built from a parcel, bars and a rising arrow. It is drawn in code by `LogoView`, and the app icon uses the same shapes. The original pictures it was redrawn from are in `brand/` and are not part of the app.
+The logo is a B that is one of these slips. The upper bowl is the peach label with a barcode that rises like a chart, the lower bowl is the paper with a parcel on it, and the tear line runs across its waist. Its shape follows the B of the title font. `LogoView` draws it in the app, the app icon uses the same shapes, and `brand/balencio-mark.svg` is a copy for use elsewhere. The earlier logo is in `brand/old`.
 
 ## Colour
 
@@ -91,7 +91,7 @@ There are no picture files in the app. Every picture is drawn in code, in the ap
 
 | Drawing | Where | What happens |
 |---|---|---|
-| `LogoView` | Opening, log in | The B appears, the parcel drops in, the bars grow, the arrow draws itself through them. About a second. Tap it to see it again |
+| `LogoView` | Opening, log in | The label arrives, the paper feeds out from the tear line, the bars rise and the parcel lands on it. About a second. Tap it to see it again |
 | `DeliveryScene` | Welcome 1, an empty Home | A van drives in. A parcel travels its route, stamped Dispatched, Received, then Paid |
 | `ShopScene` | Welcome 2, no shops yet | The awning unrolls, stock lands on the shelf, the bill slides out |
 | `BalanceScene` | Welcome 3, no resellers yet, nothing to pay | A parcel tips the scale, and coins drop until it is level |
