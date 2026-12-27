@@ -1,5 +1,6 @@
 package com.balencio.app.ui.shops
 
+import com.balencio.app.ui.kit.Money
 import android.app.DatePickerDialog
 import android.app.Dialog
 import android.graphics.Color
@@ -21,7 +22,6 @@ import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.ListAdapter
 import androidx.recyclerview.widget.RecyclerView
 import com.balencio.app.R
-import com.balencio.app.data.engine.CalcEngine
 import com.balencio.app.data.model.Purchase
 import com.balencio.app.data.model.ShopPayment
 import com.balencio.app.databinding.DialogRecordPaymentBinding
@@ -52,23 +52,24 @@ class ShopDetailFragment : Fragment() {
         b.btnDeleteShop.setOnClickListener { showDeleteConfirmation() }
 
         vm.shop.observe(viewLifecycleOwner) { shop ->
+            if (shop == null) return@observe
             b.tvShopName.text = shop.shopName
         }
 
         vm.balance.observe(viewLifecycleOwner) { bal ->
-            b.tvBalance.text = CalcEngine.formatRs(bal)
+            b.tvBalance.text = Money.rs(bal)
             val col = if (bal > 0) R.color.error_500 else R.color.success_500
             b.tvBalance.setTextColor(ContextCompat.getColor(requireContext(), col))
-            b.tvNetOutstanding.text = CalcEngine.formatRs(bal)
+            b.tvNetOutstanding.text = Money.rs(bal)
             b.tvNetOutstanding.setTextColor(ContextCompat.getColor(requireContext(), col))
         }
 
         vm.totalPurchases.observe(viewLifecycleOwner) { total ->
-            b.tvTotalPurchases.text = CalcEngine.formatRs(total ?: 0.0)
+            b.tvTotalPurchases.text = Money.rs(total ?: 0.0)
         }
 
         vm.totalPayments.observe(viewLifecycleOwner) { total ->
-            b.tvTotalPayments.text = CalcEngine.formatRs(total ?: 0.0)
+            b.tvTotalPayments.text = Money.rs(total ?: 0.0)
         }
 
         val dateFmt = SimpleDateFormat("dd MMM yyyy", Locale.getDefault())
@@ -87,7 +88,7 @@ class ShopDetailFragment : Fragment() {
                 binding.tvProductName.text = "${item.productName} ×${item.quantity}"
                 val date = Date(item.dateCreated)
                 binding.tvDate.text = "${dateFmt.format(date)} • ${timeFmt.format(date)}"
-                binding.tvAmount.text = CalcEngine.formatRs(item.totalAmount)
+                binding.tvAmount.text = Money.rs(item.totalAmount)
             }
         }
         b.rvPurchases.layoutManager = LinearLayoutManager(requireContext())
@@ -111,7 +112,7 @@ class ShopDetailFragment : Fragment() {
                 val item = getItem(pos)
                 val date = Date(item.datePaid)
                 binding.tvPaymentDate.text = "${dateFmt.format(date)} • ${timeFmt.format(date)}"
-                binding.tvPaymentAmount.text = CalcEngine.formatRs(item.amountPaid)
+                binding.tvPaymentAmount.text = Money.rs(item.amountPaid)
             }
         }
         b.rvPayments.layoutManager = LinearLayoutManager(requireContext())

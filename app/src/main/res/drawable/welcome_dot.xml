@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:state_selected="true">
+        <layer-list>
+            <item android:width="22dp" android:height="8dp" android:gravity="center">
+                <shape><solid android:color="@color/purple_900" /><corners android:radius="2dp" /></shape>
+            </item>
+        </layer-list>
+    </item>
+    <item>
+        <layer-list>
+            <item android:width="8dp" android:height="8dp" android:gravity="center">
+                <shape><solid android:color="@color/ink_500" /><corners android:radius="2dp" /></shape>
+            </item>
+        </layer-list>
+    </item>
+</selector>

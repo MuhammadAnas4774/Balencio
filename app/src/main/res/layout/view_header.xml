@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<merge xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    tools:background="@color/purple_900"
+    tools:parentTag="android.widget.LinearLayout">
+
+    <ImageView
+        android:id="@+id/back"
+        style="@style/IconButton"
+        android:layout_marginVertical="12dp"
+        android:layout_marginStart="10dp"
+        android:clickable="true"
+        android:contentDescription="@string/back"
+        android:focusable="true"
+        android:src="@drawable/ic_back"
+        app:tint="@color/surface_0" />
+
+    <TextView
+        android:id="@+id/title"
+        style="@style/Text.Section"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center_vertical"
+        android:layout_marginStart="2dp"
+        android:layout_weight="1"
+        android:ellipsize="end"
+        android:maxLines="1"
+        android:textColor="@color/surface_0"
+        tools:text="Rehman Shoes" />
+
+    <ImageView
+        android:id="@+id/action"
+        style="@style/IconButton"
+        android:layout_marginVertical="12dp"
+        android:layout_marginEnd="12dp"
+        android:clickable="true"
+        android:focusable="true"
+        app:tint="@color/surface_0"
+        tools:src="@drawable/ic_more" />
+</merge>

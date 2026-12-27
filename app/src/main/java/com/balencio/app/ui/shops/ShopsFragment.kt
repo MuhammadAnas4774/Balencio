@@ -6,7 +6,6 @@ import android.view.View
 import android.view.ViewGroup
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.viewModels
-import androidx.lifecycle.lifecycleScope
 import androidx.navigation.fragment.findNavController
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.balencio.app.R
@@ -14,7 +13,6 @@ import com.balencio.app.data.model.Shop
 import com.balencio.app.data.repository.SessionManager
 import com.balencio.app.databinding.FragmentShopsBinding
 import androidx.core.widget.doOnTextChanged
-import kotlinx.coroutines.launch
 
 class ShopsFragment : Fragment() {
 
@@ -43,17 +41,10 @@ class ShopsFragment : Fragment() {
         binding.rvShops.layoutManager = LinearLayoutManager(requireContext())
         binding.rvShops.adapter = adapter
 
-        vm.shops.observe(viewLifecycleOwner) { shops ->
-            allShops = shops
-            // Load all balances first, then filter so search always has accurate values
-            lifecycleScope.launch {
-                val balanceMap = mutableMapOf<Long, Double>()
-                shops.forEach { shop ->
-                    balanceMap[shop.id] = vm.getShopBalance(shop.id)
-                }
-                adapter.updateBalances(balanceMap)
-                filterShops(binding.etSearch.text?.toString() ?: "")
-            }
+        vm.balances.observe(viewLifecycleOwner) { list ->
+            allShops = list.map { it.shop }
+            adapter.updateBalances(list.associate { it.shop.id to it.owed })
+            filterShops(binding.etSearch.text?.toString() ?: "")
         }
 
         binding.btnSearch.setOnClickListener {

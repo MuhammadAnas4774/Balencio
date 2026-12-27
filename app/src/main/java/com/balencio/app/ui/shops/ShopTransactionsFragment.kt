@@ -1,5 +1,6 @@
 package com.balencio.app.ui.shops
 
+import com.balencio.app.ui.kit.Money
 import android.app.DatePickerDialog
 import android.os.Bundle
 import android.view.LayoutInflater
@@ -20,7 +21,6 @@ import com.balencio.app.data.model.ShopPayment
 import com.balencio.app.databinding.FragmentShopTransactionsBinding
 import com.balencio.app.databinding.ItemPaymentBinding
 import com.balencio.app.databinding.ItemPurchaseBinding
-import com.balencio.app.data.engine.CalcEngine
 import java.text.SimpleDateFormat
 import java.util.*
 
@@ -68,7 +68,7 @@ class ShopTransactionsFragment : Fragment() {
                     bItem.tvProductName.text = item.productName
                     val date = Date(item.dateCreated)
                     bItem.tvDate.text = "${dateFmt.format(date)} • ${timeFmt.format(date)}"
-                    bItem.tvAmount.text = CalcEngine.formatRs(item.totalAmount)
+                    bItem.tvAmount.text = Money.rs(item.totalAmount)
                 }
             }
             binding.rvTransactions.adapter = purAdapter
@@ -89,7 +89,7 @@ class ShopTransactionsFragment : Fragment() {
                     val item = getItem(pos)
                     val date = Date(item.datePaid)
                     bItem.tvPaymentDate.text = "${dateFmt.format(date)} • ${timeFmt.format(date)}"
-                    bItem.tvPaymentAmount.text = CalcEngine.formatRs(item.amountPaid)
+                    bItem.tvPaymentAmount.text = Money.rs(item.amountPaid)
                 }
             }
             binding.rvTransactions.adapter = payAdapter

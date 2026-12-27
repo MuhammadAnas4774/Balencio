@@ -2,7 +2,9 @@ package com.balencio.app.data.db
 
 import androidx.lifecycle.LiveData
 import androidx.room.*
+import com.balencio.app.data.model.Purchase
 import com.balencio.app.data.model.Shop
+import com.balencio.app.data.model.ShopBalance
 
 @Dao
 interface ShopDao {
@@ -15,39 +17,45 @@ interface ShopDao {
     @Delete
     suspend fun delete(shop: Shop)
 
-    @Query("SELECT * FROM shops WHERE userId = :userId ORDER BY shopName ASC")
-    fun getShopsForUser(userId: Long): LiveData<List<Shop>>
-
-    @Query("SELECT * FROM shops WHERE id = :shopId LIMIT 1")
-    fun getShopById(shopId: Long): LiveData<Shop>
-
-    @Query("SELECT * FROM shops WHERE userId = :userId ORDER BY shopName ASC")
-    suspend fun getShopsForUserSync(userId: Long): List<Shop>
-
-    // Total purchases amount for a shop
-    @Query("SELECT COALESCE(SUM(totalAmount), 0) FROM purchases WHERE shopId = :shopId")
-    fun getTotalPurchases(shopId: Long): LiveData<Double>
-
-    // Total payments amount for a shop
-    @Query("SELECT COALESCE(SUM(amountPaid), 0) FROM shop_payments WHERE shopId = :shopId")
-    fun getTotalPayments(shopId: Long): LiveData<Double>
-
-    // Balance = purchases - payments (for sorting)
+    // Purchases and payments are added up apart. Joining both tables at once
+    // repeats every purchase once per payment.
     @Query("""
-        SELECT COALESCE(SUM(p.totalAmount), 0) - COALESCE(SUM(sp.amountPaid), 0)
-        FROM shops s
-        LEFT JOIN purchases p ON p.shopId = s.id
-        LEFT JOIN shop_payments sp ON sp.shopId = s.id
-        WHERE s.id = :shopId
+        SELECT s.*,
+            (SELECT COALESCE(SUM(totalAmount), 0) FROM purchases WHERE shopId = s.id) AS bought,
+            (SELECT COALESCE(SUM(amountPaid), 0) FROM shop_payments WHERE shopId = s.id) AS paid
+        FROM shops s WHERE s.userId = :userId
+        ORDER BY bought - paid DESC, s.shopName COLLATE NOCASE
     """)
-    suspend fun getShopBalanceSync(shopId: Long): Double
+    fun observeBalances(userId: Long): LiveData<List<ShopBalance>>
 
     @Query("""
-        SELECT COALESCE(SUM(p.totalAmount), 0) - COALESCE(SUM(sp.amountPaid), 0)
-        FROM shops s
-        LEFT JOIN purchases p ON p.shopId = s.id
-        LEFT JOIN shop_payments sp ON sp.shopId = s.id
-        WHERE s.userId = :userId
+        SELECT s.*,
+            (SELECT COALESCE(SUM(totalAmount), 0) FROM purchases WHERE shopId = s.id) AS bought,
+            (SELECT COALESCE(SUM(amountPaid), 0) FROM shop_payments WHERE shopId = s.id) AS paid
+        FROM shops s WHERE s.id = :shopId
     """)
-    fun getTotalPayableToShops(userId: Long): LiveData<Double>
+    fun observeBalance(shopId: Long): LiveData<ShopBalance?>
+
+    @Query("SELECT * FROM shops WHERE id = :shopId")
+    suspend fun findById(shopId: Long): Shop?
+
+    @Query("""
+        SELECT id FROM shops
+        WHERE userId = :userId AND id != :exceptId AND lower(trim(shopName)) = lower(trim(:name))
+        LIMIT 1
+    """)
+    suspend fun findSameName(userId: Long, name: String, exceptId: Long): Long?
+
+    @Insert
+    suspend fun insertPurchase(purchase: Purchase): Long
+
+    /** Both are saved or neither is. */
+    @Transaction
+    suspend fun insertWithOpeningBalance(shop: Shop, openingBalance: Double, label: String): Long {
+        val id = insert(shop)
+        if (openingBalance > 0) {
+            insertPurchase(Purchase(shopId = id, productName = label, quantity = 1, totalAmount = openingBalance))
+        }
+        return id
+    }
 }

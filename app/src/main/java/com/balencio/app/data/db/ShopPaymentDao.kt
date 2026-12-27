@@ -12,6 +12,12 @@ interface ShopPaymentDao {
     @Query("SELECT * FROM shop_payments WHERE shopId = :shopId ORDER BY datePaid DESC")
     fun getPaymentsForShop(shopId: Long): LiveData<List<ShopPayment>>
 
-    @Query("SELECT COALESCE(SUM(amountPaid), 0) FROM shop_payments WHERE shopId = :shopId")
-    suspend fun getTotalPaidSync(shopId: Long): Double
+    @Update
+    suspend fun update(payment: ShopPayment)
+
+    @Delete
+    suspend fun delete(payment: ShopPayment)
+
+    @Query("SELECT * FROM shop_payments WHERE id = :id")
+    suspend fun findById(id: Long): ShopPayment?
 }

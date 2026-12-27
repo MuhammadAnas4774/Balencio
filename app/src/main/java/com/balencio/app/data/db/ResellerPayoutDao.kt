@@ -12,9 +12,15 @@ interface ResellerPayoutDao {
     @Query("SELECT * FROM reseller_payouts WHERE resellerId = :resellerId ORDER BY datePaid DESC")
     fun getPayoutsForReseller(resellerId: Long): LiveData<List<ResellerPayout>>
 
-    @Query("SELECT COALESCE(SUM(amountPaid), 0) FROM reseller_payouts WHERE resellerId = :resellerId")
-    suspend fun getTotalPayoutsSync(resellerId: Long): Double
+    @Update
+    suspend fun update(payout: ResellerPayout)
 
-    @Query("SELECT COALESCE(SUM(amountPaid), 0) FROM reseller_payouts WHERE resellerId = :resellerId")
-    fun getTotalPayouts(resellerId: Long): LiveData<Double>
+    @Delete
+    suspend fun delete(payout: ResellerPayout)
+
+    @Query("SELECT * FROM reseller_payouts WHERE id = :id")
+    suspend fun findById(id: Long): ResellerPayout?
+
+    @Query("SELECT p.* FROM reseller_payouts p JOIN resellers r ON r.id = p.resellerId WHERE r.userId = :userId")
+    fun observeForUser(userId: Long): LiveData<List<ResellerPayout>>
 }

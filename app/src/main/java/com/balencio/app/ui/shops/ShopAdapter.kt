@@ -1,11 +1,11 @@
 package com.balencio.app.ui.shops
 
+import com.balencio.app.ui.kit.Money
 import android.view.LayoutInflater
 import android.view.ViewGroup
 import androidx.recyclerview.widget.DiffUtil
 import androidx.recyclerview.widget.ListAdapter
 import androidx.recyclerview.widget.RecyclerView
-import com.balencio.app.data.engine.CalcEngine
 import com.balencio.app.data.model.Shop
 import com.balencio.app.databinding.ItemShopBinding
 
@@ -34,12 +34,12 @@ class ShopAdapter(
         h.b.tvInitial.text = shop.shopName.firstOrNull()?.uppercase() ?: "S"
         // Synchronous lookup from cache — no recycling race condition
         val balance = balanceCache[shop.id] ?: 0.0
-        h.b.tvBalance.text = CalcEngine.formatRs(balance)
+        h.b.tvBalance.text = Money.rs(balance)
         h.itemView.setOnClickListener { onClick(shop) }
     }
 
     fun updateBalance(position: Int, balance: Double, view: ItemShopBinding) {
-        view.tvBalance.text = CalcEngine.formatRs(balance)
+        view.tvBalance.text = Money.rs(balance)
         // Kept white as per the dark premium design
     }
 

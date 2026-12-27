@@ -4,7 +4,6 @@ import android.content.Context
 import androidx.lifecycle.*
 import com.balencio.app.data.db.BalencioDatabase
 import com.balencio.app.data.db.UserDao
-import com.balencio.app.data.engine.CalcEngine
 import com.balencio.app.data.model.User
 import com.balencio.app.data.repository.OrderRepository
 import com.balencio.app.data.repository.ResellerRepository
@@ -30,18 +29,12 @@ class DashboardViewModel(
     }
 
     // ── Financial Metrics ─────────────────────────────────────────────────────
-    val totalPayableToShops: LiveData<Double> = shopRepo.getTotalPayableToShops(userId)
+    // Anyone who owes you is left out, so it never hides what you owe someone else.
+    val totalPayableToShops: LiveData<Double> =
+        shopRepo.observeBalances(userId).map { list -> list.sumOf { it.owed.coerceAtLeast(0.0) } }
 
-    val totalResellerProfitOwed: LiveData<Double> = resellerRepo.getResellers(userId).switchMap { resellers ->
-        MutableLiveData<Double>().also { liveData ->
-            if (resellers.isEmpty()) { liveData.value = 0.0; return@also }
-            viewModelScope.launch {
-                var total = 0.0
-                resellers.forEach { total += resellerRepo.getResellerPayableProfit(it.id) }
-                liveData.postValue(total)
-            }
-        }
-    }
+    val totalResellerProfitOwed: LiveData<Double> =
+        resellerRepo.observeBalances(userId).map { list -> list.sumOf { it.owed.coerceAtLeast(0.0) } }
 
     val totalDebt: LiveData<Double> = MediatorLiveData<Double>().apply {
         fun recalc() {

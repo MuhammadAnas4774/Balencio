@@ -1,11 +1,13 @@
 package com.balencio.app.ui.orders
 
+import com.balencio.app.data.engine.CalcEngine
 import android.content.Context
 import androidx.lifecycle.*
 import com.balencio.app.data.db.BalencioDatabase
 import com.balencio.app.data.model.*
 import com.balencio.app.data.repository.OrderRepository
 import com.balencio.app.data.repository.ResellerRepository
+import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.launch
 
 class OrderViewModel(
@@ -14,52 +16,39 @@ class OrderViewModel(
     private val userId: Long
 ) : ViewModel() {
 
-    val orders: LiveData<List<Order>> = repo.getOrders(userId)
+    private val _filter = MutableLiveData(OrderFilter())
+    val filter: LiveData<OrderFilter> = _filter
+
+    /** switchMap drops the old list as soon as the filter changes, so a late answer cannot replace a newer one. */
+    val rows: LiveData<List<OrderRow>> = _filter.switchMap { repo.observeRows(userId, it) }
+    val total: LiveData<Double> = rows.map { list -> list.sumOf { it.order.netAmount } }
     val resellers: LiveData<List<Reseller>> = resellerRepo.getResellers(userId)
 
-    // Filter state
-    private val _statusFilter = MutableLiveData<String?>(null)
-    private val _fromDate = MutableLiveData<Long?>(null)
-    private val _toDate = MutableLiveData<Long?>(null)
-    private val _resellerFilter = MutableLiveData<Long?>(null)
-
-    val filteredOrders: LiveData<List<Order>> = MediatorLiveData<List<Order>>().apply {
-        fun reload() {
-            removeSource(orders)
-            val filtered = repo.getFilteredOrders(
-                userId, _statusFilter.value, _fromDate.value, _toDate.value, _resellerFilter.value
-            )
-            addSource(filtered) { value = it }
-        }
-        addSource(_statusFilter) { reload() }
-        addSource(_fromDate) { reload() }
-        addSource(_toDate) { reload() }
-        addSource(_resellerFilter) { reload() }
-        reload()
+    fun changeFilter(change: (OrderFilter) -> OrderFilter) {
+        val now = _filter.value ?: OrderFilter()
+        val next = change(now)
+        if (next != now) _filter.value = next
     }
 
-    val subtotal: LiveData<Double> = filteredOrders.map { list ->
-        list.sumOf { it.netAmount }
-    }
+    fun observeOrder(id: Long): LiveData<OrderRow?> = repo.observeRow(id)
 
-    fun setStatusFilter(status: String?) { _statusFilter.value = status }
-    fun setDateRange(from: Long?, to: Long?) { _fromDate.value = from; _toDate.value = to }
-    fun setResellerFilter(id: Long?) { _resellerFilter.value = id }
-
+    // Saving finishes even when the screen closes straight away.
     fun addOrder(
         trackingId: String, orderDate: Long, weightKg: Double,
         parcelAmount: Double, dispatchedBy: DispatchedByType,
         resellerId: Long?, realAmount: Double?
-    ) = viewModelScope.launch {
-        repo.addOrder(userId, trackingId, orderDate, weightKg, parcelAmount,
-            dispatchedBy, resellerId, realAmount)
+    ) = viewModelScope.launch(NonCancellable) {
+        repo.save(Order(userId = userId, trackingId = trackingId, orderDate = orderDate, weightKg = weightKg,
+            parcelAmount = parcelAmount, dispatchedByType = dispatchedBy, resellerId = resellerId, realAmount = realAmount))
     }
 
-    fun updateStatus(orderId: Long, status: OrderStatus) = viewModelScope.launch {
-        repo.updateStatus(orderId, status)
+    fun updateStatus(order: Order, status: OrderStatus) = viewModelScope.launch(NonCancellable) {
+        if (status == OrderStatus.RETURN) {
+            repo.markReturned(order.id, CalcEngine.defaultReturnPayer(order.dispatchedByType), order.deliveryCharge)
+        } else {
+            repo.setStatus(order.id, status)
+        }
     }
-
-    fun deleteOrder(order: Order) = viewModelScope.launch { repo.deleteOrder(order) }
 
     class Factory(private val ctx: Context, private val userId: Long) : ViewModelProvider.Factory {
         override fun <T : ViewModel> create(modelClass: Class<T>): T {

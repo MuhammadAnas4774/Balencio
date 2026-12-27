@@ -1,5 +1,6 @@
 package com.balencio.app.ui.resellers
 
+import com.balencio.app.ui.kit.Money
 import android.app.AlertDialog
 import android.os.Bundle
 import android.view.LayoutInflater
@@ -33,7 +34,8 @@ class ResellerDetailFragment : Fragment() {
     private val fmt = SimpleDateFormat("dd MMM yyyy", Locale.getDefault())
 
     private val vm: ResellerDetailViewModel by viewModels {
-        ResellerDetailViewModel.Factory(requireContext(), args.resellerId)
+        ResellerDetailViewModel.Factory(requireContext(),
+            com.balencio.app.data.repository.SessionManager(requireContext()).getUserId(), args.resellerId)
     }
 
     override fun onCreateView(inf: LayoutInflater, c: ViewGroup?, s: Bundle?): View {
@@ -43,16 +45,13 @@ class ResellerDetailFragment : Fragment() {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         b.ivBack.setOnClickListener { findNavController().popBackStack() }
 
-        vm.reseller.observe(viewLifecycleOwner) { b.tvResellerName.text = it.name }
-
-        vm.payableProfit.observe(viewLifecycleOwner) { profit ->
-            b.tvPayableProfit.text = CalcEngine.formatRs(profit)
+        vm.balance.observe(viewLifecycleOwner) { balance ->
+            if (balance == null) return@observe
+            b.tvResellerName.text = balance.reseller.name
+            b.tvPayableProfit.text = Money.rs(balance.owed)
             b.tvPayableProfit.setTextColor(ContextCompat.getColor(requireContext(),
-                if (profit >= 0) R.color.success_500 else R.color.error_500))
-        }
-
-        vm.pendingProfit.observe(viewLifecycleOwner) {
-            b.tvPendingProfit.text = CalcEngine.formatRs(it)
+                if (balance.owed >= 0) R.color.success_500 else R.color.error_500))
+            b.tvPendingProfit.text = Money.rs(balance.onTheWay)
         }
 
         val collectedAdapter = orderAdapter()
@@ -79,7 +78,7 @@ class ResellerDetailFragment : Fragment() {
             bd.tvTrackingId.text = order.trackingId
             bd.tvDate.text = fmt.format(Date(order.orderDate))
             val net = CalcEngine.resellerNetProfitOnOrder(order)
-            bd.tvNetAmount.text = CalcEngine.formatRs(net)
+            bd.tvNetAmount.text = Money.rs(net)
             bd.tvNetAmount.setTextColor(ContextCompat.getColor(requireContext(),
                 if (net >= 0) R.color.success_500 else R.color.error_500))
             val (chipBg, chipColor, label) = when (order.status) {

@@ -1,5 +1,6 @@
 package com.balencio.app.ui.orders
 
+import com.balencio.app.ui.kit.Money
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
@@ -14,7 +15,6 @@ import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.ListAdapter
 import androidx.recyclerview.widget.RecyclerView
 import com.balencio.app.R
-import com.balencio.app.data.engine.CalcEngine
 import com.balencio.app.data.model.Order
 import com.balencio.app.data.model.OrderStatus
 import com.balencio.app.data.repository.SessionManager
@@ -48,7 +48,7 @@ class OrdersFragment : Fragment() {
                 val order = getItem(pos)
                 bd.tvTrackingId.text = order.trackingId
                 bd.tvDate.text = fmt.format(Date(order.orderDate))
-                bd.tvNetAmount.text = CalcEngine.formatRs(order.netAmount)
+                bd.tvNetAmount.text = Money.rs(order.netAmount)
                 applyStatus(bd, order.status)
                 h.itemView.setOnClickListener {
                     val action = OrdersFragmentDirections.actionOrdersToOrderDetail(order.id)
@@ -60,21 +60,22 @@ class OrdersFragment : Fragment() {
         b.rvOrders.layoutManager = LinearLayoutManager(requireContext())
         b.rvOrders.adapter = adapter
 
-        vm.filteredOrders.observe(viewLifecycleOwner) { orders ->
+        vm.rows.observe(viewLifecycleOwner) { rows ->
+            val orders = rows.map { it.order }
             adapter.submitList(orders)
             b.tvEmpty.visibility = if (orders.isEmpty()) View.VISIBLE else View.GONE
         }
 
-        vm.subtotal.observe(viewLifecycleOwner) { total ->
-            b.tvSubtotal.text = CalcEngine.formatRs(total)
+        vm.total.observe(viewLifecycleOwner) { total ->
+            b.tvSubtotal.text = Money.rs(total)
         }
 
         // Status chip filters
-        b.chipAll.setOnClickListener { vm.setStatusFilter(null) }
-        b.chipDispatched.setOnClickListener { vm.setStatusFilter("DISPATCHED") }
-        b.chipReceived.setOnClickListener { vm.setStatusFilter("RECEIVED") }
-        b.chipReturn.setOnClickListener { vm.setStatusFilter("RETURN") }
-        b.chipPaid.setOnClickListener { vm.setStatusFilter("PAID") }
+        b.chipAll.setOnClickListener { vm.changeFilter { it.copy(status = null) } }
+        b.chipDispatched.setOnClickListener { vm.changeFilter { it.copy(status = OrderStatus.DISPATCHED) } }
+        b.chipReceived.setOnClickListener { vm.changeFilter { it.copy(status = OrderStatus.RECEIVED) } }
+        b.chipReturn.setOnClickListener { vm.changeFilter { it.copy(status = OrderStatus.RETURN) } }
+        b.chipPaid.setOnClickListener { vm.changeFilter { it.copy(status = OrderStatus.PAID) } }
 
         b.fab.setOnClickListener {
             findNavController().navigate(R.id.addOrderFragment)

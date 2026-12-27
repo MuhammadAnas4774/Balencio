@@ -5,6 +5,7 @@ import androidx.lifecycle.*
 import com.balencio.app.data.db.BalencioDatabase
 import com.balencio.app.data.model.*
 import com.balencio.app.data.repository.ResellerRepository
+import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.launch
 
 class ResellerViewModel(
@@ -12,10 +13,10 @@ class ResellerViewModel(
     private val userId: Long
 ) : ViewModel() {
 
-    val resellers: LiveData<List<Reseller>> = repo.getResellers(userId)
+    val balances: LiveData<List<ResellerBalance>> = repo.observeBalances(userId)
 
-    fun addReseller(name: String, phone: String, account: String, address: String) = viewModelScope.launch {
-        repo.addReseller(Reseller(userId = userId, name = name, phoneNumber = phone,
+    fun addReseller(name: String, phone: String, account: String, address: String) = viewModelScope.launch(NonCancellable) {
+        repo.save(Reseller(userId = userId, name = name, phoneNumber = phone,
             accountNumber = account, address = address))
     }
 

@@ -7,64 +7,61 @@ import com.balencio.app.data.model.*
 
 class OrderRepository(private val orderDao: OrderDao) {
 
-    fun getOrders(userId: Long): LiveData<List<Order>> = orderDao.getOrdersForUser(userId)
+    fun observeRows(userId: Long, filter: OrderFilter): LiveData<List<OrderRow>> = orderDao.observeRows(
+        userId, filter.status?.name, filter.from, filter.to, filter.resellerId, filter.search.trim()
+    )
 
-    fun getFilteredOrders(
-        userId: Long, status: String? = null,
-        fromDate: Long? = null, toDate: Long? = null,
-        resellerId: Long? = null
-    ): LiveData<List<Order>> =
-        orderDao.getFilteredOrders(userId, status, fromDate, toDate, resellerId)
+    fun observeRow(orderId: Long): LiveData<OrderRow?> = orderDao.observeRow(orderId)
 
-    fun getOrder(orderId: Long): LiveData<Order> = orderDao.getOrderById(orderId)
-    fun getExpectedReceivable(userId: Long): LiveData<Double> = orderDao.getExpectedReceivable(userId)
-    fun getAlreadyCollected(userId: Long): LiveData<Double> = orderDao.getAlreadyCollected(userId)
-    fun getTotalParcels(userId: Long): LiveData<Int> = orderDao.getTotalParcels(userId)
-    fun getParcelsByStatus(userId: Long, status: String): LiveData<Int> = orderDao.getParcelsByStatus(userId, status)
-    fun getOrdersForReseller(resellerId: Long): LiveData<List<Order>> = orderDao.getOrdersForReseller(resellerId)
+    fun observeTotals(userId: Long): LiveData<OrderTotals> = orderDao.observeTotals(userId)
 
-    suspend fun addOrder(
-        userId: Long, trackingId: String, orderDate: Long,
-        weightKg: Double, parcelAmount: Double,
-        dispatchedByType: DispatchedByType, resellerId: Long?,
-        realAmount: Double?, status: OrderStatus = OrderStatus.DISPATCHED
-    ): Long {
-        val delivery = CalcEngine.deliveryCharge(weightKg)
-        val tax = CalcEngine.taxAmount(parcelAmount, status)
-        val net = CalcEngine.yourNetAmount(
-            Order(
-                userId = userId, trackingId = trackingId, orderDate = orderDate,
-                weightKg = weightKg, parcelAmount = parcelAmount,
-                dispatchedByType = dispatchedByType, resellerId = resellerId,
-                realAmount = realAmount, deliveryCharge = delivery,
-                taxAmount = tax, status = status
-            )
-        )
-        val order = Order(
-            userId = userId, trackingId = trackingId, orderDate = orderDate,
-            weightKg = weightKg, parcelAmount = parcelAmount,
-            dispatchedByType = dispatchedByType, resellerId = resellerId,
-            realAmount = realAmount, deliveryCharge = delivery,
-            taxAmount = tax, netAmount = net, status = status
-        )
-        return orderDao.insert(order)
+    suspend fun find(orderId: Long): Order? = orderDao.getOrderByIdSync(orderId)
+
+    /** Adds the parcel when its id is 0, otherwise changes it. The stored amounts are worked out here. */
+    suspend fun save(order: Order): SaveResult {
+        orderDao.findSameTracking(order.userId, order.trackingId, order.id)?.let { return SaveResult.Duplicate(it) }
+        val priced = priced(order)
+        if (order.id == 0L) return SaveResult.Saved(orderDao.insert(priced))
+        orderDao.update(priced)
+        return SaveResult.Saved(order.id)
     }
 
-    suspend fun updateStatus(orderId: Long, newStatus: OrderStatus) {
-        val order = orderDao.getOrderByIdSync(orderId) ?: return
+    /** For returns use [markReturned], which also needs to know who pays. */
+    suspend fun setStatus(orderId: Long, status: OrderStatus) {
+        require(status != OrderStatus.RETURN) { "Use markReturned" }
+        val order = find(orderId) ?: return
+        orderDao.update(priced(order.copy(status = status)))
+    }
+
+    suspend fun markReturned(orderId: Long, payer: ReturnPayer, amount: Double) {
+        require(amount >= 0) { "A return cannot cost less than nothing" }
+        val order = find(orderId) ?: return
+        orderDao.update(priced(order.copy(status = OrderStatus.RETURN, returnPaidBy = payer, returnCharge = amount)))
+    }
+
+    suspend fun delete(order: Order) = orderDao.delete(order)
+
+    /** Puts back a deleted parcel exactly as it was. */
+    suspend fun restore(order: Order) { orderDao.insert(order) }
+
+    private fun priced(order: Order): Order {
+        val own = order.dispatchedByType == DispatchedByType.SELF
+        val returned = order.status == OrderStatus.RETURN
         val delivery = CalcEngine.deliveryCharge(order.weightKg)
-        val tax = CalcEngine.taxAmount(order.parcelAmount, newStatus)
-        val net = CalcEngine.yourNetAmount(order.copy(status = newStatus, taxAmount = tax, deliveryCharge = delivery))
-        orderDao.update(
-            order.copy(
-                status = newStatus,
-                taxAmount = tax,
-                deliveryCharge = delivery,
-                netAmount = net,
-                isSettled = newStatus == OrderStatus.PAID
-            )
+        val clean = order.copy(
+            trackingId = order.trackingId.trim(),
+            resellerId = if (own) null else order.resellerId,
+            realAmount = if (own) null else order.realAmount,
+            deliveryCharge = delivery,
+            taxAmount = CalcEngine.taxAmount(order.parcelAmount, order.status),
+            isSettled = order.status == OrderStatus.PAID,
+            returnPaidBy = when {
+                !returned -> null
+                own -> ReturnPayer.SELF
+                else -> order.returnPaidBy ?: ReturnPayer.RESELLER
+            },
+            returnCharge = if (returned) order.returnCharge ?: delivery else null
         )
+        return clean.copy(netAmount = CalcEngine.yourNetAmount(clean))
     }
-
-    suspend fun deleteOrder(order: Order) = orderDao.delete(order)
 }

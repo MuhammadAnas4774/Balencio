@@ -3,15 +3,35 @@
 
     <style name="Theme.Balencio" parent="Theme.Material3.Light.NoActionBar">
         <!-- Brand colors -->
-        <item name="colorPrimary">@color/purple_600</item>
-        <item name="colorPrimaryVariant">@color/purple_900</item>
+        <item name="colorPrimary">@color/purple_900</item>
+        <item name="colorPrimaryContainer">@color/purchase_border</item>
+        <item name="colorOnPrimaryContainer">@color/purple_900</item>
         <item name="colorOnPrimary">@color/surface_0</item>
         <item name="colorSecondary">@color/peach_400</item>
         <item name="colorOnSecondary">@color/purple_900</item>
+        <item name="colorSecondaryContainer">@color/peach_400</item>
+        <item name="colorOnSecondaryContainer">@color/purple_900</item>
+        <item name="colorTertiary">@color/purple_600</item>
         <item name="colorSurface">@color/surface_0</item>
+        <item name="colorSurfaceVariant">@color/surface_50</item>
+        <item name="colorOnSurfaceVariant">@color/purple_600</item>
+        <item name="colorSurfaceContainer">@color/surface_0</item>
+        <item name="colorSurfaceContainerLow">@color/surface_0</item>
+        <item name="colorSurfaceContainerHigh">@color/surface_0</item>
+        <item name="colorSurfaceContainerHighest">@color/surface_50</item>
+        <item name="colorOutline">@color/ink_500</item>
+        <item name="colorOutlineVariant">@color/ink_100</item>
         <item name="colorOnSurface">@color/ink_900</item>
         <item name="android:colorBackground">@color/surface_50</item>
         <item name="colorError">@color/error_500</item>
+
+        <item name="android:statusBarColor">@color/purple_900</item>
+        <item name="android:navigationBarColor">@color/purple_900</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="fontFamily">@font/sofia_medium</item>
+        <item name="android:fontFamily">@font/sofia_medium</item>
+        <item name="bottomSheetDialogTheme">@style/Sheet</item>
+        <item name="materialAlertDialogTheme">@style/Dialog</item>
 
         <!-- Shape -->
         <item name="shapeAppearanceMediumComponent">@style/ShapeAppearance.Balencio.Medium</item>
@@ -29,10 +49,11 @@
         <item name="colorControlHighlight">#1F48426D</item>
     </style>
 
-    <!-- Splash Theme (full-bleed purple) -->
-    <style name="Theme.Balencio.Splash" parent="Theme.Balencio">
-        <item name="android:colorBackground">@color/purple_900</item>
-        <item name="android:windowFullscreen">true</item>
+    <!-- What shows for a moment while the app opens -->
+    <style name="Theme.Balencio.Splash" parent="Theme.SplashScreen">
+        <item name="windowSplashScreenBackground">@color/purple_900</item>
+        <item name="windowSplashScreenAnimatedIcon">@drawable/ic_launcher_foreground</item>
+        <item name="postSplashScreenTheme">@style/Theme.Balencio</item>
         <item name="android:statusBarColor">@color/purple_900</item>
         <item name="android:navigationBarColor">@color/purple_900</item>
     </style>

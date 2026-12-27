@@ -1,80 +1,75 @@
 package com.balencio.app.ui.auth
 
-import android.content.Context
-import android.content.Intent
-import androidx.lifecycle.ViewModel
-import androidx.lifecycle.ViewModelProvider
+import android.app.Application
+import androidx.lifecycle.AndroidViewModel
+import androidx.lifecycle.LiveData
+import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.viewModelScope
-import com.balencio.app.data.db.BalencioDatabase
-import com.balencio.app.data.repository.AuthRepository
+import com.balencio.app.data.Repos
+import com.balencio.app.data.repository.AuthProblem
 import com.balencio.app.data.repository.AuthResult
-import com.balencio.app.data.repository.SessionManager
-import kotlinx.coroutines.flow.MutableStateFlow
-import kotlinx.coroutines.flow.StateFlow
+import com.balencio.app.ui.kit.Once
 import kotlinx.coroutines.launch
 
-sealed class AuthUiState {
-    object Idle : AuthUiState()
-    object Loading : AuthUiState()
-    data class Success(val userId: Long) : AuthUiState()
-    data class Error(val message: String) : AuthUiState()
-}
+class AuthViewModel(app: Application) : AndroidViewModel(app) {
+    private val repos = Repos(app)
+    val check get() = repos.auth
 
-class AuthViewModel(
-    private val repo: AuthRepository,
-    private val session: SessionManager
-) : ViewModel() {
+    private val _busy = MutableLiveData(false)
+    private val _problem = MutableLiveData<Once<AuthProblem>>()
+    private val _loggedIn = MutableLiveData(false)
+    private val _found = MutableLiveData<Once<Long>>()
+    private val _mayReset = MutableLiveData<Long?>()
 
-    private val _state = MutableStateFlow<AuthUiState>(AuthUiState.Idle)
-    val state: StateFlow<AuthUiState> = _state
+    val busy: LiveData<Boolean> = _busy
+    val problem: LiveData<Once<AuthProblem>> = _problem
+    val loggedIn: LiveData<Boolean> = _loggedIn
 
-    // Validation state (for enabling the Create Account button)
-    val phoneValid = MutableStateFlow(false)
-    val emailValid = MutableStateFlow(false)
-    val passwordValid = MutableStateFlow(false)
-    val confirmValid = MutableStateFlow(false)
+    /** An account was found. The person still has to show the phone is theirs. */
+    val found: LiveData<Once<Long>> = _found
 
-    fun validatePhone(phone: String) { phoneValid.value = repo.validatePhone(phone) }
-    fun validateEmail(email: String) { emailValid.value = repo.validateEmail(email) }
-    fun validatePassword(pw: String) { passwordValid.value = repo.validatePassword(pw) }
-    fun validateConfirm(pw: String, confirm: String) { confirmValid.value = repo.validateConfirmPassword(pw, confirm) }
+    /** The account whose password may now be changed. */
+    val mayReset: LiveData<Long?> = _mayReset
 
-    fun signup(fullName: String, phone: String, email: String, password: String) {
-        viewModelScope.launch {
-            _state.value = AuthUiState.Loading
-            val result = repo.signup(fullName, phone, email, password)
-            _state.value = when (result) {
-                is AuthResult.Success -> {
-                    AuthUiState.Success(result.userId)
-                }
-                is AuthResult.Error -> AuthUiState.Error(result.message)
-            }
-        }
+    fun logIn(identifier: String, password: String) = run { finish(repos.auth.login(identifier, password)) }
+
+    fun signUp(name: String, phone: String, email: String, password: String) =
+        run { finish(repos.auth.signup(name, phone, email, password)) }
+
+    fun findAccount(identifier: String) = run {
+        val user = repos.auth.findAccount(identifier)
+        if (user == null) fail(AuthProblem.NO_ACCOUNT) else _found.value = Once(user.id)
     }
 
-    fun login(identifier: String, password: String) {
-        viewModelScope.launch {
-            _state.value = AuthUiState.Loading
-            val result = repo.login(identifier, password)
-            _state.value = when (result) {
-                is AuthResult.Success -> {
-                    session.saveSession(result.userId)
-                    AuthUiState.Success(result.userId)
-                }
-                is AuthResult.Error -> AuthUiState.Error(result.message)
-            }
-        }
+    /** For a phone with no lock: knowing both details is the check. */
+    fun matchBoth(phone: String, email: String) = run {
+        val user = repos.auth.matchesBoth(phone, email)
+        if (user == null) fail(AuthProblem.NO_ACCOUNT) else _mayReset.value = user.id
     }
 
-    fun resetState() { _state.value = AuthUiState.Idle }
+    fun ownerConfirmed(userId: Long) { _mayReset.value = userId }
 
-    class Factory(private val context: Context) : ViewModelProvider.Factory {
-        override fun <T : ViewModel> create(modelClass: Class<T>): T {
-            val db = BalencioDatabase.getDatabase(context)
-            val repo = AuthRepository(db.userDao())
-            val session = SessionManager(context)
-            @Suppress("UNCHECKED_CAST")
-            return AuthViewModel(repo, session) as T
+    fun setNewPassword(password: String) = run {
+        val userId = _mayReset.value ?: return@run
+        repos.auth.resetPassword(userId, password)
+        finish(AuthResult.Success(userId))
+    }
+
+    private fun finish(result: AuthResult) = when (result) {
+        is AuthResult.Success -> {
+            repos.session.saveSession(result.userId)
+            _loggedIn.value = true
+        }
+        is AuthResult.Error -> fail(result.problem)
+    }
+
+    private fun fail(problem: AuthProblem) { _problem.value = Once(problem) }
+
+    private fun run(block: suspend () -> Unit) {
+        if (_busy.value == true) return
+        _busy.value = true
+        viewModelScope.launch {
+            try { block() } finally { _busy.value = false }
         }
     }
 }

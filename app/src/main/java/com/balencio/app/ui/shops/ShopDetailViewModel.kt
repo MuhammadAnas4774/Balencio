@@ -5,36 +5,29 @@ import androidx.lifecycle.*
 import com.balencio.app.data.db.BalencioDatabase
 import com.balencio.app.data.model.*
 import com.balencio.app.data.repository.ShopRepository
+import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.launch
 
 class ShopDetailViewModel(private val repo: ShopRepository, private val shopId: Long) : ViewModel() {
 
-    val shop: LiveData<Shop> = repo.getShop(shopId)
+    private val shopBalance: LiveData<ShopBalance?> = repo.observeBalance(shopId)
+    val shop: LiveData<Shop?> = shopBalance.map { it?.shop }
     val purchases: LiveData<List<Purchase>> = repo.getPurchases(shopId)
     val payments: LiveData<List<ShopPayment>> = repo.getPayments(shopId)
-    val totalPurchases: LiveData<Double> = repo.getTotalPurchases(shopId)
-    val totalPayments: LiveData<Double> = repo.getTotalPayments(shopId)
+    val totalPurchases: LiveData<Double> = shopBalance.map { it?.bought ?: 0.0 }
+    val totalPayments: LiveData<Double> = shopBalance.map { it?.paid ?: 0.0 }
+    val balance: LiveData<Double> = shopBalance.map { it?.owed ?: 0.0 }
 
-    val balance: LiveData<Double> = MediatorLiveData<Double>().apply {
-        fun recalc() {
-            val p = totalPurchases.value ?: 0.0
-            val pay = totalPayments.value ?: 0.0
-            value = p - pay
-        }
-        addSource(totalPurchases) { recalc() }
-        addSource(totalPayments) { recalc() }
+    fun addPurchase(name: String, qty: Int, amount: Double) = viewModelScope.launch(NonCancellable) {
+        repo.savePurchase(Purchase(shopId = shopId, productName = name, quantity = qty, totalAmount = amount))
     }
 
-    fun addPurchase(name: String, qty: Int, amount: Double) = viewModelScope.launch {
-        repo.addPurchase(Purchase(shopId = shopId, productName = name, quantity = qty, totalAmount = amount))
-    }
-
-    fun recordPayment(amount: Double, datePaid: Long = System.currentTimeMillis()) = viewModelScope.launch {
+    fun recordPayment(amount: Double, datePaid: Long = System.currentTimeMillis()) = viewModelScope.launch(NonCancellable) {
         repo.recordPayment(shopId, amount, datePaid)
     }
 
     fun deleteShop(onDeleted: () -> Unit) = viewModelScope.launch {
-        shop.value?.let { repo.deleteShop(it) }
+        repo.find(shopId)?.let { repo.deleteShop(it) }
         onDeleted()
     }
 

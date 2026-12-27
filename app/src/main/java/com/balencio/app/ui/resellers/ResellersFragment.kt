@@ -14,7 +14,8 @@ import androidx.recyclerview.widget.ListAdapter
 import androidx.recyclerview.widget.RecyclerView
 import com.balencio.app.R
 import com.balencio.app.data.engine.CalcEngine
-import com.balencio.app.data.model.Reseller
+import com.balencio.app.data.model.ResellerBalance
+import com.balencio.app.ui.kit.Money
 import com.balencio.app.data.repository.SessionManager
 import com.balencio.app.databinding.FragmentResellersBinding
 import com.balencio.app.databinding.ItemResellerBinding
@@ -37,18 +38,19 @@ class ResellersFragment : Fragment() {
     }
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
-        val adapter = object : ListAdapter<Reseller, RecyclerView.ViewHolder>(DIFF) {
+        val adapter = object : ListAdapter<ResellerBalance, RecyclerView.ViewHolder>(DIFF) {
             override fun onCreateViewHolder(p: ViewGroup, t: Int) =
                 object : RecyclerView.ViewHolder(
                     ItemResellerBinding.inflate(LayoutInflater.from(p.context), p, false).root) {}
 
             override fun onBindViewHolder(h: RecyclerView.ViewHolder, pos: Int) {
                 val bd = ItemResellerBinding.bind(h.itemView)
-                val reseller = getItem(pos)
+                val balance = getItem(pos)
+                val reseller = balance.reseller
                 bd.tvName.text = reseller.name
                 bd.tvPhone.text = reseller.phoneNumber
                 bd.tvInitial.text = reseller.name.firstOrNull()?.uppercase() ?: "R"
-                bd.tvProfit.text = "—"
+                bd.tvProfit.text = Money.rs(balance.owed)
                 h.itemView.setOnClickListener {
                     val action = ResellersFragmentDirections
                         .actionResellersToResellerDetail(reseller.id)
@@ -60,7 +62,7 @@ class ResellersFragment : Fragment() {
         b.rvResellers.layoutManager = LinearLayoutManager(requireContext())
         b.rvResellers.adapter = adapter
 
-        vm.resellers.observe(viewLifecycleOwner) { list ->
+        vm.balances.observe(viewLifecycleOwner) { list ->
             adapter.submitList(list)
             b.tvEmpty.visibility = if (list.isEmpty()) View.VISIBLE else View.GONE
         }
@@ -69,9 +71,9 @@ class ResellersFragment : Fragment() {
     }
 
     companion object {
-        val DIFF = object : DiffUtil.ItemCallback<Reseller>() {
-            override fun areItemsTheSame(a: Reseller, b: Reseller) = a.id == b.id
-            override fun areContentsTheSame(a: Reseller, b: Reseller) = a == b
+        val DIFF = object : DiffUtil.ItemCallback<ResellerBalance>() {
+            override fun areItemsTheSame(a: ResellerBalance, b: ResellerBalance) = a.reseller.id == b.reseller.id
+            override fun areContentsTheSame(a: ResellerBalance, b: ResellerBalance) = a == b
         }
     }
 

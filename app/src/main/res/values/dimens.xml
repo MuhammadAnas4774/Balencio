@@ -1,5 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <!-- Parcel Slip -->
+    <dimen name="page">24dp</dimen>
+    <dimen name="between_slips">14dp</dimen>
+    <dimen name="between_sections">28dp</dimen>
+    <dimen name="corner">10dp</dimen>
+    <dimen name="corner_sheet">20dp</dimen>
+
     <!-- Spacing (base unit 4dp) -->
     <dimen name="space_xs">4dp</dimen>
     <dimen name="space_sm">8dp</dimen>

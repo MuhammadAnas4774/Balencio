@@ -1,5 +1,6 @@
 package com.balencio.app.ui.dashboard
 
+import com.balencio.app.ui.kit.Money
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
@@ -9,7 +10,6 @@ import androidx.fragment.app.Fragment
 import androidx.fragment.app.viewModels
 import androidx.navigation.fragment.findNavController
 import com.balencio.app.R
-import com.balencio.app.data.engine.CalcEngine
 import com.balencio.app.data.repository.SessionManager
 import com.balencio.app.databinding.FragmentDashboardBinding
 
@@ -54,7 +54,7 @@ class DashboardFragment : Fragment() {
 
         // ── Total Debt Hero Card ─────────────────────────────────────────────
         vm.totalDebt.observe(viewLifecycleOwner) { debt ->
-            binding.tvTotalDebt.text = CalcEngine.formatRs(debt)
+            binding.tvTotalDebt.text = Money.rs(debt)
 
             if (debt > 0) {
                 // In Debt — red money, red badge, red wave, red wallet bg
@@ -81,14 +81,14 @@ class DashboardFragment : Fragment() {
 
         // ── Shops Breakdown ──────────────────────────────────────────────────
         vm.totalPayableToShops.observe(viewLifecycleOwner) { amount ->
-            binding.tvShopsDebt.text = CalcEngine.formatRs(amount)
+            binding.tvShopsDebt.text = Money.rs(amount)
             val color = if (amount > 0) R.color.error_500 else R.color.ink_900
             binding.tvShopsDebt.setTextColor(ContextCompat.getColor(requireContext(), color))
         }
 
         // ── Resellers Breakdown ──────────────────────────────────────────────
         vm.totalResellerProfitOwed.observe(viewLifecycleOwner) { amount ->
-            binding.tvResellersDebt.text = CalcEngine.formatRs(amount)
+            binding.tvResellersDebt.text = Money.rs(amount)
             val color = if (amount > 0) R.color.success_500 else R.color.ink_900
             binding.tvResellersDebt.setTextColor(ContextCompat.getColor(requireContext(), color))
         }
