@@ -1,5 +1,7 @@
 package com.balencio.app.ui.orders
 
+import android.os.Handler
+import android.os.Looper
 import android.view.View
 import com.balencio.app.R
 import com.balencio.app.ScreenTest
@@ -133,6 +135,17 @@ class OrdersTest : ScreenTest() {
         assertEquals(OrderStatus.PAID, order(id)!!.status)
         assertFalse(shows(R.id.main))
         picture("order_paid")
+        tapWords(word(R.string.undo))
+        assertEquals(OrderStatus.RECEIVED, order(id)!!.status)
+    }
+
+    @Test fun `Undo is not lost when the phone clears its memory at a bad moment`() {
+        val id = parcel(ownOrder(me, "TRK-4821")); openOrder("TRK-4821")
+        tap(R.id.main)
+        // The second message waits a quarter of a second for the first to leave, with nothing on screen holding it.
+        Handler(Looper.getMainLooper()).postDelayed({ repeat(3) { System.gc(); System.runFinalization() } }, 100)
+        view<View>(R.id.main).performClick()
+        settle()
         tapWords(word(R.string.undo))
         assertEquals(OrderStatus.RECEIVED, order(id)!!.status)
     }

@@ -1,5 +1,7 @@
 package com.balencio.app.ui.kit
 
+import java.math.BigDecimal
+import java.math.RoundingMode
 import java.util.Locale
 import kotlin.math.abs
 
@@ -20,6 +22,10 @@ object Money {
     fun forTyping(value: Double): String =
         if (value == Math.rint(value)) String.format(Locale.US, "%d", value.toLong())
         else String.format(Locale.US, "%s", Math.round(value * 100) / 100.0)
+
+    /** Kilos to the gram. Rounding 1.004 down to 1 would charge a lighter parcel's delivery. */
+    fun weight(kg: Double): String =
+        BigDecimal(kg).setScale(3, RoundingMode.HALF_UP).stripTrailingZeros().toPlainString()
 
     /** Reads what was typed. Null when it is empty, negative or not a number. */
     fun parse(text: String): Double? {

@@ -38,6 +38,9 @@ fun Fragment.snack(text: CharSequence, undo: (() -> Unit)? = null) {
         }
         activity.findViewById<View>(R.id.bottomBar)?.takeIf { it.isShown }?.let { bar.anchorView = it }
         if (undo != null) bar.setAction(R.string.undo) { undo() }
+        // While an earlier message slides away, this one waits in a queue that does not hold on to it.
+        // If the phone cleared its memory just then, the message and its Undo would never appear.
+        page.setTag(R.id.message, bar)
         bar.show()
     }
 }

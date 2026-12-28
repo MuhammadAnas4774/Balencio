@@ -20,6 +20,7 @@ import com.balencio.app.data.model.OrderStatus
 import com.balencio.app.databinding.FragmentOrderBinding
 import com.balencio.app.databinding.ItemMoneyLineBinding
 import com.balencio.app.ui.kit.Dates
+import com.balencio.app.ui.kit.Money
 import com.balencio.app.ui.kit.ask
 import com.balencio.app.ui.kit.askToDelete
 import com.balencio.app.ui.kit.label
@@ -29,7 +30,6 @@ import com.balencio.app.ui.kit.showMenu
 import com.balencio.app.ui.kit.snack
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import kotlinx.coroutines.launch
-import java.util.Locale
 
 class OrderViewModel(app: Application, state: SavedStateHandle) : AndroidViewModel(app) {
     val orders = Repos(app).orders
@@ -57,7 +57,7 @@ class OrderFragment : Fragment(R.layout.fragment_order) {
         b.barcode.code = order.trackingId
         b.sender.text = resources.sender(row).replaceFirstChar { it.uppercase() }
         b.date.text = Dates.short(order.orderDate)
-        b.weight.text = getString(R.string.kilos, String.format(Locale.US, "%.2f", order.weightKg).trimEnd('0').trimEnd('.'))
+        b.weight.text = getString(R.string.kilos, Money.weight(order.weightKg))
 
         // Only a change made while looking at it is stamped down.
         b.stamp.show(order.status, press = shownStatus != null && shownStatus != order.status)

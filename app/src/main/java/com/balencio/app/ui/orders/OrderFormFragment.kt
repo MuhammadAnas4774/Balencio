@@ -1,10 +1,14 @@
 package com.balencio.app.ui.orders
 
 import android.app.Application
+import android.content.pm.PackageManager
+import android.net.Uri
 import android.os.Bundle
 import android.view.View
 import android.view.ViewGroup
 import android.widget.LinearLayout
+import androidx.activity.result.PickVisualMediaRequest
+import androidx.activity.result.contract.ActivityResultContracts.PickVisualMedia
 import androidx.core.os.bundleOf
 import androidx.core.view.isVisible
 import androidx.fragment.app.Fragment
@@ -20,17 +24,21 @@ import com.balencio.app.data.engine.CalcEngine
 import com.balencio.app.data.model.DispatchedByType
 import com.balencio.app.data.model.Order
 import com.balencio.app.data.model.OrderStatus
+import com.balencio.app.data.slip.SlipDetails
 import com.balencio.app.databinding.FragmentOrderFormBinding
 import com.balencio.app.ui.common.ChooseSheet
 import com.balencio.app.ui.home.PayeeKind
 import com.balencio.app.ui.kit.FormViewModel
 import com.balencio.app.ui.kit.Money
+import com.balencio.app.ui.kit.Once
 import com.balencio.app.ui.kit.askBeforeLeaving
 import com.balencio.app.ui.kit.bindForm
 import com.balencio.app.ui.kit.isOwed
 import com.balencio.app.ui.kit.nav
 import com.balencio.app.ui.kit.open
 import com.balencio.app.ui.kit.snack
+import com.balencio.app.ui.scan.ScanFragment
+import com.balencio.app.ui.scan.SlipPhoto
 import kotlinx.coroutines.launch
 
 class OrderFormViewModel(app: Application, private val state: SavedStateHandle) : FormViewModel(app) {
@@ -53,6 +61,33 @@ class OrderFormViewModel(app: Application, private val state: SavedStateHandle) 
         set(value) { state["before"] = value }
 
     init { if (isEdit) viewModelScope.launch { _original.value = repos.orders.find(orderId) } }
+
+    // ── The courier slip ──
+
+    /** What the last slip put in the three boxes: tracking number, price, weight. Null before any slip. */
+    var fromSlip: List<String>?
+        get() = state.get<Array<String>>("fromSlip")?.toList()
+        set(value) { state["fromSlip"] = value?.toTypedArray() }
+
+    private val _readingPhoto = MutableLiveData(false)
+    val readingPhoto: LiveData<Boolean> = _readingPhoto
+    private val _photoRead = MutableLiveData<Once<SlipDetails>>()
+    val photoRead: LiveData<Once<SlipDetails>> = _photoRead
+    private val _sameTracking = MutableLiveData<Once<Long>>()
+    /** A saved parcel that already has the slip's tracking number. */
+    val sameTracking: LiveData<Once<Long>> = _sameTracking
+
+    fun readPhoto(photo: Uri) {
+        if (_readingPhoto.value == true) return
+        _readingPhoto.value = true
+        viewModelScope.launch {
+            try { _photoRead.value = Once(SlipPhoto.read(getApplication(), photo)) } finally { _readingPhoto.value = false }
+        }
+    }
+
+    fun lookForSame(tracking: String) {
+        viewModelScope.launch { repos.orders.findSame(repos.userId, tracking)?.let { _sameTracking.value = Once(it) } }
+    }
 
     fun chooseReseller(id: Long) { _resellerId.value = id }
 
@@ -78,6 +113,10 @@ class OrderFormFragment : Fragment(R.layout.fragment_order_form) {
     private val b get() = binding!!
 
     private val byReseller get() = b.sender.checkedButtonId == R.id.reseller
+    private val slipBoxes get() = listOf(b.tracking, b.price, b.weight)
+
+    // The phone's own picker hands over only the photo chosen, so this needs no permission.
+    private val pickPhoto = registerForActivityResult(PickVisualMedia()) { photo -> photo?.let(vm::readPhoto) }
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         binding = FragmentOrderFormBinding.bind(view)
@@ -95,6 +134,24 @@ class OrderFormFragment : Fragment(R.layout.fragment_order_form) {
 
         listOf(b.price, b.weight, b.yours).forEach { it.onChange { update() } }
         b.tracking.onChange { b.openDuplicate.isVisible = false }
+        slipBoxes.forEach { it.onChange { markSlip() } }
+        b.slipButtons.isVisible = !vm.isEdit
+        b.scan.isVisible = requireContext().packageManager.hasSystemFeature(PackageManager.FEATURE_CAMERA_ANY)
+        b.scan.setOnClickListener { open(R.id.scanFragment) }
+        b.photo.setOnClickListener { pickPhoto.launch(PickVisualMediaRequest(PickVisualMedia.ImageOnly)) }
+        parentFragmentManager.setFragmentResultListener(ScanFragment.RESULT, viewLifecycleOwner) { _, result ->
+            useSlip(ScanFragment.details(result))
+        }
+        vm.readingPhoto.observe(viewLifecycleOwner) { reading ->
+            b.scan.isEnabled = !reading
+            b.photo.isEnabled = !reading
+            b.photo.setText(if (reading) R.string.reading else R.string.choose_photo)
+        }
+        vm.photoRead.observe(viewLifecycleOwner) { once ->
+            val details = once.take() ?: return@observe
+            if (details.found == 0) snack(R.string.photo_unreadable) else useSlip(details)
+        }
+        vm.sameTracking.observe(viewLifecycleOwner) { once -> once.take()?.let(::showDuplicate) }
         b.sender.addOnButtonCheckedListener { _, _, _ -> update() }
         b.who.onPick { open(R.id.chooseSheet, ChooseSheet.args(PayeeKind.RESELLER)) }
         parentFragmentManager.setFragmentResultListener(
@@ -111,11 +168,7 @@ class OrderFormFragment : Fragment(R.layout.fragment_order_form) {
 
         // One last quick tap can still arrive while the saved form is closing.
         b.save.setOnClickListener { if (binding != null) save() }
-        bindForm(vm, b.save, onDuplicate = { id ->
-            b.tracking.fail(getString(R.string.tracking_used))
-            b.openDuplicate.isVisible = true
-            b.openDuplicate.setOnClickListener { open(R.id.orderFragment, bundleOf("orderId" to id)) }
-        }) {
+        bindForm(vm, b.save, onDuplicate = ::showDuplicate) {
             snack(if (vm.isEdit) R.string.changes_saved else R.string.parcel_saved)
             nav.popBackStack(R.id.orderFormFragment, true)
         }
@@ -130,12 +183,51 @@ class OrderFormFragment : Fragment(R.layout.fragment_order_form) {
     override fun onViewStateRestored(savedInstanceState: Bundle?) {
         super.onViewStateRestored(savedInstanceState)
         update()
+        markSlip()
+    }
+
+    private fun showDuplicate(id: Long) {
+        b.tracking.fail(getString(R.string.tracking_used))
+        b.openDuplicate.isVisible = true
+        b.openDuplicate.setOnClickListener { open(R.id.orderFragment, bundleOf("orderId" to id)) }
+    }
+
+    /** Puts what was read into the boxes. What an earlier slip left there goes, so two parcels never mix. */
+    private fun useSlip(details: SlipDetails) {
+        val read = listOf(
+            details.tracking.orEmpty(), details.price?.let(Money::forTyping).orEmpty(), details.kg?.let(Money::weight).orEmpty()
+        )
+        val earlier = vm.fromSlip
+        vm.fromSlip = read
+        slipBoxes.forEachIndexed { i, box ->
+            if (read[i].isNotEmpty()) box.text = read[i]
+            else if (earlier != null && box.text == earlier[i]) box.text = ""
+        }
+        markSlip()
+        details.tracking?.let(vm::lookForSame)
+    }
+
+    /** Says which numbers came from the slip and which it could not read, until the person changes them. */
+    private fun markSlip() {
+        val read = vm.fromSlip
+        b.slipNote.isVisible = read != null
+        if (read == null) return
+        slipBoxes.forEachIndexed { i, box ->
+            box.note = if (read[i].isNotEmpty() && box.text == read[i]) getString(R.string.from_slip) else null
+        }
+        val names = listOf(R.string.slip_tracking, R.string.slip_price, R.string.slip_weight).map(::getString)
+        val missing = names.filterIndexed { i, _ -> read[i].isEmpty() && slipBoxes[i].text.isBlank() }
+        b.slipNote.text = when (missing.size) {
+            0 -> getString(R.string.slip_check)
+            1 -> getString(R.string.slip_missing, missing[0])
+            else -> getString(R.string.slip_missing, getString(R.string.this_and_that, missing[0], missing[1]))
+        }
     }
 
     private fun fill(order: Order) {
         b.tracking.text = order.trackingId
         b.price.text = Money.forTyping(order.parcelAmount)
-        b.weight.text = Money.forTyping(order.weightKg)
+        b.weight.text = Money.weight(order.weightKg)
         b.date.date = order.orderDate
         if (order.dispatchedByType == DispatchedByType.RESELLER) {
             b.sender.check(R.id.reseller)

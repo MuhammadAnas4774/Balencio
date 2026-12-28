@@ -37,6 +37,11 @@ open class FieldView @JvmOverloads constructor(context: Context, attrs: Attribut
         get() = b.box.error
         set(value) { b.box.error = value; b.box.isErrorEnabled = value != null }
 
+    /** A quiet line under the box. A mistake takes its place while there is one. */
+    var note: CharSequence?
+        get() = b.box.helperText
+        set(value) { if (value?.toString() != note?.toString()) b.box.helperText = value }
+
     var label: CharSequence
         get() = b.label.text
         set(value) { b.label.text = value }

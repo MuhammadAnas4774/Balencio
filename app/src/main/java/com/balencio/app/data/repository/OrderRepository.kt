@@ -17,6 +17,9 @@ class OrderRepository(private val orderDao: OrderDao) {
 
     suspend fun find(orderId: Long): Order? = orderDao.getOrderByIdSync(orderId)
 
+    /** The parcel that already has this tracking number, if there is one. */
+    suspend fun findSame(userId: Long, tracking: String): Long? = orderDao.findSameTracking(userId, tracking, 0)
+
     /** Adds the parcel when its id is 0, otherwise changes it. The stored amounts are worked out here. */
     suspend fun save(order: Order): SaveResult {
         orderDao.findSameTracking(order.userId, order.trackingId, order.id)?.let { return SaveResult.Duplicate(it) }

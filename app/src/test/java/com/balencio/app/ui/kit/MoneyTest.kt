@@ -45,6 +45,13 @@ class MoneyTest {
         assertEquals("133.32", Money.forTyping(133.32))
     }
 
+    @Test fun `a weight keeps its grams`() {
+        assertEquals("1.004", Money.weight(1.004))
+        assertEquals("0.5", Money.weight(0.5))
+        assertEquals("2", Money.weight(2.0))
+        assertEquals("100", Money.weight(100.0))
+    }
+
     @Test fun `refuses what is not an amount`() {
         for (text in listOf("", " ", "abc", "-5", "1.2.3", "NaN", "Infinity", "1e9", ".", ",")) {
             assertNull("'$text'", Money.parse(text))

@@ -1,0 +1,115 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/purple_900">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical">
+
+        <com.balencio.app.ui.kit.HeaderView
+            android:id="@+id/header"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            app:actionIcon="@drawable/ic_light"
+            app:actionLabel="@string/light_on"
+            app:title="@string/scan_slip" />
+
+        <TextView
+            android:id="@+id/hint"
+            style="@style/Text"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:accessibilityLiveRegion="polite"
+            android:gravity="center"
+            android:paddingHorizontal="@dimen/page"
+            android:paddingBottom="14dp"
+            android:text="@string/scan_hold"
+            android:textColor="@color/surface_0" />
+
+        <FrameLayout
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1">
+
+            <androidx.camera.view.PreviewView
+                android:id="@+id/preview"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                app:implementationMode="compatible"
+                app:scaleType="fillCenter" />
+
+            <com.balencio.app.ui.scan.SlipFrameView
+                android:id="@+id/frame"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent" />
+        </FrameLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@drawable/total_panel"
+            android:orientation="vertical"
+            android:paddingHorizontal="@dimen/page"
+            android:paddingTop="16dp"
+            android:paddingBottom="@dimen/page">
+
+            <include
+                android:id="@+id/tracking"
+                layout="@layout/item_money_line" />
+
+            <include
+                android:id="@+id/price"
+                layout="@layout/item_money_line" />
+
+            <include
+                android:id="@+id/weight"
+                layout="@layout/item_money_line" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/use"
+                style="@style/Button.Dark"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="14dp"
+                android:enabled="false"
+                android:text="@string/use_these" />
+        </LinearLayout>
+    </LinearLayout>
+
+    <!-- Covers everything but the way back when there is no camera to use. -->
+    <LinearLayout
+        android:id="@+id/blocked"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="@color/surface_50"
+        android:clickable="true"
+        android:focusable="true"
+        android:orientation="vertical"
+        android:visibility="gone">
+
+        <com.balencio.app.ui.kit.HeaderView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@color/purple_900"
+            app:title="@string/scan_slip" />
+
+        <androidx.core.widget.NestedScrollView
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:fillViewport="true">
+
+            <com.balencio.app.ui.kit.EmptyView
+                android:id="@+id/blockedNote"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:gravity="center"
+                android:padding="@dimen/page"
+                app:scene="parcel" />
+        </androidx.core.widget.NestedScrollView>
+    </LinearLayout>
+</FrameLayout>

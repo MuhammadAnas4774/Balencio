@@ -75,6 +75,9 @@ All in `ui/kit`. Build screens from these before drawing anything new.
 | `EmptyView` | What belongs in an empty list, and the button to add it |
 | `Sheet` | A panel from the bottom, for a short question |
 | `Money`, `Dates` | How every amount and day is written |
+| `SlipFrameView` | The outline of a slip over the camera, notches and all. In `ui/scan` |
+
+A number the app filled in by itself says where it came from under its box ("From the slip"), until the person changes it. If the app is not sure of a number, it leaves the box empty and says so.
 
 ## Motion
 
