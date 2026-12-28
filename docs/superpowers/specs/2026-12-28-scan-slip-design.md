@@ -58,4 +58,6 @@ Reading handwriting. Reading the reseller, customer or date. Scanning several pa
 
 The layouts above come from 14 pictures of real slips: 3 Leopards, 3 TCS, 4 M&P and 4 PostEx. Those pictures hold customers' details and must never go in this public repository. The tests copy their layouts with made-up names and numbers.
 
-Still to check: the phone's own camera and reader on paper slips.
+Read on a phone with the app's own reader, every made-up slip came out right, and no real one gave a wrong tracking number or price that we could check. Most of the real pictures are small, so some values stay empty. Small pictures are enlarged before reading, which found more.
+
+Still to check: the camera, on paper slips.

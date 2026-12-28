@@ -79,6 +79,10 @@ class SlipReaderTest {
         assertEquals(SlipDetails("502912345678901", 12999.0, null, MNP), SlipReader.read(readSlip("rows")))
     }
 
+    @Test fun `a table as a phone reads it, with tight boxes around the words`() {
+        assertEquals(SlipDetails("779412345678", 3150.0, 0.5, TCS), SlipReader.read(readSlip("table_phone")))
+    }
+
     @Test fun `an empty picture gives nothing`() {
         assertEquals(SlipDetails(), SlipReader.read(slip("")))
         assertEquals(SlipDetails(), SlipReader.read(slip("Happy birthday   to you 2026")))
@@ -233,7 +237,7 @@ class SlipReaderTest {
             "COD Amount: 2500", "COD Amount Rs 2500", "COD Amount: Rs. 2,500", "COD Amount (PKR): 2500", "C.O.D Amount: 2500/-",
             "COD Amt: PKR 2,500.00", "Cash on Delivery: Rs.2500/-", "Collect Amount: 2500.0", "Amount to collect 2500", "Total Amount: 2500",
             "Amount: 2500", "COD: 2500", "COD Amount:2500", "COD AMOUNT RS:2500", "Invoice Amount 2,500", "C0D Am0unt: 25OO", "COD Amount: 2, 500",
-            "Order Amount: 2.500", "COO AMOUNT 2500"
+            "Order Amount: 2.500", "COO AMOUNT 2500", "cOD Amout 2500", "COD Amont: 2500", "COD Anmount 2500", "COD Arnount: 2500"
         )
         for (text in same) assertEquals(text, 2500.0, price(text))
         assertEquals(125000.0, price("COD Amount: 1,25,000"))
@@ -276,7 +280,7 @@ class SlipReaderTest {
     @Test fun `every way of writing a weight`() {
         val half = listOf(
             "Weight: 0.5", "Weight: 0.5 KG", "Weight 0.50 Kgs", "Wt: 500 g", "Wt. 500gm", "Weight (Grams): 500", "Weight: 500 Grams",
-            "Weight(KG) 0.5", "Weight: 500", "Weight:0.5KG", "Actual Weight .5 kg", "We1ght: O.5 KG", "Booked Weight: 0,5 kg", "0.5 KG", "500 gms"
+            "Weight(KG) 0.5", "Weight: 500", "Weight:0.5KG", "Actual Weight .5 kg", "Weght 0.5", "Weiqht: 0.5", "We1ght: O.5 KG", "Booked Weight: 0,5 kg", "0.5 KG", "500 gms"
         )
         for (text in half) assertEquals(text, 0.5, kg(text)!!, 1e-9)
         assertEquals(1.0, kg("Weight: 1,000 g")!!, 1e-9)
@@ -314,6 +318,7 @@ class SlipReaderTest {
         assertEquals("KI7501234567", tracking("Tracking Number\nKI7501234567"))
         assertEquals("123456789012", tracking("Consignment No: 1234 5678 9012"))
         assertEquals("TRK-4815162", tracking("Tracking: trk-4815162"))
+        assertEquals("546912345678901", tracking("TrackingCN# 546912345678901"))
         assertNull("nothing says what it is", tracking("KI7501234567"))
         assertNull(tracking("Tracking: pending"))
     }

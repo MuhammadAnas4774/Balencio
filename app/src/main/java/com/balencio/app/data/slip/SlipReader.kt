@@ -60,8 +60,8 @@ object SlipReader {
         val pattern = Regex("""(?<![a-z0-9])(?:$words)(?![a-z0-9])""")
     }
 
-    // A camera often sees O for 0 and l for i, so those are allowed inside the words.
-    private const val AMOUNT = "am[o0]unt|amt"
+    // A camera often sees O for 0, l for i, and n or rn for m, so those are allowed inside the words.
+    private const val AMOUNT = "a[mnr]{1,3}[o0]u?[nm]?t|amt"
     /** A blurred COD often reads as COO. */
     private const val COO = """c\.?\s?[o0]\.?\s?[do0]\.?"""
     private const val COD = """c\.?\s?[o0]\.?\s?d\.?"""
@@ -73,7 +73,7 @@ object SlipReader {
         Name(Kind.OTHER, 0, """(?:val\.?\s?)?(?:declared?|insured|insurance|product|goods)\s?(?:value|$AMOUNT|price)?"""),
         Name(Kind.OTHER, 0, """(?:$COD|shipping|delivery|service|courier|handling|fuel|other|total|cash handling)\s?(?:charges?|fees?|surcharge)"""),
         Name(Kind.OTHER, 0, """net\s?(?:$AMOUNT)|charges?|fees?|sales tax|tax|[gps]st|discount|advance|insurance"""),
-        Name(Kind.OTHER, 0, """(?:v[o0]l(?:umetric|ume)?\.?|dim(?:ensional)?\.?)\s?(?:we[il1]ght|wt\.?)|up\s?to"""),
+        Name(Kind.OTHER, 0, """(?:v[o0]l(?:umetric|ume)?\.?|dim(?:ensional)?\.?)\s?(?:we[il1]?[gq]ht|wt\.?)|up\s?to"""),
 
         Name(Kind.PRICE, 3, """$COO\s?(?:$AMOUNT|value)|cash [o0]n delivery(?:\s?(?:$AMOUNT))?"""),
         Name(Kind.PRICE, 3, """(?:$AMOUNT)\s?(?:to\s?(?:be\s?)?)?c[o0]llect(?:ed|able|ion)?|c[o0]llect(?:able|ion)?\s?(?:$AMOUNT)"""),
@@ -81,10 +81,10 @@ object SlipReader {
         Name(Kind.PRICE, 1, """$AMOUNT|t[o0]tal|price|payable"""),
         Name(Kind.PRICE, 1, COD, lookUnder = false),
 
-        Name(Kind.WEIGHT, 1, """(?:(?:actual|b[o0][o0]ked|gr[o0]ss|net|charge[ad]*(?:able)?|t[o0]tal|parcel|shipment)\s?)?(?:we[il1]ght|wt\.?|wgt\.?)"""),
+        Name(Kind.WEIGHT, 1, """(?:(?:actual|b[o0][o0]ked|gr[o0]ss|net|charge[ad]*(?:able)?|t[o0]tal|parcel|shipment)\s?)?(?:we[il1]?[gq]ht|wt\.?|wgt\.?)"""),
 
         Name(Kind.OTHER, 0, """(?:[o0]rder|ref(?:erence)?|customer ref(?:erence)?|cust\.? ref|inv[o0]ice|l[o0]adsheet|manifest|r[o0]ute|b[o0]x|flyer)\s?(?:ref(?:erence)?)?$NO"""),
-        Name(Kind.TRACKING, 2, """tracking\s?/\s?c\.?n\.?$NO|tracking$NO|track$NO|c[o0]nsignment\s?(?:n[o0]te)?$NO|a\.?w\.?b\.?$NO|(?:air\s?)?way\s?bill$NO"""),
+        Name(Kind.TRACKING, 2, """tracking\s?/?\s?c\.?n\.?$NO|tracking$NO|track$NO|c[o0]nsignment\s?(?:n[o0]te)?$NO|a\.?w\.?b\.?$NO|(?:air\s?)?way\s?bill$NO"""),
         Name(Kind.TRACKING, 1, """c\.?n\.?$NO|(?:shipment|parcel|b[o0][o0]king)\s?(?:n[o0]|num(?:ber)?|id|#)[.:#]*""", lookUnder = false),
 
         Name(Kind.OTHER, 0, """pieces?|pcs|qty|quantity|items?|date|time|phone|ph|contact|mobile|cell|tel|cnic|[ps]?ntn|strn|a/c|ac|acc(?:ount)?|address|service|[o0]rigin|dest(?:ination)?|orgn|dstn|city|branch|remarks?|instructions?|description|details?|contents?|dimensions?|products?|zip|p[o0]stal|vendor|shipper|consignee|sender|receiver|fragile|user|uan|code|signature|print [o0]n|name""")
@@ -143,7 +143,7 @@ object SlipReader {
             yield(here + right.filter { abs(it.box.middle - label.box.middle) < tall * 0.6f }.inOrder())
             if (label.name.lookUnder) {
                 val under = free { box ->
-                    box.middle > label.box.bottom && box.top < label.box.bottom + tall * 1.8f &&
+                    box.middle > label.box.bottom && box.top < label.box.bottom + tall * 2.3f &&
                         box.right > label.box.left - tall * 0.5f && box.left < label.box.right + tall * 0.5f
                 }
                 val nearest = under.minByOrNull { it.box.top }

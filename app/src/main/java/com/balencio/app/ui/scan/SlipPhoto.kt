@@ -16,6 +16,10 @@ object SlipPhoto {
     /** Big enough for small print. The largest photos would not fit in memory at full size. */
     private const val LONGEST = 3600
 
+    /** Print in a smaller picture, such as a screenshot, is only a few dots high. Enlarged, more of it can be read. */
+    private const val SMALL = 1800
+    private const val MOST = 3f
+
     /** Empty when the photo cannot be opened or nothing on it can be read. */
     suspend fun read(context: Context, photo: Uri): SlipDetails = withContext(Dispatchers.Default) {
         val (bitmap, turn) = open(context, photo) ?: return@withContext SlipDetails()
@@ -32,7 +36,8 @@ object SlipPhoto {
         }
     }
 
-    private suspend fun open(context: Context, photo: Uri): Pair<Bitmap, Int>? = withContext(Dispatchers.IO) {
+    /** The picture at a size that reads well, and how far to turn it. Null when it cannot be opened. */
+    suspend fun open(context: Context, photo: Uri): Pair<Bitmap, Int>? = withContext(Dispatchers.IO) {
         val files = context.contentResolver
         try {
             val size = BitmapFactory.Options().apply { inJustDecodeBounds = true }
@@ -40,7 +45,7 @@ object SlipPhoto {
             val smaller = BitmapFactory.Options().apply { inSampleSize = shrink(maxOf(size.outWidth, size.outHeight)) }
             val bitmap = files.openInputStream(photo)?.use { BitmapFactory.decodeStream(it, null, smaller) }
             val turn = files.openInputStream(photo)?.use { ExifInterface(it).rotationDegrees }
-            bitmap?.let { it to (turn ?: 0) }
+            bitmap?.let { enlarged(it) to (turn ?: 0) }
         } catch (e: IOException) {
             null
         } catch (e: SecurityException) {
@@ -49,6 +54,15 @@ object SlipPhoto {
             null
         }
     }
+
+    private fun enlarged(photo: Bitmap): Bitmap {
+        val times = enlarge(maxOf(photo.width, photo.height))
+        if (times == 1f) return photo
+        return Bitmap.createScaledBitmap(photo, (photo.width * times).toInt(), (photo.height * times).toInt(), true)
+    }
+
+    /** How many times bigger to make a photo whose long side is [longest]. */
+    fun enlarge(longest: Int): Float = (SMALL.toFloat() / longest).coerceIn(1f, MOST)
 
     /** How many times smaller to open a photo whose long side is [longest]. */
     fun shrink(longest: Int): Int {

@@ -297,8 +297,9 @@ class ScanTest : ScreenTest() {
         assertFalse(shows(R.id.slipNote))
     }
 
-    @Test fun `huge photos are opened smaller, small ones are left alone`() {
+    @Test fun `huge photos are opened smaller`() {
         assertEquals(listOf(1, 1, 2, 4, 4), listOf(1600, 3600, 4000, 9248, 12000).map(SlipPhoto::shrink))
+        assertEquals("and tiny ones are enlarged", listOf(3f, 3f, 2f, 1f, 1f), listOf(60, 600, 900, 1800, 4000).map(SlipPhoto::enlarge))
     }
 
     // ── What the app may do ──
