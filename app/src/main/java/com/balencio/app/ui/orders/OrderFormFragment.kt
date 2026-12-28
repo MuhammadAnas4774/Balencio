@@ -1,10 +1,14 @@
 package com.balencio.app.ui.orders
 
 import android.app.Application
+import android.content.pm.PackageManager
+import android.net.Uri
 import android.os.Bundle
 import android.view.View
 import android.view.ViewGroup
 import android.widget.LinearLayout
+import androidx.activity.result.PickVisualMediaRequest
+import androidx.activity.result.contract.ActivityResultContracts.PickVisualMedia
 import androidx.core.os.bundleOf
 import androidx.core.view.isVisible
 import androidx.fragment.app.Fragment
@@ -20,17 +24,21 @@ import com.balencio.app.data.engine.CalcEngine
 import com.balencio.app.data.model.DispatchedByType
 import com.balencio.app.data.model.Order
 import com.balencio.app.data.model.OrderStatus
+import com.balencio.app.data.slip.SlipDetails
 import com.balencio.app.databinding.FragmentOrderFormBinding
 import com.balencio.app.ui.common.ChooseSheet
 import com.balencio.app.ui.home.PayeeKind
 import com.balencio.app.ui.kit.FormViewModel
 import com.balencio.app.ui.kit.Money
+import com.balencio.app.ui.kit.Once
 import com.balencio.app.ui.kit.askBeforeLeaving
 import com.balencio.app.ui.kit.bindForm
 import com.balencio.app.ui.kit.isOwed
 import com.balencio.app.ui.kit.nav
 import com.balencio.app.ui.kit.open
 import com.balencio.app.ui.kit.snack
+import com.balencio.app.ui.scan.ScanFragment
+import com.balencio.app.ui.scan.SlipPhoto
 import kotlinx.coroutines.launch
 
 class OrderFormViewModel(app: Application, private val state: SavedStateHandle) : FormViewModel(app) {
@@ -54,12 +62,42 @@ class OrderFormViewModel(app: Application, private val state: SavedStateHandle) 
 
     init { if (isEdit) viewModelScope.launch { _original.value = repos.orders.find(orderId) } }
 
+    // ── The courier slip ──
+
+    /**
+     * What the last slip said: tracking number, price, weight, courier. Empty is "could not read it", and "0"
+     * is "read, but the slip has none". Null before any slip.
+     */
+    var fromSlip: List<String>?
+        get() = state.get<Array<String>>("fromSlip")?.toList()
+        set(value) { state["fromSlip"] = value?.toTypedArray() }
+
+    private val _readingPhoto = MutableLiveData(false)
+    val readingPhoto: LiveData<Boolean> = _readingPhoto
+    private val _photoRead = MutableLiveData<Once<SlipDetails>>()
+    val photoRead: LiveData<Once<SlipDetails>> = _photoRead
+    private val _sameTracking = MutableLiveData<Once<Long>>()
+    /** A saved parcel that already has the slip's tracking number. */
+    val sameTracking: LiveData<Once<Long>> = _sameTracking
+
+    fun readPhoto(photo: Uri) {
+        if (_readingPhoto.value == true) return
+        _readingPhoto.value = true
+        viewModelScope.launch {
+            try { _photoRead.value = Once(SlipPhoto.read(getApplication(), photo)) } finally { _readingPhoto.value = false }
+        }
+    }
+
+    fun lookForSame(tracking: String) {
+        viewModelScope.launch { repos.orders.findSame(repos.userId, tracking)?.let { _sameTracking.value = Once(it) } }
+    }
+
     fun chooseReseller(id: Long) { _resellerId.value = id }
 
-    fun build(tracking: String, byReseller: Boolean, price: Double, kg: Double, yours: Double?, date: Long): Order {
+    fun build(tracking: String, courier: String?, byReseller: Boolean, price: Double, kg: Double, yours: Double?, date: Long): Order {
         val base = _original.value ?: Order(userId = repos.userId, trackingId = tracking, weightKg = kg, parcelAmount = price)
         return base.copy(
-            trackingId = tracking, weightKg = kg, parcelAmount = price, orderDate = date,
+            trackingId = tracking, courier = courier, weightKg = kg, parcelAmount = price, orderDate = date,
             dispatchedByType = if (byReseller) DispatchedByType.RESELLER else DispatchedByType.SELF,
             resellerId = if (byReseller) resellerId else null, realAmount = if (byReseller) yours else null
         )
@@ -78,6 +116,10 @@ class OrderFormFragment : Fragment(R.layout.fragment_order_form) {
     private val b get() = binding!!
 
     private val byReseller get() = b.sender.checkedButtonId == R.id.reseller
+    private val slipBoxes get() = listOf(b.tracking, b.price, b.weight)
+
+    // The phone's own picker hands over only the photo chosen, so this needs no permission.
+    private val pickPhoto = registerForActivityResult(PickVisualMedia()) { photo -> photo?.let(vm::readPhoto) }
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         binding = FragmentOrderFormBinding.bind(view)
@@ -95,6 +137,29 @@ class OrderFormFragment : Fragment(R.layout.fragment_order_form) {
 
         listOf(b.price, b.weight, b.yours).forEach { it.onChange { update() } }
         b.tracking.onChange { b.openDuplicate.isVisible = false }
+        slipBoxes.forEach { it.onChange { markSlip() } }
+        b.courier.onChange { markSlip() }
+        b.slipButtons.isVisible = !vm.isEdit
+        b.scan.isVisible = requireContext().packageManager.hasSystemFeature(PackageManager.FEATURE_CAMERA_ANY)
+        b.scan.setOnClickListener { open(R.id.scanFragment) }
+        b.photo.setOnClickListener { pickPhoto.launch(PickVisualMediaRequest(PickVisualMedia.ImageOnly)) }
+        parentFragmentManager.setFragmentResultListener(ScanFragment.RESULT, viewLifecycleOwner) { _, result ->
+            useSlip(ScanFragment.details(result))
+        }
+        vm.readingPhoto.observe(viewLifecycleOwner) { reading ->
+            b.scan.isEnabled = !reading
+            b.photo.isEnabled = !reading
+            b.photo.setText(if (reading) R.string.reading else R.string.choose_photo)
+        }
+        vm.photoRead.observe(viewLifecycleOwner) { once ->
+            val details = once.take() ?: return@observe
+            when {
+                details.several -> snack(R.string.photo_several)
+                details.found == 0 -> snack(R.string.photo_unreadable)
+                else -> useSlip(details)
+            }
+        }
+        vm.sameTracking.observe(viewLifecycleOwner) { once -> once.take()?.let(::showDuplicate) }
         b.sender.addOnButtonCheckedListener { _, _, _ -> update() }
         b.who.onPick { open(R.id.chooseSheet, ChooseSheet.args(PayeeKind.RESELLER)) }
         parentFragmentManager.setFragmentResultListener(
@@ -111,11 +176,7 @@ class OrderFormFragment : Fragment(R.layout.fragment_order_form) {
 
         // One last quick tap can still arrive while the saved form is closing.
         b.save.setOnClickListener { if (binding != null) save() }
-        bindForm(vm, b.save, onDuplicate = { id ->
-            b.tracking.fail(getString(R.string.tracking_used))
-            b.openDuplicate.isVisible = true
-            b.openDuplicate.setOnClickListener { open(R.id.orderFragment, bundleOf("orderId" to id)) }
-        }) {
+        bindForm(vm, b.save, onDuplicate = ::showDuplicate) {
             snack(if (vm.isEdit) R.string.changes_saved else R.string.parcel_saved)
             nav.popBackStack(R.id.orderFormFragment, true)
         }
@@ -130,12 +191,62 @@ class OrderFormFragment : Fragment(R.layout.fragment_order_form) {
     override fun onViewStateRestored(savedInstanceState: Bundle?) {
         super.onViewStateRestored(savedInstanceState)
         update()
+        markSlip()
     }
+
+    private fun showDuplicate(id: Long) {
+        b.tracking.fail(getString(R.string.tracking_used))
+        b.openDuplicate.isVisible = true
+        b.openDuplicate.setOnClickListener { open(R.id.orderFragment, bundleOf("orderId" to id)) }
+    }
+
+    /** Puts what was read into the boxes. What an earlier slip left there goes, so two parcels never mix. */
+    private fun useSlip(details: SlipDetails) {
+        val read = listOf(
+            details.tracking.orEmpty(), details.price?.let(Money::forTyping).orEmpty(), details.kg?.let(Money::weight).orEmpty(),
+            details.courier?.label.orEmpty()
+        )
+        val earlier = vm.fromSlip
+        vm.fromSlip = read
+        slipBoxes.forEachIndexed { i, box ->
+            if (isNumber(read[i])) box.text = read[i]
+            else if (earlier != null && box.text == earlier[i]) box.text = ""
+        }
+        if (details.courier != null) b.courier.courier = details.courier.label
+        else if (earlier != null && b.courier.courier == earlier[COURIER]) b.courier.courier = null
+        markSlip()
+        details.tracking?.let(vm::lookForSame)
+    }
+
+    /** Says which numbers came from the slip and which it could not read, until the person changes them. */
+    private fun markSlip() {
+        val read = vm.fromSlip
+        b.slipNote.isVisible = read != null
+        if (read == null) return
+        slipBoxes.forEachIndexed { i, box ->
+            box.note = if (isNumber(read[i]) && box.text == read[i]) getString(R.string.from_slip) else null
+        }
+        val empty = slipBoxes.map { it.text.isBlank() } + (b.courier.courier == null)
+        val names = listOf(R.string.slip_tracking, R.string.slip_price, R.string.slip_weight, R.string.slip_courier).map(::getString)
+        val unread = names.filterIndexed { i, _ -> read[i].isEmpty() && empty[i] }
+        val gaps = listOfNotNull(
+            if (unread.isEmpty()) null else getString(
+                R.string.slip_unread,
+                if (unread.size == 1) unread[0] else getString(R.string.this_and_that, unread.dropLast(1).joinToString(), unread.last())
+            ),
+            if (read[PRICE] == NONE && empty[PRICE]) getString(R.string.slip_no_price) else null,
+            if (read[WEIGHT] == NONE && empty[WEIGHT]) getString(R.string.slip_no_weight) else null
+        )
+        b.slipNote.text = if (gaps.isEmpty()) getString(R.string.slip_check) else (gaps + getString(R.string.slip_fill)).joinToString(" ")
+    }
+
+    private fun isNumber(read: String) = read.isNotEmpty() && read != NONE
 
     private fun fill(order: Order) {
         b.tracking.text = order.trackingId
+        b.courier.courier = order.courier
         b.price.text = Money.forTyping(order.parcelAmount)
-        b.weight.text = Money.forTyping(order.weightKg)
+        b.weight.text = Money.weight(order.weightKg)
         b.date.date = order.orderDate
         if (order.dispatchedByType == DispatchedByType.RESELLER) {
             b.sender.check(R.id.reseller)
@@ -146,13 +257,13 @@ class OrderFormFragment : Fragment(R.layout.fragment_order_form) {
     }
 
     /** The reseller's name is left out: it arrives a moment later and is not typed. */
-    private fun typed() = listOf(b.tracking.text, byReseller, vm.resellerId, b.price.text, b.weight.text, b.yours.text, b.date.text).toString()
+    private fun typed() = listOf(b.tracking.text, b.courier.courier, byReseller, vm.resellerId, b.price.text, b.weight.text, b.yours.text, b.date.text).toString()
 
     private fun draft(): Order? {
         val price = b.price.amount ?: return null
         val kg = b.weight.amount?.takeIf { it > 0 } ?: return null
         val yours = if (byReseller) b.yours.amount ?: return null else null
-        return vm.build(b.tracking.text, byReseller, price, kg, yours, b.date.date)
+        return vm.build(b.tracking.text, b.courier.courier, byReseller, price, kg, yours, b.date.date)
     }
 
     /** "You keep", worked out while typing. */
@@ -190,8 +301,18 @@ class OrderFormFragment : Fragment(R.layout.fragment_order_form) {
         }
         if ((b.weight.amount ?: 0.0) <= 0) b.weight.fail(getString(R.string.type_weight))
         if (b.price.amount?.isOwed != true) b.price.fail(getString(R.string.type_price))
+        // Parcels from before couriers were asked for can still be changed without one.
+        val needsCourier = !vm.isEdit && b.courier.courier == null
+        if (needsCourier) b.courier.fail()
         if (b.tracking.text.isBlank()) b.tracking.fail(getString(R.string.type_tracking))
         val fields = listOf(b.tracking, b.price, b.weight) + if (byReseller) listOf(b.who, b.yours) else emptyList()
-        if (fields.all { it.error == null }) draft()?.let(vm::save)
+        if (!needsCourier && fields.all { it.error == null }) draft()?.let(vm::save)
+    }
+
+    private companion object {
+        const val NONE = "0"
+        const val PRICE = 1
+        const val WEIGHT = 2
+        const val COURIER = 3
     }
 }

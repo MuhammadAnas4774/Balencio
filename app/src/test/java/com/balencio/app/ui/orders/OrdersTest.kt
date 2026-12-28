@@ -1,5 +1,7 @@
 package com.balencio.app.ui.orders
 
+import android.os.Handler
+import android.os.Looper
 import android.view.View
 import com.balencio.app.R
 import com.balencio.app.ScreenTest
@@ -46,6 +48,7 @@ class OrdersTest : ScreenTest() {
         }
         tap(R.id.all)
         assertEquals(4, list().size)
+        assertEquals("a new choice starts from the newest parcel", 0, view<androidx.recyclerview.widget.RecyclerView>(R.id.list).computeVerticalScrollOffset())
         assertNothingDead()
         picture("orders")
     }
@@ -106,12 +109,39 @@ class OrdersTest : ScreenTest() {
         assertScreen("orderFormFragment")
     }
 
+    @Test fun `each parcel says its courier and who sent it`() {
+        val hina = reseller("Hina")
+        parcel(ownOrder(me, "TRK-1", date = december(27))); parcel(ownOrder(me, "TRK-2", date = december(26), courier = null))
+        parcel(com.balencio.app.data.db.resellerOrder(me, hina, "TRK-3", date = december(25)))
+        openOrders()
+        assertEquals(listOf("TCS, sent by you", "Sent by you", "Leopards, sent by Hina"), column(R.id.by))
+    }
+
+    @Test fun `real tracking numbers stay on one line`() = longNumbers("tall")
+
+    @org.robolectric.annotation.Config(qualifiers = "w360dp-h740dp-xhdpi")
+    @Test fun `real tracking numbers stay on one line on a smaller phone`() = longNumbers("small")
+
+    /** As long as each courier makes them: Leopards 11, TCS 12, PostEx 14, M&P 15. */
+    private fun longNumbers(name: String) {
+        val numbers = listOf("LE123456789" to "Leopards", "779412345678" to "TCS", "21040010001234" to "PostEx", "546912345678901" to "M&P")
+        numbers.forEachIndexed { i, (number, courier) -> parcel(ownOrder(me, number, price = 16000.0, date = december(27 - i), courier = courier)) }
+        openOrders()
+        picture("orders_real_$name")
+        fun lines(view: View) = view.findViewById<android.widget.TextView>(R.id.tracking).lineCount
+        list().forEach { assertEquals(it.words(R.id.tracking), 1, lines(it)) }
+        tap(list().last().findViewById<View>(R.id.slip))
+        picture("order_real_$name")
+        assertEquals("on its own page", 1, lines(top()))
+    }
+
     // ── One parcel ──
 
     @Test fun `a reseller's parcel shows how the money splits`() {
         aFew(); openOrder("TRK-4815")
         assertEquals("Hina", text(R.id.sender))
         assertEquals("1 kg", text(R.id.weight))
+        assertEquals("Leopards", text(R.id.courier))
         val lines = view<android.view.ViewGroup>(R.id.lines)
         assertEquals(
             listOf("Customer pays 6,000", "Tax, 4% \u2212240", "Delivery \u2212280", "Hina's profit \u2212980"),
@@ -133,6 +163,17 @@ class OrdersTest : ScreenTest() {
         assertEquals(OrderStatus.PAID, order(id)!!.status)
         assertFalse(shows(R.id.main))
         picture("order_paid")
+        tapWords(word(R.string.undo))
+        assertEquals(OrderStatus.RECEIVED, order(id)!!.status)
+    }
+
+    @Test fun `Undo is not lost when the phone clears its memory at a bad moment`() {
+        val id = parcel(ownOrder(me, "TRK-4821")); openOrder("TRK-4821")
+        tap(R.id.main)
+        // The second message waits a quarter of a second for the first to leave, with nothing on screen holding it.
+        Handler(Looper.getMainLooper()).postDelayed({ repeat(3) { System.gc(); System.runFinalization() } }, 100)
+        view<View>(R.id.main).performClick()
+        settle()
         tapWords(word(R.string.undo))
         assertEquals(OrderStatus.RECEIVED, order(id)!!.status)
     }

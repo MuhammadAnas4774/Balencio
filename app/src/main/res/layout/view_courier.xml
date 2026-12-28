@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="utf-8"?>
+<merge xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    tools:parentTag="android.widget.LinearLayout">
+
+    <TextView
+        style="@style/Text.Label"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="4dp"
+        android:text="@string/courier" />
+
+    <com.google.android.material.chip.ChipGroup
+        android:id="@+id/couriers"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        app:chipSpacingHorizontal="8dp"
+        app:chipSpacingVertical="4dp"
+        app:selectionRequired="true"
+        app:singleSelection="true">
+
+        <com.google.android.material.chip.Chip
+            android:id="@+id/leopards"
+            style="@style/Chip.Light"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            tools:text="Leopards" />
+
+        <com.google.android.material.chip.Chip
+            android:id="@+id/tcs"
+            style="@style/Chip.Light"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            tools:text="TCS" />
+
+        <com.google.android.material.chip.Chip
+            android:id="@+id/mnp"
+            style="@style/Chip.Light"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            tools:text="M&amp;P" />
+
+        <com.google.android.material.chip.Chip
+            android:id="@+id/postex"
+            style="@style/Chip.Light"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            tools:text="PostEx" />
+
+        <com.google.android.material.chip.Chip
+            android:id="@+id/otherCourier"
+            style="@style/Chip.Light"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/other_courier" />
+    </com.google.android.material.chip.ChipGroup>
+
+    <TextView
+        android:id="@+id/courierError"
+        style="@style/Text.Small"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="2dp"
+        android:accessibilityLiveRegion="polite"
+        android:drawablePadding="8dp"
+        android:gravity="center_vertical"
+        android:text="@string/choose_courier"
+        android:textColor="@color/purple_900"
+        android:visibility="gone"
+        app:drawableStartCompat="@drawable/ic_alert"
+        app:drawableTint="@color/error_500" />
+
+    <com.balencio.app.ui.kit.FieldView
+        android:id="@+id/courierName"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="14dp"
+        android:visibility="gone"
+        app:kind="name"
+        app:label="@string/courier_name" />
+</merge>

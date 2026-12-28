@@ -85,6 +85,14 @@
         <item name="android:textColor">@color/purple_900</item>
         <item name="rippleColor">#33312C51</item>
     </style>
+    <!-- Two side by side with an icon each, so tighter at the edges. -->
+    <style name="Button.Slip" parent="Button.Quiet">
+        <item name="android:paddingStart">10dp</item>
+        <item name="android:paddingEnd">10dp</item>
+        <item name="iconTint">@color/purple_900</item>
+        <item name="iconGravity">textStart</item>
+        <item name="iconPadding">8dp</item>
+    </style>
     <style name="Button.OnDark">
         <item name="backgroundTint">@color/purple_600</item>
         <item name="android:textColor">@color/surface_0</item>

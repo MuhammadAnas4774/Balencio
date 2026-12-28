@@ -36,5 +36,7 @@ data class Order(
     val isSettled: Boolean = false,
     // Only set while status == RETURN
     val returnPaidBy: ReturnPayer? = null,
-    val returnCharge: Double? = null
+    val returnCharge: Double? = null,
+    // One of Courier's names, or one typed in. Null on parcels saved before couriers were asked for.
+    val courier: String? = null
 )

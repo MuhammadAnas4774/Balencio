@@ -70,11 +70,16 @@ All in `ui/kit`. Build screens from these before drawing anything new.
 | `StampView` | A parcel's status, tilted 4 degrees |
 | `BarcodeView` | A real Code 128 barcode of the tracking number |
 | `FieldView`, `DateFieldView` | Name above, box, then a hint or mistake below |
+| `OneLineView` | A tracking number, written smaller when it is long so it stays on one line |
 | `HeaderView` | Back, title and one button on inner pages |
 | `BottomBarView` | Four tabs and the + button |
 | `EmptyView` | What belongs in an empty list, and the button to add it |
 | `Sheet` | A panel from the bottom, for a short question |
 | `Money`, `Dates` | How every amount and day is written |
+| `CourierView` | The four usual couriers as one-tap choices, and Other with a box for its name. In `ui/orders` |
+| `SlipFrameView` | The outline of a slip over the camera, notches and all. In `ui/scan` |
+
+A number the app filled in by itself says where it came from under its box ("From the slip"), until the person changes it. If the app is not sure of a number, it leaves the box empty and says so. "Could not read it" and "the slip does not have it" are different, and it says which.
 
 ## Motion
 

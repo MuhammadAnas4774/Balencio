@@ -1,6 +1,7 @@
 package com.balencio.app
 
 import android.app.Application
+import android.content.pm.PackageManager
 import android.graphics.Bitmap
 import android.graphics.Canvas
 import android.view.View
@@ -25,12 +26,15 @@ import com.balencio.app.data.repository.SaveResult
 import com.balencio.app.data.repository.SessionManager
 import com.balencio.app.ui.MainActivity
 import com.balencio.app.ui.kit.FieldView
+import com.balencio.app.ui.scan.FakeEyes
+import com.balencio.app.ui.scan.SlipEyes
 import kotlinx.coroutines.runBlocking
 import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Before
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
+import org.robolectric.Shadows.shadowOf
 import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
 import org.robolectric.shadows.ShadowDialog
@@ -53,6 +57,8 @@ abstract class ScreenTest {
         BalencioDatabase.use(db)
         me = runBlocking { db.userDao().insert(user()) }
         SessionManager(app).saveSession(me)
+        shadowOf(app.packageManager).setSystemFeature(PackageManager.FEATURE_CAMERA_ANY, true)
+        SlipEyes.open = { FakeEyes() }
     }
 
     @After fun closeApp() {

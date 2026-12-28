@@ -23,7 +23,9 @@ fun Resources.sender(row: OrderRow): String = when {
     else -> row.resellerName ?: getString(R.string.deleted_reseller)
 }
 
-fun Resources.sentBy(row: OrderRow): String = getString(R.string.sent_by_name, sender(row))
+/** "Leopards, sent by Hina", or only who sent it on parcels saved without a courier. */
+fun Resources.sentBy(row: OrderRow): String = row.order.courier?.let { getString(R.string.courier_sent_by, it, sender(row)) }
+    ?: getString(R.string.sent_by_name, sender(row))
 
 /** How a parcel's money splits, in words. The lines always add up to the total. */
 fun Resources.receipt(row: OrderRow): Receipt {

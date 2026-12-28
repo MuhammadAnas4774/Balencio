@@ -80,7 +80,7 @@ class ResellersTest : ScreenTest() {
         tapWords(word(R.string.delete))
         assertScreen("resellersFragment")
         tap(R.id.tabOrders)
-        assertEquals("Sent by Deleted reseller", list().single().words(R.id.by))
+        assertEquals("Leopards, sent by Deleted reseller", list().single().words(R.id.by))
         assertEquals(4500.0, order(order)!!.netAmount, 0.0)
     }
 

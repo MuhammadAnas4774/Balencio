@@ -2,7 +2,7 @@
 
 Balencio is an Android app for people who buy stock from shops, send parcels to customers cash on delivery, and let resellers send parcels too. It keeps track of three things that are easy to lose: whether you are ahead, who you still have to pay, and where each parcel is.
 
-It works fully offline. Everything is saved on the phone, and the app does not ask for internet access.
+It works fully offline. Everything is saved on the phone, and the app does not ask for internet access. The only thing it asks for is the camera, to read courier slips.
 
 | Home | Orders | One parcel | It came back |
 |---|---|---|---|
@@ -13,6 +13,7 @@ It works fully offline. Everything is saved on the phone, and the app does not a
 ## What it does
 
 - **Parcels.** Write one down once. Delivery and tax come off by themselves, and you see what you keep while you type. Each parcel has a barcode a scanner can read, and moves from Dispatched to Received to Paid.
+- **Scan a slip.** Point the camera at a Leopards, TCS, M&P or PostEx slip, or choose a photo of one, and the tracking number, price, weight and courier fill in. You check them, choose who sent it and save. For any other courier, choose Other and type its name.
 - **Returns.** When a reseller's parcel comes back, the reseller pays for the delivery. If it was your mistake, switch it to yourself and set the amount.
 - **Shops.** What you bought, what you paid and what you still owe, with the full history.
 - **Resellers.** What each one has earned, what is still on the way, and what you have paid them.
@@ -71,10 +72,12 @@ Kotlin, XML layouts with ViewBinding, Room, Navigation and Material 3. One activ
 | Under `app/src/main/java/com/balencio/app` | What is there |
 |---|---|
 | `data/engine` | Every money rule, with no Android code |
-| `data/db`, `data/model` | The Room database, its tables and its update from version 1 to 2 |
+| `data/db`, `data/model` | The Room database, its tables, and the updates that keep saved parcels when a new version changes them |
+| `data/slip` | Finding the tracking number, price, weight and courier among the words and codes on a slip |
 | `data/repository` | The rules for saving: duplicates, returns, undo, accounts |
 | `ui/kit` | Shared parts: slips, stamps, barcode, fields, sheets, full screen |
 | `ui/art` | The drawings |
+| `ui/scan` | The camera page, and reading a chosen photo |
 | `ui/home`, `ui/orders`, `ui/common` and the rest | The screens |
 
 The tests open the real screens and use them: they tap, type, turn the phone, and walk through every page on a small phone, a tall one, on its side and with large text.
@@ -82,12 +85,16 @@ The tests open the real screens and use them: they tap, type, turn the phone, an
 More to read:
 
 - [Design system](Balencio_Design_System.md): colours, type, parts, motion and wording
+- [Scanning a slip](docs/superpowers/specs/2026-12-28-scan-slip-design.md): how it reads, and what it leaves empty
 - [Redesign document](docs/superpowers/specs/2026-12-27-balencio-redesign-design.md): what was decided, and why
 
 ## Good to know
 
 - The data exists only on the phone. Uninstalling the app deletes it.
+- PostEx slips have no weight on them, so that one is always typed in.
+- Slips are read on the phone and the picture is not kept. Handwriting is not read. What the app cannot tell for sure, it leaves empty.
+- Tests use made-up slips. Real ones show customers' names and addresses, so do not add them here.
 - A forgotten password is reset by unlocking the phone, because there is no server to send an email.
 - Several people can have accounts on one phone, but they cannot share data between phones.
 
-The app uses the [Sofia Sans](https://github.com/lettersoup/Sofia-Sans) fonts under the [SIL Open Font License](licenses/SofiaSans-OFL.txt).
+The app uses the [Sofia Sans](https://github.com/lettersoup/Sofia-Sans) fonts under the [SIL Open Font License](licenses/SofiaSans-OFL.txt). Slips are read with Google's [ML Kit](https://developers.google.com/ml-kit), packed inside the app with its usage reports removed.

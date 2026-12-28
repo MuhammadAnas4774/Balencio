@@ -27,6 +27,43 @@
             android:paddingTop="4dp"
             android:paddingBottom="@dimen/page">
 
+            <LinearLayout
+                android:id="@+id/slipButtons"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="20dp"
+                android:baselineAligned="false">
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/scan"
+                    style="@style/Button.Slip"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_marginEnd="12dp"
+                    android:layout_weight="1"
+                    android:text="@string/scan_slip"
+                    app:icon="@drawable/ic_scan" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/photo"
+                    style="@style/Button.Slip"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_weight="1"
+                    android:text="@string/choose_photo"
+                    app:icon="@drawable/ic_photo" />
+            </LinearLayout>
+
+            <TextView
+                android:id="@+id/slipNote"
+                style="@style/Text.Small"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:accessibilityLiveRegion="polite"
+                android:visibility="gone"
+                tools:text="Filled from the slip. Check the numbers before you save." />
+
         <com.balencio.app.ui.kit.FieldView
             android:id="@+id/tracking"
             android:layout_width="match_parent"
@@ -44,6 +81,12 @@
                 android:text="@string/open_that_parcel"
                 android:textSize="16sp"
                 android:visibility="gone" />
+
+            <com.balencio.app.ui.orders.CourierView
+                android:id="@+id/courier"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="22dp" />
 
             <TextView
                 style="@style/Text.Label"

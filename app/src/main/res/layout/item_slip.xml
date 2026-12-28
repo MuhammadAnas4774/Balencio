@@ -43,11 +43,12 @@
             android:layout_weight="1"
             android:orientation="vertical">
 
-            <TextView
+            <com.balencio.app.ui.kit.OneLineView
                 android:id="@+id/tracking"
                 style="@style/Text.Number"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
+                android:textSize="25sp"
                 tools:text="TRK-4815" />
 
             <TextView

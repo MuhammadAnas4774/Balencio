@@ -43,7 +43,7 @@
                     android:orientation="vertical"
                     android:padding="@dimen/page">
 
-                    <TextView
+                    <com.balencio.app.ui.kit.OneLineView
                         android:id="@+id/tracking"
                         style="@style/Text.Display"
                         android:layout_width="match_parent"
@@ -70,7 +70,7 @@
                     <LinearLayout
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
-                        android:layout_marginEnd="8dp"
+                        android:layout_marginEnd="16dp"
                         android:layout_weight="1"
                         android:orientation="vertical">
 
@@ -90,47 +90,77 @@
                     </LinearLayout>
 
                     <LinearLayout
-                        android:layout_width="wrap_content"
+                        android:id="@+id/courierPart"
+                        android:layout_width="0dp"
                         android:layout_height="wrap_content"
-                        android:layout_marginStart="16dp"
+                        android:layout_weight="1"
                         android:orientation="vertical">
 
                         <TextView
                             style="@style/Text.Small"
-                            android:layout_width="wrap_content"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:text="@string/courier" />
+
+                        <TextView
+                            android:id="@+id/courier"
+                            style="@style/Text.Strong"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="2dp"
+                            android:textSize="18sp" />
+                    </LinearLayout>
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:baselineAligned="false"
+                    android:paddingHorizontal="@dimen/page"
+                    android:paddingTop="16dp">
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginEnd="16dp"
+                        android:layout_weight="1"
+                        android:orientation="vertical">
+
+                        <TextView
+                            style="@style/Text.Small"
+                            android:layout_width="match_parent"
                             android:layout_height="wrap_content"
                             android:text="@string/date" />
 
                         <TextView
                             android:id="@+id/date"
                             style="@style/Text.Strong"
-                            android:layout_width="wrap_content"
+                            android:layout_width="match_parent"
                             android:layout_height="wrap_content"
                             android:layout_marginTop="2dp"
                             android:textSize="18sp" />
                     </LinearLayout>
 
                     <LinearLayout
-                        android:layout_width="wrap_content"
+                        android:layout_width="0dp"
                         android:layout_height="wrap_content"
-                        android:layout_marginStart="16dp"
+                        android:layout_weight="1"
                         android:orientation="vertical">
 
                         <TextView
                             style="@style/Text.Small"
-                            android:layout_width="wrap_content"
+                            android:layout_width="match_parent"
                             android:layout_height="wrap_content"
                             android:text="@string/weight" />
 
                         <TextView
                             android:id="@+id/weight"
                             style="@style/Text.Strong"
-                            android:layout_width="wrap_content"
+                            android:layout_width="match_parent"
                             android:layout_height="wrap_content"
                             android:layout_marginTop="2dp"
                             android:textSize="18sp" />
                     </LinearLayout>
-
                 </LinearLayout>
 
                 <com.balencio.app.ui.kit.StampView
