@@ -56,6 +56,8 @@ class OrderFragment : Fragment(R.layout.fragment_order) {
         b.tracking.text = order.trackingId
         b.barcode.code = order.trackingId
         b.sender.text = resources.sender(row).replaceFirstChar { it.uppercase() }
+        b.courierPart.isVisible = order.courier != null
+        b.courier.text = order.courier
         b.date.text = Dates.short(order.orderDate)
         b.weight.text = getString(R.string.kilos, Money.weight(order.weightKg))
 

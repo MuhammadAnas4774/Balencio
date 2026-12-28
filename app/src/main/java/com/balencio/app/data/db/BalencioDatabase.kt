@@ -20,7 +20,7 @@ import com.balencio.app.data.model.*
         Order::class,
         ResellerPayout::class
     ],
-    version = 2,
+    version = 3,
     exportSchema = true
 )
 @TypeConverters(Converters::class)
@@ -46,11 +46,14 @@ abstract class BalencioDatabase : RoomDatabase() {
                     context.applicationContext,
                     BalencioDatabase::class.java,
                     "balencio_database"
-                ).addMigrations(MIGRATION_1_2).build().also { INSTANCE = it }
+                ).addMigrations(*MIGRATIONS).build().also { INSTANCE = it }
             }
         }
     }
 }
+
+/** Every step from the first version to this one. */
+val MIGRATIONS get() = arrayOf(MIGRATION_1_2, MIGRATION_2_3)
 
 /**
  * Adds who pays for a returned parcel, and how much. Returns saved before this
@@ -71,4 +74,9 @@ val MIGRATION_1_2 = object : Migration(1, 2) {
             """.trimIndent()
         )
     }
+}
+
+/** Adds which courier carries a parcel. Parcels saved before this have none. */
+val MIGRATION_2_3 = object : Migration(2, 3) {
+    override fun migrate(db: SupportSQLiteDatabase) = db.execSQL("ALTER TABLE orders ADD COLUMN courier TEXT")
 }

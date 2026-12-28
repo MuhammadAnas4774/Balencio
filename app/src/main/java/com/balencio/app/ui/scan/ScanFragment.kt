@@ -33,6 +33,7 @@ import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.lifecycleScope
 import com.balencio.app.R
+import com.balencio.app.data.model.Courier
 import com.balencio.app.data.slip.SlipBox
 import com.balencio.app.data.slip.SlipDetails
 import com.balencio.app.data.slip.SlipReader
@@ -55,6 +56,11 @@ class ScanViewModel : ViewModel() {
     /** What enough looks have agreed on so far. */
     val found: LiveData<SlipDetails> = _found
 
+    private var severalLooks = 0
+    private val _several = MutableLiveData(false)
+    /** More than one slip is in view, so there is no telling which is meant. */
+    val several: LiveData<Boolean> = _several
+
     suspend fun look(picture: SlipPicture, area: SlipBox?) {
         val page = eyes.look(picture, area)
         add(withContext(Dispatchers.Default) { SlipReader.read(page) })
@@ -63,6 +69,8 @@ class ScanViewModel : ViewModel() {
     fun add(look: SlipDetails) {
         val now = votes.add(look)
         if (now != _found.value) _found.value = now
+        severalLooks = if (look.several) severalLooks + 1 else 0
+        if (_several.value != severalLooks > 1) _several.value = severalLooks > 1
     }
 
     override fun onCleared() = eyes.close()
@@ -76,6 +84,7 @@ class ScanFragment : Fragment(R.layout.fragment_scan) {
     private val b get() = binding!!
     private var camera: LifecycleCameraController? = null
     private var leaving = false
+    private var slow = false
 
     private val ask = registerForActivityResult(RequestPermission()) { if (binding != null) begin() }
     private val isAllowed get() = ContextCompat.checkSelfPermission(requireContext(), CAMERA) == PackageManager.PERMISSION_GRANTED
@@ -83,6 +92,7 @@ class ScanFragment : Fragment(R.layout.fragment_scan) {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         binding = FragmentScanBinding.bind(view)
         leaving = false
+        slow = false
         view.keepScreenOn = true
         b.tracking.label.setText(R.string.tracking_number)
         // Room for 15 digits on one line, which are easier to compare with the slip than two.
@@ -96,10 +106,13 @@ class ScanFragment : Fragment(R.layout.fragment_scan) {
         vm.found.observe(viewLifecycleOwner) { found ->
             show(b.tracking.value, found.tracking, 24f)
             show(b.price.value, found.price?.let(Money::rs))
-            show(b.weight.value, found.kg?.let { getString(R.string.kilos, Money.weight(it)) })
+            // Some slips have no weight on them at all. Then there is nothing more to wait for.
+            if (found.kg == 0.0) show(b.weight.value, getString(R.string.not_on_slip), 20f)
+            else show(b.weight.value, found.kg?.let { getString(R.string.kilos, Money.weight(it)) })
             b.use.isEnabled = found.found > 0
-            if (found.found == 3) allFound()
+            if (found.isWhole) allFound()
         }
+        vm.several.observe(viewLifecycleOwner) { hint() }
         if (savedInstanceState == null && !isAllowed) ask.launch(CAMERA)
     }
 
@@ -149,9 +162,18 @@ class ScanFragment : Fragment(R.layout.fragment_scan) {
         }, main)
         scope.launch {
             delay(SLOW)
-            if (vm.found.value?.found != 3) b.hint.setText(R.string.scan_slow)
+            slow = true
+            hint()
         }
     }
+
+    private fun hint() = b.hint.setText(
+        when {
+            vm.several.value == true -> R.string.scan_several
+            slow && vm.found.value?.isWhole != true -> R.string.scan_slow
+            else -> R.string.scan_hold
+        }
+    )
 
     @OptIn(ExperimentalGetImage::class)
     private suspend fun look(frame: ImageProxy) {
@@ -188,7 +210,7 @@ class ScanFragment : Fragment(R.layout.fragment_scan) {
         if (leaving || found.found == 0) return
         leaving = true
         parentFragmentManager.setFragmentResult(
-            RESULT, bundleOf("tracking" to found.tracking, "price" to found.price, "kg" to found.kg)
+            RESULT, bundleOf("tracking" to found.tracking, "price" to found.price, "kg" to found.kg, "courier" to found.courier?.label)
         )
         nav.popBackStack(R.id.scanFragment, true)
     }
@@ -220,7 +242,9 @@ class ScanFragment : Fragment(R.layout.fragment_scan) {
         private const val LOOK = 750L
 
         @Suppress("DEPRECATION")
-        fun details(result: Bundle) =
-            SlipDetails(result.getString("tracking"), result.get("price") as Double?, result.get("kg") as Double?)
+        fun details(result: Bundle) = SlipDetails(
+            result.getString("tracking"), result.get("price") as Double?, result.get("kg") as Double?,
+            Courier.named(result.getString("courier"))
+        )
     }
 }

@@ -1,7 +1,12 @@
 package com.balencio.app.data.slip
 
+import com.balencio.app.data.model.Courier.LEOPARDS
+import com.balencio.app.data.model.Courier.MNP
+import com.balencio.app.data.model.Courier.POSTEX
+import com.balencio.app.data.model.Courier.TCS
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
+import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class SlipReaderTest {
@@ -22,7 +27,7 @@ class SlipReaderTest {
             Phone: 03211234567                 COD Amount: Rs. 2,500
             Order ID: 100234                   Declared Value: 9000
         """, bars("KI7501234567"), bars("100234567", 120f))
-        assertEquals(SlipDetails("KI7501234567", 2500.0, 0.5), SlipReader.read(page))
+        assertEquals(SlipDetails("KI7501234567", 2500.0, 0.5, LEOPARDS), SlipReader.read(page))
     }
 
     @Test fun `a slip laid out as a table, numbers under their names`() {
@@ -34,7 +39,7 @@ class SlipReaderTest {
             Cust. Ref 88112233
             Insured value: 0
         """, bars("779412345678"))
-        assertEquals(SlipDetails("779412345678", 3150.0, 0.5), SlipReader.read(page))
+        assertEquals(SlipDetails("779412345678", 3150.0, 0.5, TCS), SlipReader.read(page))
     }
 
     @Test fun `a slip that writes amounts with a stroke, and a square code`() {
@@ -48,7 +53,7 @@ class SlipReaderTest {
             Weight: 1.5 KG
             Amount: 1549.00/-
         """, square("https://example.com/track?id=99887766"), bars("21040010001234"))
-        assertEquals(SlipDetails("21040010001234", 1549.0, 1.5), SlipReader.read(page))
+        assertEquals(SlipDetails("21040010001234", 1549.0, 1.5, POSTEX), SlipReader.read(page))
     }
 
     @Test fun `a slip with the name in one column and the number in another`() {
@@ -61,22 +66,164 @@ class SlipReaderTest {
             Cash on Delivery Amount     PKR 12,999
             Delivery Charges            PKR 250
         """, bars("502912345678901"))
-        assertEquals(SlipDetails("502912345678901", 12999.0, 2.0), SlipReader.read(page))
+        assertEquals(SlipDetails("502912345678901", 12999.0, 2.0, MNP), SlipReader.read(page))
     }
 
     @Test fun `slips read by a real text reader, mistakes and all`() {
         // It saw KI7501234567 as 1<17501234567, so only the barcode can be trusted.
-        assertEquals(SlipDetails(null, 2500.0, 0.5), SlipReader.read(readSlip("boxes")))
-        assertEquals(SlipDetails("KI7501234567", 2500.0, 0.5), SlipReader.read(readSlip("boxes", bars("KI7501234567"))))
-        assertEquals(SlipDetails("779412345678", 3150.0, 0.5), SlipReader.read(readSlip("table")))
-        assertEquals(SlipDetails("21040010001234", 1549.0, 1.5), SlipReader.read(readSlip("columns")))
+        assertEquals(SlipDetails(null, 2500.0, 0.5, LEOPARDS), SlipReader.read(readSlip("boxes")))
+        assertEquals(SlipDetails("KI7501234567", 2500.0, 0.5, LEOPARDS), SlipReader.read(readSlip("boxes", bars("KI7501234567"))))
+        assertEquals(SlipDetails("779412345678", 3150.0, 0.5, TCS), SlipReader.read(readSlip("table")))
+        assertEquals(SlipDetails("21040010001234", 1549.0, 1.5, POSTEX), SlipReader.read(readSlip("columns")))
         // It missed the weight here altogether, so the weight stays empty.
-        assertEquals(SlipDetails("502912345678901", 12999.0, null), SlipReader.read(readSlip("rows")))
+        assertEquals(SlipDetails("502912345678901", 12999.0, null, MNP), SlipReader.read(readSlip("rows")))
     }
 
     @Test fun `an empty picture gives nothing`() {
         assertEquals(SlipDetails(), SlipReader.read(slip("")))
         assertEquals(SlipDetails(), SlipReader.read(slip("Happy birthday   to you 2026")))
+    }
+
+    // ── The couriers used most, laid out as they really print them. Every name and number here is made up. ──
+
+    @Test fun `Leopards puts the whole number and the amount in its square code`() {
+        val page = slip("""
+            Leopards Courier Services Pvt. Ltd.      Date: 27/12/2026
+            L E 1 2 3 4 5 6 7 8 9                    Origin: Karachi
+            Tracking No: 123456789                   Destination: Lahore
+            Shipper: Sana Store                      Pieces: 1
+            Phone: 03001112222                       Weight: 1,500.00 (Grams)
+            Consignee: Test Person                   COD Amount:
+            Phone: 03211234567                                      PKR 1,450.00
+            www.leopardscourier.com
+        """, square("LE123456789,789,1450.00"), bars("LE123456789"), bars("1450", 90f))
+        assertEquals(SlipDetails("LE123456789", 1450.0, 1.5, LEOPARDS), SlipReader.read(page))
+        assertEquals("from the print alone", SlipDetails("LE123456789", 1450.0, 1.5, LEOPARDS), SlipReader.read(page.copy(codes = emptyList())))
+    }
+
+    @Test fun `a weight booked as one gram means nobody weighed it`() {
+        assertEquals(0.0, kg("Weight: 1.00 (Grams)"))
+        assertEquals(0.0, kg("Weight: 0"))
+        assertEquals(1.0, kg("Weight: 1.00 KG"))
+    }
+
+    @Test fun `TCS prints its number with no name, and the amount as a barcode`() {
+        val text = """
+            TCS (Pvt) Ltd.                Date 27-12-2026
+                                          779412345678
+            Shipper Sana Store            Origin KHI
+            Consignee Test Person         Destination LHE
+            Phone 03211234567             Weight 0.5
+            Customer Ref. # 03001112222   Pieces 1
+            COD AMOUNT                    Fragile No
+                          RS 1300
+            Declared Insurance Value 5000
+        """
+        val whole = SlipDetails("779412345678", 1300.0, 0.5, TCS)
+        assertEquals(whole, SlipReader.read(slip(text, bars("779412345678"), bars("RS1300", 90f))))
+        assertEquals(whole, SlipReader.read(slip(text, square("779412345678-KHI\nTest Person"), bars("RS1300", 90f))))
+        assertEquals("from the print alone", whole, SlipReader.read(slip(text)))
+    }
+
+    @Test fun `an older TCS form with the amount far from its name`() {
+        val page = slip("""
+            TCS (Pvt) Ltd
+            Weight 0
+            COD Amount                        Rs 10250/=
+        """, bars("779412345678"))
+        assertEquals(SlipDetails("779412345678", 10250.0, 0.0, TCS), SlipReader.read(page))
+    }
+
+    @Test fun `M&P names its number two ways at once`() {
+        val page = slip("""
+            M&P Express Logistics               Booking Date: 27-12-2026
+            *546912345678901*                   Booking Code: 778899001
+            Tracking/CN#: 546912345678901       Dest: LHE
+            Consignee: Test Person              Val. Declared: 9000
+            Charged Weight: 0.5                 COD Amount:
+            Dimension: 10x10x10                 Rs 1750
+            Package Contents: Shirt 2           Pieces: 1
+        """, square("546912345678901"), bars("546912345678901"))
+        assertEquals(SlipDetails("546912345678901", 1750.0, 0.5, MNP), SlipReader.read(page))
+        assertEquals("from the print alone", SlipDetails("546912345678901", 1750.0, 0.5, MNP), SlipReader.read(page.copy(codes = emptyList())))
+    }
+
+    @Test fun `on a tax invoice the amount is the courier's own fee`() {
+        val text = """
+            M&P Express Logistics (Pvt) Ltd
+            Sales Tax Invoice                   SNTN: 1234567-8
+            CN: 112233445566                    Weight: 2
+            Amount                              350
+            SST 13%                             45.50
+            Net Amount (Rs.)                    395.50
+        """
+        val code = square("https://mulphilog.com/tracking/112233445566")
+        assertEquals(SlipDetails("112233445566", null, 2.0, MNP), SlipReader.read(slip(text, code)))
+        assertEquals("unless it says COD", 1200.0, SlipReader.read(slip(text.trimIndent() + "\nCOD Amount: 1200", code)).price)
+    }
+
+    @Test fun `PostEx prints no weight, which is not the same as unreadable`() {
+        val page = slip("""
+            PostEx
+            Name: Test Person            Order Ref: 1009
+            Contact: 03001234567         Tracking No: 21040010001234
+            Address: Street 4, Block 7   Amount: 1900.00/-
+        """, square("21040010001234"), bars("21040010001234"), bars("1009", 80f))
+        val details = SlipReader.read(page)
+        assertEquals(SlipDetails("21040010001234", 1900.0, 0.0, POSTEX), details)
+        assertTrue("so there is nothing left to look for", details.isWhole)
+    }
+
+    @Test fun `a blurred look at a PostEx slip is not taken for one without a weight`() {
+        assertEquals(SlipDetails("21040010001234", null, null, POSTEX), SlipReader.read(slip("PostEx", bars("21040010001234"))))
+    }
+
+    @Test fun `a parcel already paid for has nothing to collect`() {
+        assertEquals(0.0, price("PostEx\nAmount: 0.00/-"))
+        assertEquals(0.0, tcs("RS0").price)
+        assertEquals(2000.0, tcs("RS2000").price)
+    }
+
+    private fun tcs(amount: String) = SlipReader.read(slip("TCS (Pvt) Ltd", bars("779412345678"), bars(amount, 80f)))
+
+    // ── More than one slip in the picture ──
+
+    @Test fun `several slips in one photo are never mixed up`() {
+        val two = slip("", bars("21040010001234"), bars("21040010005678"))
+        assertEquals(SlipDetails(several = true), SlipReader.read(two))
+        assertEquals(SlipDetails(several = true), SlipReader.read(slip("", square("LE123456789,789,1450.00"), square("LE987654321,12,900.00"))))
+    }
+
+    @Test fun `two codes of different kinds are one slip that is still unclear`() {
+        val codes = arrayOf(bars("21040010001234"), bars("112233445566"))
+        assertEquals(SlipDetails(), SlipReader.read(slip("", *codes)))
+        assertEquals("21040010001234", SlipReader.read(slip("PostEx\nOrder Ref: 112233445566\nAmount: 900/-", *codes)).tracking)
+    }
+
+    @Test fun `copies of one slip are one slip`() {
+        val copies = slip("COD Amount: 900\nCOD Amount: 900", bars("779412345678"), bars("779412345678"), bars("RS900"), bars("RS900"))
+        assertEquals(SlipDetails("779412345678", 900.0, null, TCS), SlipReader.read(copies))
+    }
+
+    // ── Which courier ──
+
+    @Test fun `a courier named in an address is not the one carrying it`() {
+        val page = slip("""
+            PostEx
+            Address: near TCS office, Lahore
+            Amount: 900/-
+        """, bars("21040010001234"))
+        assertEquals(POSTEX, SlipReader.read(page).courier)
+    }
+
+    @Test fun `a slip from another courier is left for the person to name`() {
+        val page = slip("""
+            BlueEx
+            CN: 5012345678
+            COD Amount: 900
+            Weight: 1 KG
+        """, bars("5012345678"))
+        assertEquals(SlipDetails("5012345678", 900.0, 1.0, null), SlipReader.read(page))
     }
 
     // ── Amount ──
@@ -86,7 +233,7 @@ class SlipReaderTest {
             "COD Amount: 2500", "COD Amount Rs 2500", "COD Amount: Rs. 2,500", "COD Amount (PKR): 2500", "C.O.D Amount: 2500/-",
             "COD Amt: PKR 2,500.00", "Cash on Delivery: Rs.2500/-", "Collect Amount: 2500.0", "Amount to collect 2500", "Total Amount: 2500",
             "Amount: 2500", "COD: 2500", "COD Amount:2500", "COD AMOUNT RS:2500", "Invoice Amount 2,500", "C0D Am0unt: 25OO", "COD Amount: 2, 500",
-            "Order Amount: 2.500"
+            "Order Amount: 2.500", "COO AMOUNT 2500"
         )
         for (text in same) assertEquals(text, 2500.0, price(text))
         assertEquals(125000.0, price("COD Amount: 1,25,000"))
@@ -114,7 +261,7 @@ class SlipReaderTest {
         assertNull(price("COD Amount: 2500\nCOD Amount: 2800"))
         assertEquals("three copies, one misread", 2500.0, price("COD Amount: 2500\nCOD Amount: 2500\nCOD Amount: 2800"))
         assertNull("a lost comma must not make it Rs 2", price("COD Amount: 2 500"))
-        assertNull("already paid", price("COD Amount: 0\nTotal: 900"))
+        assertEquals("already paid", 0.0, price("COD Amount: 0\nTotal: 900"))
         assertNull(price("Rs 2500   Rs 2800"))
     }
 
@@ -140,7 +287,6 @@ class SlipReaderTest {
 
     @Test fun `a weight that could be wrong stays empty`() {
         assertNull("the dot is lost, so 5 kg would be ten times too heavy", kg("Weight: 05 KG"))
-        assertNull(kg("Weight: 0"))
         assertNull(kg("Weight: 900 KG"))
         assertNull(kg("Volumetric Weight: 3 KG"))
         assertNull(kg("Weight:\nPieces: 2"))
@@ -191,7 +337,7 @@ class SlipReaderTest {
             Delivery Charges            PKR 250
         """)
         for (degrees in listOf(0, 7, -12, 90, 180, 270)) {
-            assertEquals("$degrees degrees", SlipDetails("502912345678901", 12999.0, 2.0), SlipReader.read(page.seen(degrees)))
+            assertEquals("$degrees degrees", SlipDetails("502912345678901", 12999.0, 2.0, MNP), SlipReader.read(page.seen(degrees)))
         }
     }
 

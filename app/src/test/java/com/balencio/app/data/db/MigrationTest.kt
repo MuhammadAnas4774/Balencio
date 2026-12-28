@@ -15,14 +15,14 @@ import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import java.io.File
 
-/** Opens a database made by the first version of the app. Room checks every table when it opens. */
+/** Opens databases made by earlier versions of the app. Room checks every table when it opens. */
 @RunWith(RobolectricTestRunner::class)
 class MigrationTest {
     private val context: Context = ApplicationProvider.getApplicationContext()
-    private val name = "version1.db"
+    private val name = "earlier.db"
 
-    private fun makeVersion1(fill: SQLiteDatabase.() -> Unit) {
-        val schema = JSONObject(File("schemas/com.balencio.app.data.db.BalencioDatabase/1.json").readText()).getJSONObject("database")
+    private fun make(version: Int, fill: SQLiteDatabase.() -> Unit) {
+        val schema = JSONObject(File("schemas/com.balencio.app.data.db.BalencioDatabase/$version.json").readText()).getJSONObject("database")
         val file = context.getDatabasePath(name).apply { parentFile!!.mkdirs() }
         SQLiteDatabase.openOrCreateDatabase(file, null).use { db ->
             val tables = schema.getJSONArray("entities")
@@ -37,13 +37,33 @@ class MigrationTest {
             }
             val setup = schema.getJSONArray("setupQueries")
             for (i in 0 until setup.length()) db.execSQL(setup.getString(i))
-            db.version = 1
+            db.version = version
             db.fill()
         }
     }
 
+    private fun open() = Room.databaseBuilder(context, BalencioDatabase::class.java, name)
+        .addMigrations(*MIGRATIONS).allowMainThreadQueries().build()
+
+    @Test fun `parcels saved before couriers were asked for stay as they were`() = runBlocking {
+        make(2) {
+            execSQL("INSERT INTO users VALUES (1, 'Sana', '03001234567', 'sana@mail.com', 'x')")
+            execSQL(
+                "INSERT INTO orders (id, userId, trackingId, orderDate, weightKg, parcelAmount, dispatchedByType, deliveryCharge, taxAmount, " +
+                    "netAmount, status, isSettled, returnPaidBy, returnCharge) VALUES (5, 1, 'TRK-5', 1000, 1.0, 6000, 'SELF', 280, 0, -300, 'RETURN', 0, 'SELF', 300)"
+            )
+        }
+        val db = open()
+        val order = db.orderDao().getOrderByIdSync(5)!!
+        assertNull(order.courier)
+        assertEquals(listOf("TRK-5", 6000.0, -300.0, 300.0), listOf(order.trackingId, order.parcelAmount, order.netAmount, order.returnCharge))
+        db.orderDao().update(order.copy(courier = "TCS"))
+        assertEquals("TCS", db.orderDao().getOrderByIdSync(5)!!.courier)
+        db.close()
+    }
+
     @Test fun `saved parcels survive the update and old returns are put right`() = runBlocking {
-        makeVersion1 {
+        make(1) {
             execSQL("INSERT INTO users VALUES (1, 'Sana', '03001234567', 'sana@mail.com', 'x')")
             execSQL("INSERT INTO resellers VALUES (7, 1, 'Hina', '', '', '')")
             fun order(id: Int, by: String, reseller: String, price: Int, real: String, delivery: Int, tax: Int, net: Int, status: String) = execSQL(
@@ -56,8 +76,7 @@ class MigrationTest {
             order(3, "SELF", "NULL", 6000, "NULL", 280, 240, 5480, "PAID")
         }
 
-        val db = Room.databaseBuilder(context, BalencioDatabase::class.java, name)
-            .addMigrations(MIGRATION_1_2).allowMainThreadQueries().build()
+        val db = open()
         val mine = db.orderDao().getOrderByIdSync(1)!!
         val hinas = db.orderDao().getOrderByIdSync(2)!!
         val paid = db.orderDao().getOrderByIdSync(3)!!

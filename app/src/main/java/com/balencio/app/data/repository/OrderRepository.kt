@@ -56,6 +56,7 @@ class OrderRepository(private val orderDao: OrderDao) {
         val delivery = CalcEngine.deliveryCharge(order.weightKg)
         val clean = order.copy(
             trackingId = order.trackingId.trim(),
+            courier = order.courier?.trim()?.ifEmpty { null },
             resellerId = if (own) null else order.resellerId,
             realAmount = if (own) null else order.realAmount,
             deliveryCharge = delivery,

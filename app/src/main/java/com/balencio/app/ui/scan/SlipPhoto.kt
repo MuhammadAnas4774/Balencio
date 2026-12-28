@@ -21,11 +21,12 @@ object SlipPhoto {
         val (bitmap, turn) = open(context, photo) ?: return@withContext SlipDetails()
         SlipEyes.open().use { eyes ->
             var best = SlipDetails()
-            // A photo can be sideways without saying so. Once an amount or weight is read, it is the right way up.
+            // A photo can be sideways without saying so. Codes are read either way, but words are not.
             for (more in listOf(0, 90, 270, 180)) {
-                val details = SlipReader.read(eyes.look(SlipPicture.Photo(bitmap, (turn + more) % 360)))
-                if (details.found > best.found) best = details
-                if (best.price != null || best.kg != null) break
+                val page = eyes.look(SlipPicture.Photo(bitmap, (turn + more) % 360))
+                val details = SlipReader.read(page)
+                if (details.found > best.found || (details.several && best.found == 0)) best = details
+                if (SlipReader.isUpright(page)) break
             }
             best
         }

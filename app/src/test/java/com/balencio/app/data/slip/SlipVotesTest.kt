@@ -1,5 +1,6 @@
 package com.balencio.app.data.slip
 
+import com.balencio.app.data.model.Courier
 import org.junit.Assert.assertEquals
 import org.junit.Test
 
@@ -36,5 +37,24 @@ class SlipVotesTest {
         assertEquals("the first slip's amounts are gone", SlipDetails("B7654321", null, null), votes.settled)
         see("B7654321", 900.0)
         assertEquals(SlipDetails("B7654321", 900.0, null), votes.settled)
+    }
+
+    @Test fun `the short number and the whole one are the same parcel`() {
+        repeat(3) { see("123456789", 1450.0) }
+        see("LE123456789", 1450.0)
+        assertEquals("one look at the whole one is not enough", "123456789", votes.settled.tracking)
+        see("LE123456789", 1450.0)
+        assertEquals(SlipDetails("LE123456789", 1450.0, null), votes.settled)
+        repeat(5) { see("123456789", 1450.0) }
+        assertEquals("and it is not lost again", "LE123456789", votes.settled.tracking)
+    }
+
+    @Test fun `the courier settles like the rest, and two slips at once change nothing`() {
+        val look = SlipDetails("21040010001234", 900.0, 0.0, Courier.POSTEX)
+        votes.add(look)
+        votes.add(SlipDetails(several = true))
+        assertEquals(SlipDetails(), votes.settled)
+        votes.add(look)
+        assertEquals(look, votes.settled)
     }
 }

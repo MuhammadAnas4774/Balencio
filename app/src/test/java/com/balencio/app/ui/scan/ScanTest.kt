@@ -15,6 +15,7 @@ import com.balencio.app.R
 import com.balencio.app.ScreenTest
 import com.balencio.app.data.db.ownOrder
 import com.balencio.app.data.db.watch
+import com.balencio.app.data.model.Courier
 import com.balencio.app.data.model.OrderFilter
 import com.balencio.app.data.slip.SlipDetails
 import com.balencio.app.data.slip.SlipPage
@@ -37,7 +38,9 @@ import java.io.ByteArrayOutputStream
 /** Filling a new parcel from its courier slip, by camera and by photo. */
 class ScanTest : ScreenTest() {
 
-    private val whole = SlipDetails("KI7501234567", 2500.0, 0.5)
+    private val whole = SlipDetails("KI7501234567", 2500.0, 0.5, Courier.LEOPARDS)
+    private val slipNote get() = text(R.id.slipNote)
+    private fun isChosen(chip: Int) = view<com.google.android.material.chip.Chip>(chip).isChecked
 
     private fun openForm() { start(); tap(R.id.add); tap(R.id.parcel); assertScreen("orderFormFragment") }
     private fun box(id: Int) = view<FieldView>(id)
@@ -79,7 +82,7 @@ class ScanTest : ScreenTest() {
         tap(R.id.reseller); tap(R.id.save)
         assertEquals("the reseller is still asked for", word(R.string.choose_reseller), mistake(R.id.who))
         tap(R.id.me); tap(R.id.save)
-        assertEquals(listOf("KI7501234567" to 2500.0), all().map { it.trackingId to it.parcelAmount })
+        assertEquals(listOf(listOf("KI7501234567", 2500.0, "Leopards")), all().map { listOf(it.trackingId, it.parcelAmount, it.courier) })
     }
 
     @Test fun `each number shows up as it is read, and what there is can be used`() {
@@ -95,9 +98,9 @@ class ScanTest : ScreenTest() {
         assertNothingDead()
         tap(R.id.use)
         assertEquals(listOf("KI7501234567", "2500", ""), boxes())
-        assertEquals("Could not read the weight. Type it in, and check the rest.", text(R.id.slipNote))
+        assertEquals("Could not read the weight and courier. Fill in what is empty, and check the rest.", slipNote)
         picture("scan_form_missing")
-        type(R.id.weight, "1")
+        type(R.id.weight, "1"); tap(R.id.tcs)
         assertEquals(word(R.string.slip_check), text(R.id.slipNote))
         assertNull(notes()[2])
     }
@@ -107,7 +110,48 @@ class ScanTest : ScreenTest() {
         tap(R.id.scan); see(whole); settle(1500)
         tap(R.id.scan); see(SlipDetails("KI7509999999")); tap(R.id.use)
         assertEquals(listOf("KI7509999999", "", ""), boxes())
-        assertEquals("Could not read the price and weight. Type it in, and check the rest.", text(R.id.slipNote))
+        assertEquals("Could not read the price, weight and courier. Fill in what is empty, and check the rest.", slipNote)
+        assertFalse("the first slip's courier is gone too", isChosen(R.id.leopards))
+    }
+
+    @Test fun `a courier the slip does not say stays as it was chosen`() {
+        allowCamera(); openForm(); tap(R.id.mnp)
+        tap(R.id.scan); see(SlipDetails("5012345678", 900.0, 1.0)); settle(1500)
+        assertTrue(isChosen(R.id.mnp))
+        assertEquals(word(R.string.slip_check), slipNote)
+    }
+
+    @Test fun `a slip that has no weight on it is not waited for`() {
+        allowCamera(); openForm(); tap(R.id.scan); withCamera()
+        see(SlipDetails("21040010001234", 1900.0, 0.0, Courier.POSTEX))
+        assertEquals("Not on the slip", row(R.id.weight))
+        picture("scan_no_weight")
+        settle(1500)
+        assertScreen("orderFormFragment")
+        assertEquals(listOf("21040010001234", "1900", ""), boxes())
+        assertTrue(isChosen(R.id.postex))
+        assertEquals("This slip has no weight on it. Fill in what is empty, and check the rest.", slipNote)
+        picture("scan_form_no_weight")
+    }
+
+    @Test fun `a parcel already paid for asks what the customer paid`() {
+        allowCamera(); openForm(); tap(R.id.scan)
+        see(SlipDetails("779412345678", 0.0, 0.5, Courier.TCS))
+        assertEquals("Rs 0", row(R.id.price))
+        settle(1500)
+        assertEquals(listOf("779412345678", "", "0.5"), boxes())
+        assertEquals("This slip has Rs 0 to collect. Fill in what is empty, and check the rest.", slipNote)
+        tap(R.id.save)
+        assertEquals(word(R.string.type_price), mistake(R.id.price))
+    }
+
+    @Test fun `two slips in view asks for one`() {
+        allowCamera(); openForm(); tap(R.id.scan); withCamera()
+        see(SlipDetails(several = true))
+        assertEquals(word(R.string.scan_several), text(R.id.hint))
+        picture("scan_several")
+        see(SlipDetails("KI7501234567"))
+        assertEquals(word(R.string.scan_hold), text(R.id.hint))
     }
 
     @Test fun `what was typed stays when the slip does not have it`() {
@@ -207,6 +251,27 @@ class ScanTest : ScreenTest() {
         .also { Bitmap.createBitmap(wide, high, Bitmap.Config.ARGB_8888).compress(Bitmap.CompressFormat.PNG, 100, it) }.toByteArray()
 
     private val page = slip("Weight: 500 g\nCOD Amount: Rs 2,500", bars("KI7501234567"))
+
+    @Test fun `a photo of several slips fills nothing and says why`() {
+        openForm(); choose(png(), FakeEyes { slip("", bars("21040010001234"), bars("21040010005678")) })
+        assertTrue(word(R.string.photo_several) in words())
+        assertEquals(listOf("", "", ""), boxes())
+        picture("photo_several")
+    }
+
+    @Test fun `a sideways slip with two long numbers is not taken for two slips`() {
+        val codes = arrayOf(bars("21040010001234"), bars("21040010005678"))
+        openForm()
+        choose(png(), FakeEyes { turn -> slip(if (turn == 270) "PostEx\nOrder Ref: 21040010005678\nAmount: 900/-" else "", *codes) })
+        assertEquals(listOf("21040010001234", "900", ""), boxes())
+    }
+
+    @Test fun `a sideways photo is still turned when its codes say almost everything`() {
+        val codes = arrayOf(bars("779412345678"), bars("RS1300"))
+        openForm(); choose(png(), FakeEyes { turn -> if (turn == 90) slip("TCS (Pvt) Ltd\nWeight 0.5\nCOD AMOUNT", *codes) else slip("", *codes) })
+        assertEquals(listOf("779412345678", "1300", "0.5"), boxes())
+        assertTrue(isChosen(R.id.tcs))
+    }
 
     @Test fun `a chosen photo fills the same boxes`() {
         openForm(); choose(png(), FakeEyes { page })

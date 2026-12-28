@@ -76,12 +76,16 @@ class OrdersFragment : Fragment(R.layout.fragment_orders) {
             b.reseller.text = name
         }
 
+        var shown = vm.filter.value
         vm.rows.observe(viewLifecycleOwner) { list ->
+            // Another choice starts from its newest parcel. A changed parcel leaves the list where it was.
+            val isNew = shown != vm.filter.value
+            shown = vm.filter.value
             var last: String? = null
             rows.submitList(list.map { row ->
                 val day = Dates.dayLabel(row.order.orderDate)
                 Slip(row, day.takeIf { it != last }).also { last = day }
-            })
+            }) { if (isNew) b.list.scrollToPosition(0) }
             showEmpty(b, list.isEmpty(), vm.filter.value!!)
             b.summary.text = resources.getQuantityString(
                 R.plurals.parcels_total, list.size, list.size, Money.rs(list.sumOf { it.order.netAmount })

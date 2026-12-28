@@ -82,6 +82,12 @@
                 android:textSize="16sp"
                 android:visibility="gone" />
 
+            <com.balencio.app.ui.orders.CourierView
+                android:id="@+id/courier"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="22dp" />
+
             <TextView
                 style="@style/Text.Label"
                 android:layout_width="match_parent"

@@ -1,5 +1,6 @@
 package com.balencio.app.data.slip
 
+import com.balencio.app.data.model.Courier
 import kotlin.math.hypot
 
 /** A word, or a barcode, and where it is in the picture. */
@@ -68,7 +69,16 @@ fun SlipBox.turned(degrees: Int, wide: Int, high: Int): SlipBox = when (degrees)
     else -> this
 }
 
-/** What a parcel needs from its slip. Null is "could not tell", which is left for the person to fill in. */
-data class SlipDetails(val tracking: String? = null, val price: Double? = null, val kg: Double? = null) {
+/**
+ * What a parcel needs from its slip. Null is "could not tell". A price or weight of 0 is different: it was
+ * read, and the slip has nothing useful there. PostEx, for one, never prints a weight. Both are left for the
+ * person to fill in. [several] means more than one slip was seen, so nothing was taken from any of them.
+ */
+data class SlipDetails(
+    val tracking: String? = null, val price: Double? = null, val kg: Double? = null,
+    val courier: Courier? = null, val several: Boolean = false
+) {
     val found get() = listOfNotNull(tracking, price, kg).size
+    /** There is nothing more to look for. */
+    val isWhole get() = found == 3
 }

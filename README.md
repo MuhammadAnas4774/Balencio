@@ -13,7 +13,7 @@ It works fully offline. Everything is saved on the phone, and the app does not a
 ## What it does
 
 - **Parcels.** Write one down once. Delivery and tax come off by themselves, and you see what you keep while you type. Each parcel has a barcode a scanner can read, and moves from Dispatched to Received to Paid.
-- **Scan a slip.** Point the camera at a Leopards, TCS, M&P or PostEx slip, or choose a photo of one, and the tracking number, price and weight fill in. You check them, choose who sent it and save.
+- **Scan a slip.** Point the camera at a Leopards, TCS, M&P or PostEx slip, or choose a photo of one, and the tracking number, price, weight and courier fill in. You check them, choose who sent it and save. For any other courier, choose Other and type its name.
 - **Returns.** When a reseller's parcel comes back, the reseller pays for the delivery. If it was your mistake, switch it to yourself and set the amount.
 - **Shops.** What you bought, what you paid and what you still owe, with the full history.
 - **Resellers.** What each one has earned, what is still on the way, and what you have paid them.
@@ -72,8 +72,8 @@ Kotlin, XML layouts with ViewBinding, Room, Navigation and Material 3. One activ
 | Under `app/src/main/java/com/balencio/app` | What is there |
 |---|---|
 | `data/engine` | Every money rule, with no Android code |
-| `data/db`, `data/model` | The Room database, its tables and its update from version 1 to 2 |
-| `data/slip` | Finding the tracking number, price and weight among the words on a slip |
+| `data/db`, `data/model` | The Room database, its tables, and the updates that keep saved parcels when a new version changes them |
+| `data/slip` | Finding the tracking number, price, weight and courier among the words and codes on a slip |
 | `data/repository` | The rules for saving: duplicates, returns, undo, accounts |
 | `ui/kit` | Shared parts: slips, stamps, barcode, fields, sheets, full screen |
 | `ui/art` | The drawings |
@@ -91,6 +91,7 @@ More to read:
 ## Good to know
 
 - The data exists only on the phone. Uninstalling the app deletes it.
+- PostEx slips have no weight on them, so that one is always typed in.
 - Slips are read on the phone and the picture is not kept. Handwriting is not read. What the app cannot tell for sure, it leaves empty.
 - Tests use made-up slips. Real ones show customers' names and addresses, so do not add them here.
 - A forgotten password is reset by unlocking the phone, because there is no server to send an email.
